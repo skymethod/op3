@@ -133,6 +133,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'Mozilla/5.0 (compatible; TrackPodcasts/1.0; +https://trackpodcasts.com)',
     'Mozilla/5.0 (compatible; TrimBrain/1.0; +https://trimbrain.ai)',
     'Mozilla/5.0 (ListinUpPodcastArchive/1.0)',
+    'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) podcast_dl/1.0',
     'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) podcast-research/1.0',
     'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 (KHTML, like Gecko) podcast-research-local',
     'Mozilla/5.0 (Macintosh) personal-archive',
@@ -210,6 +211,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'PodcastArchiver/1.0',
     'PodcastAudioArchive/1.0',
     'PodcastAudioResearch/1.0 (+RSS enclosure downloader',
+    'PodcastAudioResearch/1.0 (+RSS enclosure downloader)',
     'PodcastCorpusBot/1.0 (+research dataset; contact zhangling@gmail.com)',
     'PodcastDataEnricher/2.0 (audio-research; admin@podcasthawk.com)',
     'PodcastDownloader/1.0 (+https://github.com/)',
@@ -2316,4 +2318,12 @@ const botIpHashes = new Set([
     'c03e5f8d7c1e5095e8639f25776eeb33af532bf1', // 2026-11-27 for 2026-11-26 20473  constant   Chrome, Safari, Firefox, Edge
     'd251957d5df3df9473ee3d35f91e56714920be03', // 2026-11-27 for 2026-11-26 3352   telefonica AppleCoreMedia, PrestoCast
     'ee7aba236a5b516b30a070dcc6fdeb19620d82b1', // 2026-11-27 for 2026-11-26 11427  charter    Overcast
+    '35a3caff8dbefbfe93726f90ed137f048c5407c3', // 2026-11-28 for 2026-11-27 63023  gthost     Apple Podcasts, Spotify, AppleCoreMedia
+    '46cb3f1fa989c2ecd223764a096cbe6969fe84e9', // 2026-11-28 for 2026-11-27 680    verein     PodcastAudioResearch/1.0 (+RSS enclosure downloader)
+    '95b8957635c93460da953a2715306cb2b24ec3f9', // 2026-11-28 for 2026-11-27 213790 limited    Chrome
+    '9687acfcf83e2e4dee1b4800d28a347e6d22db6e', // 2026-11-28 for 2026-11-27 62240  clouvider  Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) podcast_dl/1.0
+    'a54b10e33bac282a928f7e3b680bfde5e449d756', // 2026-11-28 for 2026-11-27 11427  charter    Overcast
+    'ada7f27a604ff8bb009c5535c4599b1ca3b595ab', // 2026-11-28 for 2026-11-27 7922   comcast    Overcast
+    'bd14b8ea5f4e5d307464b61b19ed54aa00f21dea', // 2026-11-28 for 2026-11-27 680    verein     PodcastAudioResearch/1.0 (+RSS enclosure downloader)
+    'bf385113fda137f0652a4db1d273f01e0ab83629', // 2026-11-28 for 2026-11-27 3320   telekom    gPodder
 ]);
