@@ -2326,4 +2326,7 @@ const botIpHashes = new Set([
     'ada7f27a604ff8bb009c5535c4599b1ca3b595ab', // 2026-11-28 for 2026-11-27 7922   comcast    Overcast
     'bd14b8ea5f4e5d307464b61b19ed54aa00f21dea', // 2026-11-28 for 2026-11-27 680    verein     PodcastAudioResearch/1.0 (+RSS enclosure downloader)
     'bf385113fda137f0652a4db1d273f01e0ab83629', // 2026-11-28 for 2026-11-27 3320   telekom    gPodder
+    '3689e12530088c13db3972af92bac70e394d71e6', // 2026-11-29 for 2026-11-28 19413  roanoke    Overcast
+    '54029071af7164224fa58df2bd187f67b2285028', // 2026-11-29 for 2026-11-28 50971  jhcomp     VLC media player
+    'd5f28417ca13b78bcc56b19070acda0b6e51cc3d', // 2026-11-29 for 2026-11-28 18106  viewqwest  Apple Podcasts
 ]);
