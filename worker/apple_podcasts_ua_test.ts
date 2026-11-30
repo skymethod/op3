@@ -47,6 +47,7 @@ Deno.test({
             'Podcast/0.1 (io.zats.podcast; iOS)',
             'Podcaster/1.0',
             'Podcasts/0.1.40 (Android; personal app)',
+            'Podcasts/1.2.3 (iPhone; iOS 6.1.3)',
         ];
         for (const userAgent of bad) {
             assertEquals(parseApplePodcastsUserAgent(userAgent), undefined);
