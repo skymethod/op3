@@ -138,6 +138,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 (KHTML, like Gecko) podcast-research-local',
     'Mozilla/5.0 (Macintosh) personal-archive',
     'Mozilla/5.0 (personal podcast downloader)',
+    'Mozilla/5.0 (podcast client)',
     'Mozilla/5.0 (podcast research; contact: research@example.com)',
     'Mozilla/5.0 (podcast-archiver; personal offline use)',
     'Mozilla/5.0 (podcast-downloader)',
@@ -159,6 +160,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'Mozilla/5.0 (X11; Linux x86_64) podmirror/1.1 (personal podcast client)',
     'Mozilla/5.0 Gabble-feed-sample/1.0',
     'Mozilla/5.0 podcast-archive-downloader/1.0',
+    'Mozilla/5.0 podcast-client',
     'Mozilla/5.0 stereo-conversation-research/1.0',
     'msh-pdf-origin-canary/1',
     'na-download/1.0 (+https://noagendashow.net)',
@@ -2329,4 +2331,7 @@ const botIpHashes = new Set([
     '3689e12530088c13db3972af92bac70e394d71e6', // 2026-11-29 for 2026-11-28 19413  roanoke    Overcast
     '54029071af7164224fa58df2bd187f67b2285028', // 2026-11-29 for 2026-11-28 50971  jhcomp     VLC media player
     'd5f28417ca13b78bcc56b19070acda0b6e51cc3d', // 2026-11-29 for 2026-11-28 18106  viewqwest  Apple Podcasts
+    '3c1a1f9fd38527c4e2681178568b779e1f368b2a', // 2026-11-30 for 2026-11-29 7922   comcast    Overcast, Pocket Casts
+    '775518c28457331d35823085b59dc0f8ce412844', // 2026-11-30 for 2026-11-29 200023 qonnected  Apple Podcasts, Apple Podcasts (Watch)
+    '85e06dac87639937cb4b9a760cafec34afa6118a', // 2026-11-30 for 2026-11-29 19108  optimum    Mozilla/5.0 (podcast client), Mozilla/5.0 podcast-client
 ]);
