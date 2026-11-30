@@ -19,7 +19,7 @@ export type EntityResult = Entity & { device?: Entity, referrer?: Entity };
 
 // GENERATED
 
-// from user-agents-v2@449d9e2b91300a341d977747cf8f67d8774dc43d (2026-11-17T16:41:51Z)
+// from user-agents-v2@158e96530f64c07adfaec53a0a21a0cf1520563d (2026-11-30T20:28:02Z)
 
 export function findUserAgentEntity(userAgent: string): Entity | undefined {
 
@@ -45,7 +45,9 @@ export function findUserAgentEntity(userAgent: string): Entity | undefined {
     if (/CFNetwork\/.* Scout\//.test(userAgent)) return { name: `Apple Podcasts Scout`, type: 'bot' };
     if (/^Applebot\//.test(userAgent)) return { name: `Applebot`, type: 'bot' };
     if (/archive\.org_bot/.test(userAgent)) return { name: `Archive.org`, type: 'bot' };
+    if (/^ART19-Transcoder-/.test(userAgent)) return { name: `ART19 Transcoder`, type: 'bot' };
     if (/^atheerfm\//.test(userAgent)) return { name: `atheerfm`, type: 'bot' };
+    if (/^Atlas Podcast Indexer\//.test(userAgent)) return { name: `Atlas Podcast Indexer (Podcast Discovery)`, type: 'bot' };
     if (/^atlas-transcribe\//.test(userAgent)) return { name: `atlas-transcribe`, type: 'bot' };
     if (/^Audacy Creator Lab Hosting\//.test(userAgent)) return { name: `Audacy Creator Lab Hosting`, type: 'bot' };
     if (/^audioBoomBot\/\d/.test(userAgent)) return { name: `Audioboom bot`, type: 'bot' };
@@ -65,6 +67,7 @@ export function findUserAgentEntity(userAgent: string): Entity | undefined {
     if (/^Blubrry Migration Service/.test(userAgent)) return { name: `Blubrry Migration Service`, type: 'bot' };
     if (/^Blubrry (Podcasting|PowerPress)\/\d/.test(userAgent)) return { name: `Blubrry Crawler`, type: 'bot' };
     if (/bne\.es_bot; https:\/\/www\.bne\.es/.test(userAgent)) return { name: `BNE Crawler`, type: 'bot' };
+    if (/^Pointcast\//.test(userAgent)) return { name: `Boilpoints Pointcast`, type: 'bot' };
     if (/^Buck\/\d/.test(userAgent)) return { name: `Buck Media Monitoring`, type: 'bot' };
     if (/^BullhornCrawler\//.test(userAgent)) return { name: `Bullhorn Crawler`, type: 'bot' };
     if (/^Buzzsprout Importer/.test(userAgent)) return { name: `Buzzsprout Importer`, type: 'bot' };
@@ -100,14 +103,17 @@ export function findUserAgentEntity(userAgent: string): Entity | undefined {
     if (/^Deezer Podcasters\/1\.0/.test(userAgent)) return { name: `Deezer Podcasters`, type: 'bot' };
     if (/^DIFTCL-AnchorAudit\//.test(userAgent)) return { name: `DIFTCL-AnchorAudit`, type: 'bot' };
     if (/^Digg /.test(userAgent)) return { name: `Digg`, type: 'bot' };
+    if (/^DistillPod\//.test(userAgent)) return { name: `DistillPod`, type: 'bot' };
     if (/support@dorada\.co\.uk/.test(userAgent)) return { name: `dorada`, type: 'bot' };
     if (/DotBot/.test(userAgent)) return { name: `DotBot`, type: 'bot' };
     if (/downcast feed consumer\//.test(userAgent)) return { name: `Downcast Bot`, type: 'bot' };
     if (/^DreamerieBot\//.test(userAgent)) return { name: `DreamerieBot`, type: 'bot' };
     if (/DuckDuckBot/.test(userAgent)) return { name: `DuckDuckBot`, type: 'bot' };
     if (/^DutchPodcastScraper\//.test(userAgent)) return { name: `DutchPodcastScraper`, type: 'bot' };
+    if (/^DYORfunds\//.test(userAgent)) return { name: `DYORfunds`, type: 'bot' };
+    if (/^Ecrisode\//.test(userAgent)) return { name: `Écrisode`, type: 'bot' };
     if (/^Riddler /.test(userAgent)) return { name: `F-Secure Riddler`, type: 'bot' };
-    if (/FacebookBot|f?acebookexternalhit\/?|^podcastbot$|Facebot|facebookexternalua|^facebookplatform\/|^"?meta-externalagent\/\d/.test(userAgent)) return { name: `Facebook Bot`, type: 'bot' };
+    if (/FacebookBot|f?acebookexternalhit\/?|^podcastbot$|Facebot|facebookexternalua|^facebookplatform\/|^"?meta-externalagent\/\d|meta-webindexer\/\d/.test(userAgent)) return { name: `Facebook Bot`, type: 'bot' };
     if (/^Feedly\//.test(userAgent)) return { name: `Feedly`, type: 'bot' };
     if (/https:\/\/www\.feedspot\.com\/fs\/fetcher/.test(userAgent)) return { name: `Feedspot Fetcher`, type: 'bot' };
     if (/^fetch-container\/\d/.test(userAgent)) return { name: `Fetch Container`, type: 'bot' };
@@ -131,6 +137,7 @@ export function findUserAgentEntity(userAgent: string): Entity | undefined {
     if (/ HTTrack /.test(userAgent)) return { name: `HTTrack website copier`, type: 'bot' };
     if (/HubSpot Crawler/.test(userAgent)) return { name: `HubSpot Crawler`, type: 'bot' };
     if (/Archive-It;|web\.archive\.org/.test(userAgent)) return { name: `Internet Archive`, type: 'bot' };
+    if (/InvisibleNetwork-PodcastCheck\//.test(userAgent)) return { name: `InvisibleNetwork PodcastCheck`, type: 'bot' };
     if (/^iono\/feed_importer/.test(userAgent)) return { name: `iono.fm feed importer`, type: 'bot' };
     if (/^SharingUIService\//.test(userAgent)) return { name: `iOS share menu`, type: 'bot' };
     if (/^IPFS Podcasting Node\//.test(userAgent)) return { name: `IPFS Podcasting Node`, type: 'bot' };
@@ -142,6 +149,7 @@ export function findUserAgentEntity(userAgent: string): Entity | undefined {
     if (/LAC_IAHarvester\//.test(userAgent)) return { name: `Library and Archives Canada`, type: 'bot' };
     if (/^Libsyn4/.test(userAgent)) return { name: `Libsyn`, type: 'bot' };
     if (/^libwww-perl| libwww-perl/.test(userAgent)) return { name: `libwww-perl`, type: 'bot' };
+    if (/^Lightpanda\//.test(userAgent)) return { name: `Lightpanda`, type: 'bot' };
     if (/^LinkPreview\/\d/.test(userAgent)) return { name: `LinkPreview`, type: 'bot' };
     if (/^LinuxGetUrl\/\d/.test(userAgent)) return { name: `LinuxGetUrl`, type: 'bot' };
     if (/LivelapBot/.test(userAgent)) return { name: `Livelap Crawler`, type: 'bot' };
@@ -241,6 +249,7 @@ export function findUserAgentEntity(userAgent: string): Entity | undefined {
     if (/^PodOracle\//.test(userAgent)) return { name: `PodOracle`, type: 'bot' };
     if (/^Podplay-Podcast-Sync\//.test(userAgent)) return { name: `Podplay Podcast Sync`, type: 'bot' };
     if (/^pod-rank-downloader\//.test(userAgent)) return { name: `PodRank Downloader`, type: 'bot' };
+    if (/^PodRecast\//.test(userAgent)) return { name: `PodRecast`, type: 'bot' };
     if (/^pdrl\.fm /.test(userAgent)) return { name: `Podroll Analyzer`, type: 'bot' };
     if (/pods3-backfill/.test(userAgent)) return { name: `pods3-backfill`, type: 'bot' };
     if (/^PodscanBot\//.test(userAgent)) return { name: `Podscan Bot`, type: 'bot' };
@@ -253,6 +262,7 @@ export function findUserAgentEntity(userAgent: string): Entity | undefined {
     if (/^PodvineBot\//.test(userAgent)) return { name: `PodvineBot`, type: 'bot' };
     if (/^PostRank\//.test(userAgent)) return { name: `PostRank Bot`, type: 'bot' };
     if (/Podwatch-Pro Crawler/.test(userAgent)) return { name: `PodwatchPro`, type: 'bot' };
+    if (/^Podzone\//.test(userAgent)) return { name: `Podzone`, type: 'bot' };
     if (/private-podcast-puller/.test(userAgent)) return { name: `private-podcast-puller`, type: 'bot' };
     if (/public-episode-downloader/.test(userAgent)) return { name: `public-episode-downloader`, type: 'bot' };
     if (/ HeadlessChrome\/\d/.test(userAgent)) return { name: `Puppeteer`, type: 'bot' };
@@ -277,6 +287,7 @@ export function findUserAgentEntity(userAgent: string): Entity | undefined {
     if (/^sciis-media-fetch\//.test(userAgent)) return { name: `Sciis media fetch`, type: 'bot' };
     if (/^Screaming Frog /.test(userAgent)) return { name: `Screaming Frog SEO Spider`, type: 'bot' };
     if (/^SearchAtlas.*Crawler/.test(userAgent)) return { name: `SearchAtlas.com SEO Crawler`, type: 'bot' };
+    if (/^Sedgem\//.test(userAgent)) return { name: `Sedgem`, type: 'bot' };
     if (/SemrushBot\/|^SEMrushBot$/.test(userAgent)) return { name: `SEMrushBot`, type: 'bot' };
     if (/SerendeputyBot\//.test(userAgent)) return { name: `Serendeputy`, type: 'bot' };
     if (/^Simplecast$/.test(userAgent)) return { name: `Simplecast`, type: 'bot' };
@@ -284,6 +295,7 @@ export function findUserAgentEntity(userAgent: string): Entity | undefined {
     if (/^Slackbot 1\.0/.test(userAgent)) return { name: `Slack Bot`, type: 'bot' };
     if (/^slopsearch\//.test(userAgent)) return { name: `slopsearch`, type: 'bot' };
     if (/:\/\/developers\.snap\.com\/robots/.test(userAgent)) return { name: `Snapchat Bot`, type: 'bot' };
+    if (/^Soundcast\//.test(userAgent)) return { name: `Soundcast`, type: 'bot' };
     if (/^SoundMadeSeen\/\d/.test(userAgent)) return { name: `SoundMadeSeen`, type: 'bot' };
     if (/^SoundOn\/[\d.]+\s+\(bot/.test(userAgent)) return { name: `SoundOn Bot`, type: 'bot' };
     if (/^Speechmatics-API\//.test(userAgent)) return { name: `Speechmatics ASR`, type: 'bot' };
@@ -292,15 +304,18 @@ export function findUserAgentEntity(userAgent: string): Entity | undefined {
     if (/^SPoRC-Research-Downloader\//.test(userAgent)) return { name: `SPoRC Research Downloader`, type: 'bot' };
     if (/^Spotify\/1\.0$/.test(userAgent)) return { name: `Spotify cache service`, type: 'bot' };
     if (/^spotify-rss-whisper-pipeline\//.test(userAgent)) return { name: `spotify-rss-whisper-pipeline`, type: 'bot' };
+    if (/SputnikTranscribe\//.test(userAgent)) return { name: `SputnikTranscribe`, type: 'bot' };
     if (/^StitcherBot/.test(userAgent)) return { name: `Stitcher Bot`, type: 'bot' };
     if (/^SubstackContentFetch\//.test(userAgent)) return { name: `Substack Content Fetcher`, type: 'bot' };
     if (/SummarizeCasts-Worker\//.test(userAgent)) return { name: `SummarizeCasts`, type: 'bot' };
+    if (/^SUN\/[0-9]/.test(userAgent)) return { name: `SUN (sunapp.ai)`, type: 'bot' };
     if (/^SupportingCast(\/.*)?$/.test(userAgent)) return { name: `SupportingCast`, type: 'bot' };
     if (/^swiperight-pipeline\//.test(userAgent)) return { name: `swiperight-pipeline`, type: 'bot' };
     if (/^Taddy Podcast API /.test(userAgent)) return { name: `Taddy Podcast API`, type: 'bot' };
     if (/TPA-Server\/\d/.test(userAgent)) return { name: `The Podcast App (Magnolia Apps) server`, type: 'bot' };
     if (/Timpibot\//.test(userAgent)) return { name: `Timpi search crawler`, type: 'bot' };
     if (/^Tiny Tiny RSS\//.test(userAgent)) return { name: `Tiny Tiny RSS`, type: 'bot' };
+    if (/TrackPodcasts\//.test(userAgent)) return { name: `TrackPodcasts`, type: 'bot' };
     if (/^TranscribeServer\/\d/.test(userAgent)) return { name: `TranscribeServer`, type: 'bot' };
     if (/^Transistor\.fm\//.test(userAgent)) return { name: `Transistor`, type: 'bot' };
     if (/TrendsmapResolver\//.test(userAgent)) return { name: `Trendsmap Resolver`, type: 'bot' };
@@ -312,6 +327,7 @@ export function findUserAgentEntity(userAgent: string): Entity | undefined {
     if (/^Typhoeus/.test(userAgent)) return { name: `Typhoeus`, type: 'bot' };
     if (/^UCast\//.test(userAgent)) return { name: `UCast`, type: 'bot' };
     if (/^UniversalFeedParser\//.test(userAgent)) return { name: `UniversalFeedParser`, type: 'bot' };
+    if (/^Uoink\//.test(userAgent)) return { name: `Uoink`, type: 'bot' };
     if (/UptimeRobot\/\d/.test(userAgent)) return { name: `UptimeRobot`, type: 'bot' };
     if (/^teeming-modal-podcast-transcriber\//.test(userAgent)) return { name: `Teeming modal podcast transcriber`, type: 'bot' };
     if (/^TelegramBot /.test(userAgent)) return { name: `TelegramBot`, type: 'bot' };
@@ -478,6 +494,7 @@ export function findUserAgentEntity(userAgent: string): Entity | undefined {
     if (/^Client\//.test(userAgent)) return { name: `Client`, type: 'app' };
     if (/^Clementine /.test(userAgent)) return { name: `Clementine Music Player`, type: 'app' };
     if (/^Club\//.test(userAgent)) return { name: `Club`, type: 'app' };
+    if (/^CoGS\//.test(userAgent)) return { name: `CoGS (Apple II card)`, type: 'app' };
     if (/^Commotion\//.test(userAgent)) return { name: `Commotion`, type: 'app' };
     if (/^CoolerFM\//.test(userAgent)) return { name: `Cooler`, type: 'app' };
     if (/^Copied\//.test(userAgent)) return { name: `Copied`, type: 'app' };
@@ -536,6 +553,7 @@ export function findUserAgentEntity(userAgent: string): Entity | undefined {
     if (/^Encounter\//.test(userAgent)) return { name: `Encounter`, type: 'app' };
     if (/^EpisodeFever\//.test(userAgent)) return { name: `EpisodeFever`, type: 'app' };
     if (/^EQu\//.test(userAgent)) return { name: `EQu`, type: 'app' };
+    if (/^Escapepod\//.test(userAgent)) return { name: `Escapepod`, type: 'app' };
     if (/^EvanApp\//.test(userAgent)) return { name: `EvanApp`, type: 'app' };
     if (/^Everand\/\d|^everand-android\//.test(userAgent)) return { name: `Everand`, type: 'app' };
     if (/^Expo\//.test(userAgent)) return { name: `Expo`, type: 'app' };
@@ -689,6 +707,7 @@ export function findUserAgentEntity(userAgent: string): Entity | undefined {
     if (/^Mediatap\//.test(userAgent)) return { name: `Mediatap`, type: 'app' };
     if (/^Megaphone\.fm/.test(userAgent)) return { name: `Megaphone`, type: 'app' };
     if (/^MegaSeg\/\d/.test(userAgent)) return { name: `MegaSeg`, type: 'app' };
+    if (/^Melo\//.test(userAgent)) return { name: `Melo`, type: 'app' };
     if (/^Menucast\//.test(userAgent)) return { name: `Menucast`, type: 'app' };
     if (/^Message\+\//.test(userAgent)) return { name: `Message+`, type: 'app' };
     if (/^Messenger\//.test(userAgent)) return { name: `Messenger`, type: 'app' };
@@ -949,6 +968,7 @@ export function findUserAgentEntity(userAgent: string): Entity | undefined {
     if (/KaiOS Downloader/.test(userAgent)) return { name: `KaiOS Downloader`, type: 'library' };
     if (/^ktor-client$/.test(userAgent)) return { name: `Ktor (kotlin)`, type: 'library' };
     if (/^libsoup\//.test(userAgent)) return { name: `libsoup`, type: 'library' };
+    if (/^Liquidsoap\/[0-9]/.test(userAgent)) return { name: `Liquidsoap`, type: 'library', category: 'bot' };
     if (/^lua-resty-http\/\d/.test(userAgent)) return { name: `lua-resty-http`, type: 'library', category: 'bot' };
     if (/^Android\.LVLDM$/.test(userAgent)) return { name: `Android License Verification Library`, type: 'library' };
     if (/^node$/.test(userAgent)) return { name: `node (fetch)`, type: 'library', category: 'bot' };
