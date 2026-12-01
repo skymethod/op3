@@ -2345,4 +2345,6 @@ const botIpHashes = new Set([
     '3c1a1f9fd38527c4e2681178568b779e1f368b2a', // 2026-11-30 for 2026-11-29 7922   comcast    Overcast, Pocket Casts
     '775518c28457331d35823085b59dc0f8ce412844', // 2026-11-30 for 2026-11-29 200023 qonnected  Apple Podcasts, Apple Podcasts (Watch)
     '85e06dac87639937cb4b9a760cafec34afa6118a', // 2026-11-30 for 2026-11-29 19108  optimum    Mozilla/5.0 (podcast client), Mozilla/5.0 podcast-client
+    'b9a90435b4c83c11ae22ff20a616a3d5638d4af8', // 2026-12-01 for 2026-11-30 11427  charter    Overcast
+    'bd575d80ac1243bf9175b68f60dc9353a3662a69', // 2026-12-01 for 2026-11-30 7922   comcast    Overcast
 ]);
