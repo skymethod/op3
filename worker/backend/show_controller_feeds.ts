@@ -42,7 +42,7 @@ export async function computeFetchInfo(url: string, headers: Headers, blobKeyBas
             }
             const location = res.headers.get('location');
             log.push(`${fetchUrl} ${url} ${status} ${[...res.headers].map(v => v.join(': ')).join(', ')}`);
-            if (typeof location === 'string' && (status === 301 || status === 302 || status === 307 || status === 308)) {
+            if (typeof location === 'string' && (status === 301 || status === 302 || status === 303 || status === 307 || status === 308)) {
                 log.push(await res.text());
                 if (redirectNum >= 10) throw new Error(`Max ${redirectNum} redirects reached`);
                 fetchUrl = new URL(location, url).toString();

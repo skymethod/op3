@@ -102,7 +102,7 @@ async function fetchAndHandleRedirects(url: string, { headers, xfetcher }: { hea
             res = await xfetcher(url, { headers: new Headers(headers), redirect: 'manual' });
             rt.push(res);
         }
-        if ([ 301, 302, 307, 308 ].includes(res.status)) {
+        if ([ 301, 302, 303, 307, 308 ].includes(res.status)) {
             const location = res.headers.get('location');
             if (typeof location === 'string') {
                 url = new URL(location, new URL(url)).toString();
