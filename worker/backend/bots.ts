@@ -2347,4 +2347,8 @@ const botIpHashes = new Set([
     '85e06dac87639937cb4b9a760cafec34afa6118a', // 2026-11-30 for 2026-11-29 19108  optimum    Mozilla/5.0 (podcast client), Mozilla/5.0 podcast-client
     'b9a90435b4c83c11ae22ff20a616a3d5638d4af8', // 2026-12-01 for 2026-11-30 11427  charter    Overcast
     'bd575d80ac1243bf9175b68f60dc9353a3662a69', // 2026-12-01 for 2026-11-30 7922   comcast    Overcast
+    '31d6319a9207230280596a0fba9ba888b1bb983d', // 2026-12-02 for 2026-12-01 8412   tmobile    Chrome
+    '326cad859d1204649e4bf228872443ea7edbe8a0', // 2026-12-02 for 2026-12-01 11427  charter    Overcast
+    '4e9c6a093e0a038ec8cdc4d5028df0fbb9347e45', // 2026-12-02 for 2026-12-01 7922   comcast    Overcast
+    '73fe1c7b550be159526306e93eccb8868ae33cad', // 2026-12-02 for 2026-12-01 20001  charter    Chrome
 ]);
