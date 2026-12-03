@@ -210,6 +210,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'podcast-meta-crawl/1.0 (langsamer Forschungs-Crawl, resumierbar)',
     'podcast-miner/0.1 (+https://podcastindex.org)',
     'podcast-pipeline/0.1 (+https://github.com/)',
+    'podcast-pull/1.0 (+personal podcast archive)',
     'podcast-repo-rss-parser/1.0',
     'podcast-transcriber/0.1',
     'podcast-transcripts/1.0 (+personal transcript archiver)',
@@ -2351,4 +2352,13 @@ const botIpHashes = new Set([
     '326cad859d1204649e4bf228872443ea7edbe8a0', // 2026-12-02 for 2026-12-01 11427  charter    Overcast
     '4e9c6a093e0a038ec8cdc4d5028df0fbb9347e45', // 2026-12-02 for 2026-12-01 7922   comcast    Overcast
     '73fe1c7b550be159526306e93eccb8868ae33cad', // 2026-12-02 for 2026-12-01 20001  charter    Chrome
+    '10bc5fa3b622d9a9363627fc8427faa4ea37e0be', // 2026-12-03 for 2026-12-02 12129  123.net    podcast-pull/1.0 (+personal podcast archive), Apple Podcasts
+    '1aaba2962e04caedff87a40280f1e644e2bd279c', // 2026-12-03 for 2026-12-02 1257   tele2      Overcast
+    '455b559867e51fcfc5fe005217483e654e1d6505', // 2026-12-03 for 2026-12-02 1257   tele2      Overcast
+    '522f0e424b18fb836272520b296c716facb4a7f0', // 2026-12-03 for 2026-12-02 11427  charter    Overcast
+    '55b9569477f43f38c623a13a9e53d0795f1b122a', // 2026-12-03 for 2026-12-02 28573  claro      Overcast
+    '66868e5e87be199b0566a2d2b3738ffe51851e76', // 2026-12-03 for 2026-12-02 20115  charter    QUILL Cast/2.0.0 (podcast app; +https://www.quillforall.org)
+    '82f2450d2915c0b6bfc641efeef12526750254fd', // 2026-12-03 for 2026-12-02 37457  telkomsa   CastBox, Apple Podcasts
+    'c7e85f7ba2b6f91dc2fa5be85397308e7a585c86', // 2026-12-03 for 2026-12-02 7922   comcast    Overcast
+    'cff5e9bc6ea8a4e68041ecab2c7ed4b913f1e103', // 2026-12-03 for 2026-12-02 11427  charter    Overcast
 ]);
