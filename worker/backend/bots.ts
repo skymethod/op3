@@ -64,6 +64,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'DataCollectSpotify/1.0 (conan1024hao@gmail.com)',
     'DCP-TTS-podcast-harvester/1.0 (research speech corpus; podcast client)',
     'ddt-vault-ingest/1.0',
+    'DeepDuplexDataFactory/1.0 (+https://github.com/deepduplex)',
     'deulli-ingest/0.1 (+research use)',
     'DiarizationPodcastDownloader/1.0 (public episode download), Wispr-Diarization-Research/0.1',
     'DiarizationPodcastDownloader/1.0 (public episode download)',
@@ -93,6 +94,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'HiddenPodPipeline/1.0 (audio-quality-analysis; +https://hiddenpod.com)',
     'instance:5045-slk-podcast-scraper@prdapp47',
     'InworldTTS-DataPipeline/1.0 (+research dataset collection; contact yufei@inworld.ai)',
+    'IssueChecker/1.0 (podcast feed reader)',
     'K Capital AVATAR archive (podcast keep-fresh; admin@k-capital.ch)',
     'KevinHuInvestmentPodcastResearch/0.4 (episode asset audit)',
     'KoshUrlCopy/0.1',
@@ -2361,4 +2363,10 @@ const botIpHashes = new Set([
     '82f2450d2915c0b6bfc641efeef12526750254fd', // 2026-12-03 for 2026-12-02 37457  telkomsa   CastBox, Apple Podcasts
     'c7e85f7ba2b6f91dc2fa5be85397308e7a585c86', // 2026-12-03 for 2026-12-02 7922   comcast    Overcast
     'cff5e9bc6ea8a4e68041ecab2c7ed4b913f1e103', // 2026-12-03 for 2026-12-02 11427  charter    Overcast
+    '54f617b8018e5c74e142ba9933ff657aa275a54e', // 2026-12-04 for 2026-12-03 3320   telekom    IssueChecker/1.0 (podcast feed reader)
+    '688fd0d937192bc01cd1d356d79f7c880a718645', // 2026-12-04 for 2026-12-03 11427  charter    Overcast
+    '87829daa52f7830ee305520817f580be1d63eb7f', // 2026-12-04 for 2026-12-03 7922   comcast    Overcast
+    'b9a84701449269fb4a06d3d42eacd0fd76590d59', // 2026-12-04 for 2026-12-03 22773  cox        Overcast
+    'f16c04e159c16b9bad2a702b14168c2effe15902', // 2026-12-04 for 2026-12-03 14618  amazon     DeepDuplexDataFactory/1.0 (+https://github.com/deepduplex)
+    'fa3f6da47dccc124ce4d49d41d73c2b675b731c4', // 2026-12-04 for 2026-12-03 19413  roanoke    Overcast
 ]);
