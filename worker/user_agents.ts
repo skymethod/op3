@@ -19,7 +19,7 @@ export type EntityResult = Entity & { device?: Entity, referrer?: Entity };
 
 // GENERATED
 
-// from user-agents-v2@158e96530f64c07adfaec53a0a21a0cf1520563d (2026-11-30T20:28:02Z)
+// from user-agents-v2@3fafc96f95b444739448e33bb2c18226f4952245 (2026-12-05T23:37:05Z)
 
 export function findUserAgentEntity(userAgent: string): Entity | undefined {
 
@@ -113,7 +113,7 @@ export function findUserAgentEntity(userAgent: string): Entity | undefined {
     if (/^DYORfunds\//.test(userAgent)) return { name: `DYORfunds`, type: 'bot' };
     if (/^Ecrisode\//.test(userAgent)) return { name: `Écrisode`, type: 'bot' };
     if (/^Riddler /.test(userAgent)) return { name: `F-Secure Riddler`, type: 'bot' };
-    if (/FacebookBot|f?acebookexternalhit\/?|^podcastbot$|Facebot|facebookexternalua|^facebookplatform\/|^"?meta-externalagent\/\d|meta-webindexer\/\d/.test(userAgent)) return { name: `Facebook Bot`, type: 'bot' };
+    if (/FacebookBot|f?acebookexternalhit\/?|^podcastbot$|Facebot|facebookexternalua|^facebookplatform\/|meta-external(agent|fetcher)\/\d|meta-webindexer\/\d/.test(userAgent)) return { name: `Facebook Bot`, type: 'bot' };
     if (/^Feedly\//.test(userAgent)) return { name: `Feedly`, type: 'bot' };
     if (/https:\/\/www\.feedspot\.com\/fs\/fetcher/.test(userAgent)) return { name: `Feedspot Fetcher`, type: 'bot' };
     if (/^fetch-container\/\d/.test(userAgent)) return { name: `Fetch Container`, type: 'bot' };
@@ -679,6 +679,7 @@ export function findUserAgentEntity(userAgent: string): Entity | undefined {
     if (/^Kodi\//.test(userAgent)) return { name: `Kodi`, type: 'app' };
     if (/^KREAFUNK\//.test(userAgent)) return { name: `KREAFUNK`, type: 'app' };
     if (/^labs\//.test(userAgent)) return { name: `labs`, type: 'app' };
+    if (/^Lattercast(\/|%20Watch%20App\/)\d/.test(userAgent)) return { name: `Lattercast`, type: 'app' };
     if (/^Laughable.+iOS|^Laughable\//.test(userAgent)) return { name: `Laughable`, type: 'app' };
     if (/^lesechos\//.test(userAgent)) return { name: `LesEchos`, type: 'app' };
     if (/^AEC\//.test(userAgent)) return { name: `Le Monde`, type: 'app' };
@@ -997,7 +998,7 @@ export function findUserAgentEntity(userAgent: string): Entity | undefined {
     // browsers
     if (/.+[Bb]rave/.test(userAgent)) return { name: `Brave`, type: 'browser' };
     if (/Opera\/|Macintosh.*OPR\/|Windows.*OPR\/|Mobile\/.* OPT\//.test(userAgent)) return { name: `Opera`, type: 'browser' };
-    if (/(Xbox.+Edg?\/|Android.+EdgA\/|iPhone.+EdgiOS\/|Macintosh.+MacEdgeClient\/|Windows Phone.+Edge?\/|Windows.+Edge?\/|X11.+Edge?\/)/.test(userAgent)) return { name: `Edge`, type: 'browser' };
+    if (/Xbox.+Edg?\/|Android.+EdgA\/|iPhone.+EdgiOS\/|Macintosh.+MacEdgeClient\/|Windows Phone.+Edge?\/|Windows.+Edge?\/|X11.+Edge?\/|\(Macintosh;.+ Edg\/\d/.test(userAgent)) return { name: `Edge`, type: 'browser' };
     if (/^.*Android.*Chrome\/|CrOS.*Chrome\/|Linux.*Chrome\/|Mac OS X.*Chrome\/|Windows.*Chrome\/|iPad.*CriOS\/|iPhone.*CriOS\/|^Chrome\/\d.*CFNetwork|X11.*Chrome\//.test(userAgent)) return { name: `Chrome`, type: 'browser' };
     if (/Firefox\/|(Android|iPhone|iPad).*Focus\/| FxiOS\//.test(userAgent)) return { name: `Firefox`, type: 'browser' };
     if (/MSIE | Trident\//.test(userAgent)) return { name: `Internet Explorer`, type: 'browser' };

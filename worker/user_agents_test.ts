@@ -24,7 +24,7 @@ Deno.test({
 
 // GENERATED
 
-// from user-agents-v2@158e96530f64c07adfaec53a0a21a0cf1520563d (2026-11-30T20:28:02Z)
+// from user-agents-v2@3fafc96f95b444739448e33bb2c18226f4952245 (2026-12-05T23:37:05Z)
 
 const botTests = {
     '7Siters/1.1 (+https://7ooo.ru/siters/)': { type: 'bot', name: `7Siters Crawler` },
@@ -141,6 +141,8 @@ const botTests = {
     'meta-externalagent/1.1 ( https://developers.facebook.com/docs/sharing/webmasters/crawler)': { type: 'bot', name: `Facebook Bot` },
     '"meta-externalagent/1.1 ( https://developers.facebook.com/docs/sharing/webmasters/crawler)"': { type: 'bot', name: `Facebook Bot` },
     'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 (compatible; meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))': { type: 'bot', name: `Facebook Bot` },
+    'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 (compatible; meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))': { type: 'bot', name: `Facebook Bot` },
+    'meta-externalfetcher/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler)': { type: 'bot', name: `Facebook Bot` },
     'Feedly/1.0 (+http://www.feedly.com/fetcher.html; like FeedFetcher-Google)': { type: 'bot', name: `Feedly` },
     'Mozilla/5.0 (compatible; Feedspot/1.0 (+https://www.feedspot.com/fs/fetcher; like FeedFetcher-Google)': { type: 'bot', name: `Feedspot Fetcher` },
     'fetch-container/1.0': { type: 'bot', name: `Fetch Container` },
@@ -949,6 +951,8 @@ const appTests = {
     'Kodi/15.2 (Linux; Android 5.1; QM152E Build/LMY47D) Android/5.1.0 Sys_CPU/armv7l App_Bitness/32 Version/15.2-Git:2015-10-27-17fa8da': { type: 'app', name: `Kodi` },
     'KREAFUNK/1.7 CFNetwork/711.3.18 Darwin/14.0.0': { type: 'app', name: `KREAFUNK` },
     'labs/0.1.1.5 CFNetwork/711.2.23 Darwin/14.0.0': { type: 'app', name: `labs` },
+    'Lattercast/44 CFNetwork/3826.500.62 Darwin/25.0.0': { type: 'app', name: `Lattercast` },
+    'Lattercast%20Watch%20App/44 CFNetwork/3826.500.62 Darwin/25.0.0': { type: 'app', name: `Lattercast` },
     'Laughable/2.1.6.1 CFNetwork/808.1.4 Darwin/16.1.0': { type: 'app', name: `Laughable` },
     'lesechos/Android': { type: 'app', name: `LesEchos` },
     'lesechos/iOS': { type: 'app', name: `LesEchos` },
@@ -1496,6 +1500,8 @@ const browserTests = {
     'Mozilla/5.0 (iPad; CPU OS 15_6_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 OPT/3.2.13': { type: 'browser', name: `Opera` },
     'Mozilla/5.0 (Windows NT 10.0; Win64; x64; WebView/3.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.36 Edge/16.16299': { type: 'browser', name: `Edge` },
     'Mozilla/5.0 (X11) AppleWebKit/62.41 (KHTML, like Gecko) Edge/17.10859 Safari/452.6': { type: 'browser', name: `Edge` },
+    'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.4370.61': { type: 'browser', name: `Edge` },
+    'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7_12 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 EdgiOS/158.4370.45 Mobile/15E148 Safari/605.1.15': { type: 'browser', name: `Edge` },
     'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_10_5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/54.0.2840.71 Safari/537.36': { type: 'browser', name: `Chrome` },
     'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/77.0.3865.120 Safari/537.36': { type: 'browser', name: `Chrome` },
     'Chrome/103.0.5060.63 CFNetwork/1390 Darwin/22.0.0': { type: 'browser', name: `Chrome` },
