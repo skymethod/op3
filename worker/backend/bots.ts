@@ -70,6 +70,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'DiarizationPodcastDownloader/1.0 (public episode download)',
     'dossier/0.1 (podcast research; contact via repo)',
     'DoubleTap-LivePlayout-Ingest/1.0 (+https://blindguystudio.com)',
+    'Drupal/11.4.14 (+https://www.drupal.org/) GuzzleHttp/7',
     'DSC-Archive-Download/1.0',
     'DuplexChat-dataset-fetcher/1.0 (academic speech research; one-time fetch of episodes listed in the DuplexChat manifest)',
     'DuplexIO/0.1 (podcast conversation pipeline evaluation)',
@@ -2369,4 +2370,8 @@ const botIpHashes = new Set([
     'b9a84701449269fb4a06d3d42eacd0fd76590d59', // 2026-12-04 for 2026-12-03 22773  cox        Overcast
     'f16c04e159c16b9bad2a702b14168c2effe15902', // 2026-12-04 for 2026-12-03 14618  amazon     DeepDuplexDataFactory/1.0 (+https://github.com/deepduplex)
     'fa3f6da47dccc124ce4d49d41d73c2b675b731c4', // 2026-12-04 for 2026-12-03 19413  roanoke    Overcast
+    '025b441442f717f8dcb438acceeccfb9fba1523a', // 2026-12-06 for 2026-12-05 202306 hostglobal Safari
+    '571201d3178a0eb0ab2fc48ef1f3132bb7f17756', // 2026-12-06 for 2026-12-05 40021  contabo    Drupal/11.4.14 (+https://www.drupal.org/) GuzzleHttp/7
+    'a65f51e31bcf797f21d9586c1e6dc67feb5f8c83', // 2026-12-06 for 2026-12-05 19122  estruxture Chrome
+    'fe55ec217b14a4e9b388ebb73b249e2d9672130a', // 2026-12-06 for 2026-12-05 32133  tingfiber  Overcast
 ]);
