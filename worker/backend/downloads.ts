@@ -15,7 +15,7 @@ import { computeUserAgentEntityResult } from '../user_agents.ts';
 import { isValidUuid } from '../uuid.ts';
 import { AttNums } from './att_nums.ts';
 import { Blobs, Multiput } from './blobs.ts';
-import { computeBotType, isBotIpHash, isWebWidgetHostname } from './bots.ts';
+import { computeBotType, computeUserAgentBotType, isBotIpHash, isWebWidgetHostname } from './bots.ts';
 import { queryPackedRedirectLogsFromHits } from './hits_common.ts';
 import { isRetryableErrorFromR2 } from './r2_bucket_blobs.ts';
 import { isValidPartition } from './show_controller_model.ts';
@@ -110,6 +110,10 @@ export async function computeHourlyDownloads(hour: string, { statsBlobs, rpcClie
                 tags = (tags ? `${tags},unknown-crosszone` : 'unknown-crosszone');
             }
             if (hashedIpAddress && isBotIpHash({ hashedIpAddress, asn, agentType, agentName, deviceName, destinationServerUrl, regionCode, date, referrerType })) tags = (tags ? `${tags},bot-ip` : 'bot-ip');
+            if (userAgent) {
+                const uaBotType = computeUserAgentBotType({ userAgent });
+                if (uaBotType) tags = (tags ? `${tags},${uaBotType}` : uaBotType);
+            }
 
             const line = [ serverUrl, audienceId, time, hashedIpAddress, agentType, agentName, deviceType, deviceName, referrerType, referrerName, countryCode, continentCode, regionCode, regionName, timezone, metroCode, asn, tags ].map(v => v ?? '').join('\t') + '\n';
             const chunkIndex = chunks.length;

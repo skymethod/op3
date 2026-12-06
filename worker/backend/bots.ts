@@ -1,4 +1,6 @@
-export type BotType = 'bot' | 'bot-lib' | 'unknown-bot' | 'bot-ip' | 'opera-desktop-sans-referrer' | 'no-ua' | 'podverse-web-preload' | 'web-widget-preload' | 'crosszone' | 'referrer-preload';
+export type BotType = 'bot' | 'bot-lib' | 'unknown-bot' | 'bot-ip' | 'opera-desktop-sans-referrer' | 'no-ua' | 'podverse-web-preload' | 'web-widget-preload' | 'crosszone' | 'referrer-preload' | UserAgentBotType;
+export type UserAgentBotType = 'bot-ua-bf';
+const UserAgentBotTypes: UserAgentBotType[] = [ 'bot-ua-bf' ];
 
 export function computeBotType({ agentType, agentName = '', deviceType, referrerName, tags = '', date }: { agentType: string, agentName?: string, deviceType?: string, referrerName?: string, tags?: string, date: string }): BotType | undefined {
     if (agentType === 'bot') return 'bot'; // easy
@@ -28,6 +30,11 @@ export function computeBotType({ agentType, agentName = '', deviceType, referrer
 
     // 2026-09-17: Observed web player preload
     if (date >= '2026-09-10' && referrerName === 'mytuner-radio.com') return 'referrer-preload';
+
+    // 2026-12-06: Obvious user-agent spoofs
+    for (const t of UserAgentBotTypes) {
+        if (tags.includes(t)) return t;
+    }
 }
 
 export const EXTRA_BOT_USER_AGENTS = [
@@ -296,6 +303,10 @@ export const EXTRA_BOT_USER_AGENTS = [
 
 export function isWebWidgetHostname(hostname: string): boolean {
     return knownWebWidgetHostnames.has(hostname);
+}
+
+export function computeUserAgentBotType({ userAgent: ua }: { userAgent: string }): UserAgentBotType | undefined {
+    if (/\bChrome\/\d/.test(ua) && !/AppleWebKit\/537\.36\b/.test(ua)) return 'bot-ua-bf'; // "Chrome/" token present but WebKit isn't the frozen Blink value → fake
 }
 
 export function isBotIpHash({ hashedIpAddress, destinationServerUrl, asn, agentType, agentName, deviceName, regionCode, date, referrerType }: { hashedIpAddress: string, destinationServerUrl: string, asn: string, agentType: string, agentName: string | undefined, deviceName: string | undefined, regionCode: string, date: string, referrerType: string | undefined }): boolean {
