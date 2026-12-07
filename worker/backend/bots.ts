@@ -170,6 +170,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'Mozilla/5.0 (Windows NT 10.0; Win64; x64) BibleStudy/1.0',
     'Mozilla/5.0 (Windows NT 10.0; Win64; x64) NoAgendaArchiver/2.2',
     'Mozilla/5.0 (Windows NT 10.0; Win64; x64) PodcastCorpus/1.0',
+    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) podtag/1.0',
     'Mozilla/5.0 (X11; Linux x86_64) AeVox-research/0.1',
     'Mozilla/5.0 (X11; Linux x86_64) BibleStudy/1.0',
     'Mozilla/5.0 (X11; Linux x86_64) dsc-offline-archive (personal offline copy)',
@@ -2385,4 +2386,12 @@ const botIpHashes = new Set([
     '571201d3178a0eb0ab2fc48ef1f3132bb7f17756', // 2026-12-06 for 2026-12-05 40021  contabo    Drupal/11.4.14 (+https://www.drupal.org/) GuzzleHttp/7
     'a65f51e31bcf797f21d9586c1e6dc67feb5f8c83', // 2026-12-06 for 2026-12-05 19122  estruxture Chrome
     'fe55ec217b14a4e9b388ebb73b249e2d9672130a', // 2026-12-06 for 2026-12-05 32133  tingfiber  Overcast
+    '0ffcd5e524dd6e81185b1d50feddaf1011f6b822', // 2026-12-07 for 2026-12-06 31898  oracle     Chrome
+    '186f283211232e052025ac8d0de011146448616f', // 2026-12-07 for 2026-12-06 7018   att        Overcast
+    '4c0686ee1cd4d0c651ab9b2db689595ca2de3367', // 2026-12-07 for 2026-12-06 31898  oracle     Chrome
+    '8ac4d12e7f655e3b28977da7e35fba6836fc21ae', // 2026-12-07 for 2026-12-06 31898  oracle     Chrome
+    'c4d4892d03263d028d6a8c6eb9f52d862fef6243', // 2026-12-07 for 2026-12-06 208137 feoprest   Safari
+    'c6073338ab1525e2ae69eb08d0615bc7c9626d60', // 2026-12-07 for 2026-12-06 1221   telstra    Mozilla/5.0 (Windows NT 10.0; Win64; x64) podtag/1.0, curl, Overcast
+    'c93aff029f6e4ee8726280f9df29c3a5ea5e05af', // 2026-12-07 for 2026-12-06 8075   microsoft  Internet Explorer, Edge, Firefox, Chrome, Opera, Safari, Mozilla/4.78 (Windows 2000; U) Opera 6.04  [de], Mozilla/5.0 (Windows NT 5.0; U) Opera 7.21  [en], Mozilla/5.0 (Windows NT 5.1; U; en) Opera 8.0, Mozilla/5.0 (X11; U; Linux i686; en-US; rv:1.9.2.1) Gecko/20100122 firefox/3.6.1, Mozilla/5.0 (Windows ME; U) Opera 6.05  [de], Mozilla/5.0 (Windows NT 5.0; U) Opera 7.11  [en], Mozilla/5.0 (Windows 98; U) Opera 5.12  [de], Mozilla/5.0 (Windows NT 5.1; U; de) Opera 8.52, Mozilla/5.0 (Windows NT 5.1; U; fr) Opera 8.51, Mozilla/5.0 (Windows 2000; U) Opera 6.04  [en], Mozilla/5.0 (Windows NT 5.1; U; pl) Opera 8.54
+    'e34c6ce3f78818ce8d0681b27712003828c87567', // 2026-12-07 for 2026-12-06 31898  oracle     Chrome
 ]);
