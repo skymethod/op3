@@ -24,9 +24,11 @@ Deno.test({
 
 // GENERATED
 
-// from user-agents-v2@3fafc96f95b444739448e33bb2c18226f4952245 (2026-12-05T23:37:05Z)
+// from user-agents-v2@b67f9527fc059118b552c6052575bcdd04b00b29 (2026-12-07T13:14:20Z)
 
 const botTests = {
+    '1PodcastAppFetcher/1.0 (+https://1podcastapp.com/fetcher)': { type: 'bot', name: `1PodcastAppFetcher` },
+    '1PodcastApp/1.0 (server; +https://1podcastapp.com/fetcher)': { type: 'bot', name: `1PodcastAppFetcher` },
     '7Siters/1.1 (+https://7ooo.ru/siters/)': { type: 'bot', name: `7Siters Crawler` },
     'AAABot': { type: 'bot', name: `AAABot - unknown bot` },
     'acast-tester/1.0': { type: 'bot', name: `Acast Tester` },
@@ -100,6 +102,7 @@ const botTests = {
     'Castopod/1.1.2': { type: 'bot', name: `Castopod` },
     'Tentacles, Like iTunes': { type: 'bot', name: `Castro automated actions` },
     'TerraCotta https://github.com/CeramicTeam/CeramicTerracotta': { type: 'bot', name: `Ceramic Terracotta Crawler` },
+    'ChilloFetcher/1.0 (+https://chilloradio.com)': { type: 'bot', name: `ChilloFetcher` },
     'ChristianityAtScaleBot/1.0 (+https://christianityatscale.com/bot; bot@christianityatscale.com)': { type: 'bot', name: `Christianity at Scale Bot` },
     'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ClaudeBot/1.0; +claudebot@anthropic.com)': { type: 'bot', name: `Claudebot` },
     'clipgenie-service-worker': { type: 'bot', name: `clipgenie-service-worker` },
@@ -368,6 +371,7 @@ const botTests = {
     'SPoRC-Research-Downloader/1.0': { type: 'bot', name: `SPoRC Research Downloader` },
     'Spotify/1.0': { type: 'bot', name: `Spotify cache service` },
     'spotify-rss-whisper-pipeline/0.1 (Windows local batch downloader/transcriber)': { type: 'bot', name: `spotify-rss-whisper-pipeline` },
+    'StaticRadioBot/1.0 (+https://staticradio.app; audio analysis, not a listener)': { type: 'bot', name: `Static Radio Audio Analysis` },
     'Mozilla/5.0 (compatible; SputnikTranscribe/1.0; +https://sputnikintelligence.com)': { type: 'bot', name: `SputnikTranscribe` },
     'SubstackContentFetch/1.0 (https://substack.com/)': { type: 'bot', name: `Substack Content Fetcher` },
     'Mozilla/5.0 (compatible; SummarizeCasts-Worker/1.0)': { type: 'bot', name: `SummarizeCasts` },
@@ -415,6 +419,8 @@ const botTests = {
 };
 
 const appTests = {
+    '1PodcastApp/0.1.480 (iPhone; iOS 26.1)': { type: 'app', name: `1PodcastApp` },
+    '1PodcastApp/0.1.480 (iPad; iOS 26.1)': { type: 'app', name: `1PodcastApp` },
     'Abandon/1.15.28.58.6 CFNetwork/711.3.18 Darwin/14.0.0': { type: 'app', name: `Abandon` },
     'Acast/3989 CFNetwork/758.4.3 Darwin/15.5.0': { type: 'app', name: `Acast` },
     'Accompany/462 CFNetwork/758.5.3 Darwin/15.6.0': { type: 'app', name: `Accompany` },
@@ -635,10 +641,14 @@ const appTests = {
     'Casts/652 CFNetwork/758.2.8 Darwin/15.0.0': { type: 'app', name: `Casts` },
     'CCGF/4.4.1 CFNetwork/758.5.3 Darwin/15.6.0': { type: 'app', name: `CCGF` },
     'CEBrowser/2.5.2.4 CFNetwork/711.1.12 Darwin/14.0.0': { type: 'app', name: `CEBrowser` },
+    'StaticRadio/1.0.23 (iOS; +https://staticradio.app)': { type: 'app', name: `Static Radio` },
+    'StaticRadio/1.0.23 (Android; +https://staticradio.app)': { type: 'app', name: `Static Radio` },
+    'StaticRadio/1.0.23 (macOS; +https://staticradio.app)': { type: 'app', name: `Static Radio` },
     'cz.ceskeappky.podcasty': { type: 'app', name: `České Podcasty` },
     'CFC/1 CFNetwork/711.3.18 Darwin/14.0.0': { type: 'app', name: `CFC` },
     'CHCLeaders/11 CFNetwork/894 Darwin/17.4.0': { type: 'app', name: `CHCLeaders` },
     'Childress/1 CFNetwork/1107.1 Darwin/19.0.0': { type: 'app', name: `Childress` },
+    'Chillo/1.0 (+https://chilloradio.com)': { type: 'app', name: `Chillo` },
     'chorus/698 CFNetwork/811.5.4 Darwin/16.6.0': { type: 'app', name: `chorus` },
     'Christian Life Austin/4.9.4 CFNetwork/893.14.2 Darwin/17.3.0': { type: 'app', name: `Christian Life Austin` },
     'Mozilla/5.0 (CrKey armv7l 1.8.17977) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/31.0.1650.0 Safari/537.36': { type: 'app', name: `Chromecast device` },
@@ -1088,6 +1098,8 @@ const appTests = {
     'Patreon/125.37.0.15 (Android; Android 16; Scale/3.00)': { type: 'app', name: `Patreon` },
     'Patreon/125.35.0.10 (iPhone; iOS 18.0.1; Scale/3.00)': { type: 'app', name: `Patreon` },
     'PeaCast/0.7': { type: 'app', name: `PeaCast` },
+    'Pelevo/1.0.0 (Linux; Android 14; SM-S911U)': { type: 'app', name: `Pelevo` },
+    'Pelevo/1.0.0 (iPhone; iOS 17.5; iPhone15,2)': { type: 'app', name: `Pelevo` },
     'phonostar-Player/4.08': { type: 'app', name: `phonostar Radio-App` },
     'Pinepods/0.8.1 b20252203 (phone;android BP2A.250605.031.A3.S931U1UES7BYLR) https://github.com/madeofpendletonwool/pinepods': { type: 'app', name: `Pinepods` },
     'Playapod/2.4.11': { type: 'app', name: `Playapod` },
@@ -1316,6 +1328,8 @@ const appTests = {
     'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Gecko/20100101 Thunderbird/102.4.1': { type: 'app', name: `Mozilla Thunderbird` },
     'Mozilla/5.0 (iPhone; CPU iPhone OS 13_1_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 musical_ly_17.5.0 JsSdk/2.0 NetType/WIFI Channel/App Store ByteLocale/nl Region/NL ByteFullLocale/nl-NL WKWebView/1': { type: 'app', name: `TikTok` },
     'TREBLE/1.0': { type: 'app', name: `Treble` },
+    'Tripod/2026.8 (iOS; +https://tripod.benricemccarthy.com/crawler)': { type: 'app', name: `Tripod` },
+    'Tripod/63 CFNetwork/3860.200.71 Darwin/25.1.0': { type: 'app', name: `Tripod` },
     'Tubidy FM/1 CFNetwork/1335.0.3.4 Darwin/21.6.0': { type: 'app', name: `Tubidy Fm Offline Music Player` },
     'Tubidy%20FM/1 CFNetwork/1568.300.101 Darwin/24.2.0': { type: 'app', name: `Tubidy Fm Offline Music Player` },
     'Tumult': { type: 'app', name: `Tumult` },
@@ -1685,6 +1699,7 @@ const deviceTests = {
     'Kenwood;CR-ST700SCD;d6b97f06634d476e946238ef2b8eb4e0;;tpapi;3.198.55': { type: 'device', name: `Other Smart Speaker` },
     'Audizio;Adria;902ce3b9eaa84026afcb93aa46002b5a;;tpapi;3.200.445': { type: 'device', name: `Other Smart Speaker` },
     'Argon;Stream3;bafeb878ad744864bd2021cbb5988111;;tpapi;3.200.445': { type: 'device', name: `Other Smart Speaker` },
+    'Chillo/1.0 (+https://chilloradio.com)': { type: 'device', name: `Other Smart Speaker` },
     'Mozilla/5.0 (X11; OpenBSD i386) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/36.0.1985.125 Safari/537.36': { type: 'device', name: `Other Computer` },
     'Mozilla/5.0 (X11; NetBSD) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/27.0.1453.116 Safari/537.36': { type: 'device', name: `Other Computer` },
     'Mozilla/5.0 (Mobile; Nokia_8110_4G; rv:48.0) Gecko/48.0 Firefox/48.0 KAIOS/2.5.1 PodKast': { type: 'device', name: `Other Mobile Device` },
@@ -1801,6 +1816,8 @@ const referrerTests = {
     'https://open.spotify.com/show/3vhBp6pPJEYgGfOXGU8ogu': { type: 'referrer', name: `Spotify` },
     'https://open.spotify.com/': { type: 'referrer', name: `Spotify` },
     'https://api-partner.spotify.com/': { type: 'referrer', name: `Spotify` },
+    'https://staticradio.app/listen/': { type: 'referrer', name: `Static Radio` },
+    'https://staticradio.app/': { type: 'referrer', name: `Static Radio` },
     'https://app.stitcher.com/': { type: 'referrer', name: `Stitcher` },
     'https://www.stitcher.com/podcast/mile-marker-181/e/57173832?autoplay=true': { type: 'referrer', name: `Stitcher` },
     'https://classic.stitcher.com/': { type: 'referrer', name: `Stitcher` },
