@@ -19,7 +19,7 @@ export type EntityResult = Entity & { device?: Entity, referrer?: Entity };
 
 // GENERATED
 
-// from user-agents-v2@b67f9527fc059118b552c6052575bcdd04b00b29 (2026-12-07T13:14:20Z)
+// from user-agents-v2@00ca90a30a6ad8e8254db8a7d0c22dfdaa077b47 (2026-12-07T15:10:08Z)
 
 export function findUserAgentEntity(userAgent: string): Entity | undefined {
 
@@ -913,6 +913,7 @@ export function findUserAgentEntity(userAgent: string): Entity | undefined {
     if (/^Vo\//.test(userAgent)) return { name: `Vo`, type: 'app' };
     if (/^Vodacast/.test(userAgent)) return { name: `Vodacast`, type: 'app' };
     if (/^Voiz FM\//.test(userAgent)) return { name: `Voiz FM`, type: 'app' };
+    if (/^WaveCast\/|^WaveCast%20Watch%20App\/|^Mozilla\/.* Wavecast\//.test(userAgent)) return { name: `WaveCast`, type: 'app' };
     if (/^Wavlake\//.test(userAgent)) return { name: `Wavlake`, type: 'app' };
     if (/^Winamp/.test(userAgent)) return { name: `Winamp`, type: 'app' };
     if (/^WeCast\//.test(userAgent)) return { name: `WeCast`, type: 'app' };
@@ -985,6 +986,7 @@ export function findUserAgentEntity(userAgent: string): Entity | undefined {
     if (/okhttp/.test(userAgent)) return { name: `okhttp`, type: 'library', category: 'bot' };
     if (/^PRDownloader$/.test(userAgent)) return { name: `PRDownloader`, type: 'library' };
     if (/^python-httpx\//.test(userAgent)) return { name: `python-httpx`, type: 'library', category: 'bot' };
+    if (/^python-httpx2\//.test(userAgent)) return { name: `python-httpx2`, type: 'library', category: 'bot' };
     if (/^react-native-track-player\//.test(userAgent)) return { name: `react-native-track-player`, type: 'library' };
     if (/request\.js/.test(userAgent)) return { name: `Request (node)`, type: 'library', category: 'bot' };
     if (/^reqwest\/\d/.test(userAgent)) return { name: `reqwest (rust)`, type: 'library' };

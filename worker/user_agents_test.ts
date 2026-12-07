@@ -24,7 +24,7 @@ Deno.test({
 
 // GENERATED
 
-// from user-agents-v2@b67f9527fc059118b552c6052575bcdd04b00b29 (2026-12-07T13:14:20Z)
+// from user-agents-v2@00ca90a30a6ad8e8254db8a7d0c22dfdaa077b47 (2026-12-07T15:10:08Z)
 
 const botTests = {
     '1PodcastAppFetcher/1.0 (+https://1podcastapp.com/fetcher)': { type: 'bot', name: `1PodcastAppFetcher` },
@@ -1360,6 +1360,10 @@ const appTests = {
     'VLC/3.0.8 LibVLC/3.0.8': { type: 'app', name: `VLC media player` },
     'Vo/1.0 (Podcast Player; +https://vo.fm)': { type: 'app', name: `Vo` },
     'Voiz FM/10.1.0 (Linux;Android 8.1.0) ExoPlayerLib/2.9.3': { type: 'app', name: `Voiz FM` },
+    'WaveCast/1.2 (iPhone; iOS 27.2.1; +https://wavecast.fm)': { type: 'app', name: `WaveCast` },
+    'WaveCast/3 CFNetwork/3896.200.61 Darwin/27.2.0': { type: 'app', name: `WaveCast` },
+    'WaveCast%20Watch%20App/26 CFNetwork/3896.200.61 Darwin/27.2.0': { type: 'app', name: `WaveCast` },
+    'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Wavecast/1.0.0 Chrome/152.0.7977.130 Electron/44.5.1 Safari/537.36': { type: 'app', name: `WaveCast` },
     'Wavlake/0.0.2 iPhone 11/35 https://wavlake.com': { type: 'app', name: `Wavlake` },
     'Wavlake/0.0.1 Android 18/34 https://wavlake.com': { type: 'app', name: `Wavlake` },
     'WinampMPEG/2.7': { type: 'app', name: `Winamp` },
@@ -1482,6 +1486,7 @@ const libraryTests = {
     'okhttp/3.11.0': { type: 'library', name: `okhttp` },
     'PRDownloader': { type: 'library', name: `PRDownloader` },
     'python-httpx/0.18.2': { type: 'library', name: `python-httpx` },
+    'python-httpx2/2.16.0': { type: 'library', name: `python-httpx2` },
     'react-native-track-player/0.5.1 (Linux;Android 12) ExoPlayerLib/2.18.1': { type: 'library', name: `react-native-track-player` },
     'reqwest/0.9.19': { type: 'library', name: `reqwest (rust)` },
     'go-resty/2.10.0 (https://github.com/go-resty/resty)': { type: 'library', name: `resty (go)` },
