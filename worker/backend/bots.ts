@@ -2425,4 +2425,6 @@ const botIpHashes = new Set([
     'c6073338ab1525e2ae69eb08d0615bc7c9626d60', // 2026-12-07 for 2026-12-06 1221   telstra    Mozilla/5.0 (Windows NT 10.0; Win64; x64) podtag/1.0, curl, Overcast
     'c93aff029f6e4ee8726280f9df29c3a5ea5e05af', // 2026-12-07 for 2026-12-06 8075   microsoft  Internet Explorer, Edge, Firefox, Chrome, Opera, Safari, Mozilla/4.78 (Windows 2000; U) Opera 6.04  [de], Mozilla/5.0 (Windows NT 5.0; U) Opera 7.21  [en], Mozilla/5.0 (Windows NT 5.1; U; en) Opera 8.0, Mozilla/5.0 (X11; U; Linux i686; en-US; rv:1.9.2.1) Gecko/20100122 firefox/3.6.1, Mozilla/5.0 (Windows ME; U) Opera 6.05  [de], Mozilla/5.0 (Windows NT 5.0; U) Opera 7.11  [en], Mozilla/5.0 (Windows 98; U) Opera 5.12  [de], Mozilla/5.0 (Windows NT 5.1; U; de) Opera 8.52, Mozilla/5.0 (Windows NT 5.1; U; fr) Opera 8.51, Mozilla/5.0 (Windows 2000; U) Opera 6.04  [en], Mozilla/5.0 (Windows NT 5.1; U; pl) Opera 8.54
     'e34c6ce3f78818ce8d0681b27712003828c87567', // 2026-12-07 for 2026-12-06 31898  oracle     Chrome
+    '4a8c868343cb1013f3e20e265e81494957ac0aa4', // 2026-12-08 for 2026-12-07 852    telus      Overcast
+    'aa37e5c96c8ced3901e6396185a9e0add2e0f5f2', // 2026-12-08 for 2026-12-07 1257   tele2      Overcast
 ]);
