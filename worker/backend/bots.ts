@@ -40,6 +40,7 @@ export function computeBotType({ agentType, agentName = '', deviceType, referrer
 export const EXTRA_BOT_USER_AGENTS = [
     'ai-music-detector-benchmark-downloader/0.1',
     'aidetect/0.1',
+    'airabbitCatalog/0.1 (+https://github.com/airorbit; stream directory health checker)',
     'AIXBrowser-Podcast-Playback-Check/1.0',
     'amilabs-interleaved-research/0.1 (sanghyun@amilabs.xyz)',
     'ANTWORT-research/0.1',
@@ -61,6 +62,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'BitcoinEducationArchive/1.0',
     'boostmebitch-measure/1.0',
     'BR-SiteMonitor/1.6 (+https://portal.learnwell.net/status/)',
+    'BunkEntertainmentPodcastMonitor/1.0 (chris@bunkentertainment.com)',
     'CarmenASRResearch/1.0 (+https://askcarmen.eu)',
     'CastopodMobile/0.1 (transcriber)',
     'ChariotPodcastFetcher/1.0',
@@ -113,7 +115,9 @@ export const EXTRA_BOT_USER_AGENTS = [
     'instance:5045-slk-podcast-scraper@prdapp47',
     'InworldTTS-DataPipeline/1.0 (+research dataset collection; contact yufei@inworld.ai)',
     'IssueChecker/1.0 (podcast feed reader)',
+    'jili-language-collector/1.0',
     'K Capital AVATAR archive (podcast keep-fresh; admin@k-capital.ch)',
+    'kb-podcast-ingester/1.0',
     'KevinHuInvestmentPodcastResearch/0.4 (episode asset audit)',
     'koalaforge-podcast-refresh/1.0 (+https://muse.ai)',
     'KoshUrlCopy/0.1',
@@ -149,6 +153,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'Mozilla/5.0 (compatible; jamie-loader/1.0)',
     'Mozilla/5.0 (compatible; no-agenda-diarization-tool/1.0)',
     'Mozilla/5.0 (compatible; NoAgendaArchiveDownloader/1.0)',
+    'Mozilla/5.0 (compatible; podcast-archiver)',
     'Mozilla/5.0 (compatible; podcast-audio-fetch/1.0)',
     'Mozilla/5.0 (compatible; podcast-collection/1.1; NYU CSMaP research)',
     'Mozilla/5.0 (compatible; podcast-duration/1.0)',
@@ -158,6 +163,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'Mozilla/5.0 (compatible; PodcastFeedReader/1.0)',
     'Mozilla/5.0 (compatible; PodcastUrlChecker/1.0)',
     'Mozilla/5.0 (compatible; PodricBot/1.0; +http://podric.com)',
+    'Mozilla/5.0 (compatible; research-inventory/0.1)',
     'Mozilla/5.0 (compatible; research-podcast-fetch/1.0)',
     'Mozilla/5.0 (compatible; social-post podcast indexer)',
     'Mozilla/5.0 (compatible; SputnikTranscribe/1.0; +https://sputnikintelligence.com)',
@@ -166,6 +172,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'Mozilla/5.0 (compatible; Thinkbot/0.5.8; +In_the_test_phase,_if_the_Thinkbot_brings_you_trouble,_please_block_its_IP_address._Thank_you.)',
     'Mozilla/5.0 (compatible; TrackPodcasts/1.0; +https://trackpodcasts.com)',
     'Mozilla/5.0 (compatible; TrimBrain/1.0; +https://trimbrain.ai)',
+    'Mozilla/5.0 (compatible; ZvukIngest/1.0; +https://zvuk.com)',
     'Mozilla/5.0 (Consilience Library harvest; MP26)',
     'Mozilla/5.0 (ListinUpPodcastArchive/1.0)',
     'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) podcast_dl/1.0',
@@ -256,6 +263,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'podcast-pipeline/0.1 (+https://github.com/)',
     'podcast-pull/1.0 (+personal podcast archive)',
     'podcast-repo-rss-parser/1.0',
+    'podcast-research-client/1.0',
     'podcast-transcriber/0.1',
     'podcast-transcripts/1.0 (+personal transcript archiver)',
     'podcast-trend-intel/0.1',
@@ -2441,4 +2449,16 @@ const botIpHashes = new Set([
     'e34c6ce3f78818ce8d0681b27712003828c87567', // 2026-12-07 for 2026-12-06 31898  oracle     Chrome
     '4a8c868343cb1013f3e20e265e81494957ac0aa4', // 2026-12-08 for 2026-12-07 852    telus      Overcast
     'aa37e5c96c8ced3901e6396185a9e0add2e0f5f2', // 2026-12-08 for 2026-12-07 1257   tele2      Overcast
+    '01970ffeb7b94aa9642ac24fb089a256fe8706bb', // 2026-12-09 for 2026-12-08 1257   tele2      Overcast
+    '650fdbc6d592f7327cc897e43db3537ed0b1bb66', // 2026-12-09 for 2026-12-08 401319 tensorwave Mozilla/5.0 (compatible; podcast-archiver)
+    '73b2ed7dd584a5075fa2b5ea0b90a23be3e8088b', // 2026-12-09 for 2026-12-08 1257   tele2      Overcast
+    '8c2593cf57ea91a1d2c86ff07fbd0d2811cacde0', // 2026-12-09 for 2026-12-08 20115  charter    Overcast, CastBox
+    '9053c22b0c54402cb00df3d598bddf9ffc6b4d23', // 2026-12-09 for 2026-12-08 1257   tele2      Overcast
+    'ad8508017e8b667c8dece07eca7feff07abda39e', // 2026-12-09 for 2026-12-08 401319 tensorwave Mozilla/5.0 (compatible; podcast-archiver)
+    'b63adad54e503b95e84998800e12c780b7509dcc', // 2026-12-09 for 2026-12-08 1257   tele2      Overcast
+    'b886b1e0020943e400cfb222329c350179fc71d7', // 2026-12-09 for 2026-12-08 207201 normann    AppleCoreMedia
+    'ba63f8177aaa2a4989faccf02cd6b93a295ef838', // 2026-12-09 for 2026-12-08 401319 tensorwave Mozilla/5.0 (compatible; podcast-archiver)
+    'dffeb383198ada0abd163d8c79d1daca710af65c', // 2026-12-09 for 2026-12-08 208172 proton     MediaMonkey, Chrome
+    'e69604e0480e66595295ba19ad19a7ad96c606ed', // 2026-12-09 for 2026-12-08 852    telus      Overcast
+    'f3f74b625c382bb7bc4239156d78bcd00181c0b0', // 2026-12-09 for 2026-12-08 401319 tensorwave Mozilla/5.0 (compatible; podcast-archiver)
 ]);
