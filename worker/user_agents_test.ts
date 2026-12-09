@@ -24,7 +24,7 @@ Deno.test({
 
 // GENERATED
 
-// from user-agents-v2@00ca90a30a6ad8e8254db8a7d0c22dfdaa077b47 (2026-12-07T15:10:08Z)
+// from user-agents-v2@a7e170b4cdc123e30c5036fe77c807e5d447927c (2026-12-09T23:23:10Z)
 
 const botTests = {
     '1PodcastAppFetcher/1.0 (+https://1podcastapp.com/fetcher)': { type: 'bot', name: `1PodcastAppFetcher` },
@@ -1222,6 +1222,9 @@ const appTests = {
     'Relevant Radio/Android 4.0.11 (moto g stylus (2022)/Android 12 Build S3RDES32.123-37-5-22)': { type: 'app', name: `Relevant Radio` },
     'Repod/2.9.0.363 CFNetwork/1240.0.4 Darwin/20.6.0 (iPhone/X iOS/14.7.1)': { type: 'app', name: `Repod` },
     'Repod/2.9.0.221 Mozilla/5.0 (Linux; Android 11; Pixel 3 Build/RQ3A.210905.001; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/94.0.4606.85 Mobile Safari/537.36': { type: 'app', name: `Repod` },
+    'reVolverPodcasts/2.0.0 (Linux;Android 14; Galaxy Store)': { type: 'app', name: `reVolver Podcasts` },
+    'reVolverPodcasts/1.0.2 (Linux;Android 15; Google Play)': { type: 'app', name: `reVolver Podcasts` },
+    'reVolverPodcasts/1.0.1 (iOS 18.1; App Store)': { type: 'app', name: `reVolver Podcasts` },
     'Roka Stereo/2.0.0 (com.goodbarber.rokastereo; build:110; iOS 13.7.0) Alamofire/4.8.2': { type: 'app', name: `Roka Stereo` },
     'Roku/DVP-9.10 (499.10E04121A)': { type: 'app', name: `Roku` },
     'gvfs/1.46.1': { type: 'app', name: `Rhythmbox` },

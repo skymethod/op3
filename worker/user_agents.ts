@@ -19,7 +19,7 @@ export type EntityResult = Entity & { device?: Entity, referrer?: Entity };
 
 // GENERATED
 
-// from user-agents-v2@00ca90a30a6ad8e8254db8a7d0c22dfdaa077b47 (2026-12-07T15:10:08Z)
+// from user-agents-v2@a7e170b4cdc123e30c5036fe77c807e5d447927c (2026-12-09T23:23:10Z)
 
 export function findUserAgentEntity(userAgent: string): Entity | undefined {
 
@@ -829,6 +829,7 @@ export function findUserAgentEntity(userAgent: string): Entity | undefined {
     if (/^Reeder\//.test(userAgent)) return { name: `Reeder`, type: 'app' };
     if (/^Relevant Radio\//.test(userAgent)) return { name: `Relevant Radio`, type: 'app' };
     if (/(^Repod\/.+iOS|^Repod\/.+Android)/.test(userAgent)) return { name: `Repod`, type: 'app' };
+    if (/^reVolverPodcasts\//.test(userAgent)) return { name: `reVolver Podcasts`, type: 'app' };
     if (/^Roka Stereo\//.test(userAgent)) return { name: `Roka Stereo`, type: 'app' };
     if (/^Roku\//.test(userAgent)) return { name: `Roku`, type: 'app' };
     if (/(^gvfs\/|^rhythmbox\/)/.test(userAgent)) return { name: `Rhythmbox`, type: 'app' };
