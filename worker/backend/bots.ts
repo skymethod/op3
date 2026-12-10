@@ -295,6 +295,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'PodGraph-sante/1.0 (+https://podgraph.app)',
     'PoDownloader/1.0 (RSS podcast downloader; contact: your_email@example.com)',
     'PodPulse/1.0 local-parakeet',
+    'Podquest/0.1 (+https://podquest.app)',
     'podradio2-audio-reachability/0.2 (+aiohttp from SE)',
     'Podscan Collector/2.0 (+https://podscan.fm)',
     'Podscud/1.0 (Enclosure Liveness; +https://podscud.com)',
@@ -2461,4 +2462,6 @@ const botIpHashes = new Set([
     'dffeb383198ada0abd163d8c79d1daca710af65c', // 2026-12-09 for 2026-12-08 208172 proton     MediaMonkey, Chrome
     'e69604e0480e66595295ba19ad19a7ad96c606ed', // 2026-12-09 for 2026-12-08 852    telus      Overcast
     'f3f74b625c382bb7bc4239156d78bcd00181c0b0', // 2026-12-09 for 2026-12-08 401319 tensorwave Mozilla/5.0 (compatible; podcast-archiver)
+    '1f340c1bfafc7dd955bf78ab42855c05341e747e', // 2026-12-10 for 2026-12-09 7922   comcast    Overcast
+    '2101cf3256fd38c2887f371e7340cdaf0dad3f7f', // 2026-12-10 for 2026-12-09 852    telus      Overcast
 ]);
