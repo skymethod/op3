@@ -42,6 +42,23 @@ interface CostDetail {
 
 const COSTS: Cost[] = [
     {
+        date: '2026-12-10',
+        description: 'Cloudflare invoice',
+        cost: 545.45,
+        detail: [
+            { description: 'Workers Paid Subscription', cost: 5.00 },
+            { description: 'Workers requests', cost: 41.78 },
+            { description: 'Durable Objects Compute', cost: 3.30 },
+            { description: 'Durable Objects Reads/Writes/Deletes', cost: 203.20 },
+            { description: 'Durable Objects Storage', cost: 8.20 },
+            { description: 'R2 Data Storage', cost: 75.93 },
+            { description: 'R2 Storage Operations', cost: 62.64 },
+            { description: 'Queues Operations', cost: 110.40 },
+            { description: 'Advanced Certificate Manager (op3.st)', cost: 10.00 },
+            { description: 'Cloudflare Pro Plan (op3.dev)', cost: 25.00 },
+        ]
+    },
+    {
         date: '2026-11-26',
         description: 'Micro.blog invoice',
         cost: 5.00,
