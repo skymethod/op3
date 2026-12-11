@@ -26,7 +26,8 @@ export function computeBotType({ agentType, agentName = '', deviceType, referrer
     if (tags.includes('unknown-crosszone')) return 'crosszone';
 
     // 2026-09-13: Observed four web players requesting the entire file before user playback
-    if (date >= '2026-08-01' && referrerName && [ 'noagendashow.net', 'talks.co', 'PodMatch', 'religionnews.com' ].includes(referrerName)) return 'referrer-preload';
+    if (date >= '2026-08-01' && referrerName && [ 'noagendashow.net', 'talks.co', 'religionnews.com' ].includes(referrerName)) return 'referrer-preload';
+    if (date >= '2026-08-01' && date <= '2026-11-21' && referrerName === 'PodMatch') return 'referrer-preload'; // 2026-12-10: verified fixed in 2026-11-21
 
     // 2026-09-17: Observed web player preload
     if (date >= '2026-09-10' && referrerName === 'mytuner-radio.com') return 'referrer-preload';
