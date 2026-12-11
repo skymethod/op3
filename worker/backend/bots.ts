@@ -77,6 +77,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'daily-digest/0.1 (+https://github.com/ahmadalli/jumbled/tree/main/projects/daily-digest)',
     'DataCollectPodcastIndex/1.0 (hao.wang@estie.co.jp)',
     'DataCollectSpotify/1.0 (conan1024hao@gmail.com)',
+    'DataDownloader/0.1 (academic research; Danish speech corpus)',
     'DataGen podcast fetch/1.0',
     'DCP-TTS-podcast-harvester/1.0 (research speech corpus; podcast client)',
     'ddt-vault-ingest/1.0',
@@ -182,16 +183,20 @@ export const EXTRA_BOT_USER_AGENTS = [
     'Mozilla/5.0 (Macintosh) board-advisor/1.0 (personal research index)',
     'Mozilla/5.0 (Macintosh) personal-archive',
     'Mozilla/5.0 (Macintosh) podcast-archive-downloader',
+    'Mozilla/5.0 (offline archive; personal research)',
+    'Mozilla/5.0 (personal archive download)',
     'Mozilla/5.0 (personal podcast archiver)',
     'Mozilla/5.0 (personal podcast downloader)',
     'Mozilla/5.0 (podcast client) exp1-podcast-transcripts',
     'Mozilla/5.0 (podcast client)',
     'Mozilla/5.0 (podcast research; contact: research@example.com)',
+    'Mozilla/5.0 (podcast research; personal use)',
     'Mozilla/5.0 (podcast-archiver; personal offline use)',
     'Mozilla/5.0 (podcast-downloader)',
     'Mozilla/5.0 (podcast-fetcher)',
     'Mozilla/5.0 (podcast-harvest; research)',
     'Mozilla/5.0 (podcast-player-check)',
+    'Mozilla/5.0 (podcast-research)',
     'Mozilla/5.0 (PrettyData Industry Watch)',
     'Mozilla/5.0 (research)',
     'Mozilla/5.0 (signalmusic podcast-dl)',
@@ -205,10 +210,12 @@ export const EXTRA_BOT_USER_AGENTS = [
     'Mozilla/5.0 (X11; Linux x86_64) AeVox-research/0.1',
     'Mozilla/5.0 (X11; Linux x86_64) BibleStudy/1.0',
     'Mozilla/5.0 (X11; Linux x86_64) dsc-offline-archive (personal offline copy)',
+    'Mozilla/5.0 (X11; Linux x86_64) HomeLabPodcastReader/1.0',
     'Mozilla/5.0 (X11; Linux x86_64) INA-DLWEB dlweb_podcast_ia_description/1.0',
     'Mozilla/5.0 (X11; Linux x86_64) podcast-dl/1.0',
     'Mozilla/5.0 (X11; Linux x86_64) podcast-transcripts/1.0 (personal archive)',
     'Mozilla/5.0 (X11; Linux x86_64) podmirror/1.1 (personal podcast client)',
+    'Mozilla/5.0 (X11; Linux x86_64) socrates-library/1.0 (private research archive)',
     'Mozilla/5.0 Gabble-feed-sample/1.0',
     'Mozilla/5.0 podcast-archive-downloader/1.0',
     'Mozilla/5.0 podcast-archiver)',
@@ -290,6 +297,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'PodcastResearchPipeline/1.0',
     'PodcastTopicResearch/1.0 (SURF Research Cloud)',
     'PodcastToText/1.0',
+    'PodcastTranscriptDownloader/1.0',
     'PodcastTranscriptFetcher/1.0 (research use)',
     'podchaser-language-downloader/1.0',
     'PodFinder/1.0 (+https://podfinder.com)',
@@ -352,6 +360,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'WhichPodcastClipBuilder/1.0 (+https://whichpodcast.com)',
     'WhichPodcastLinkCheck/1.0 (+https://whichpodcast.com)',
     'WhisperOpsPodcastCorpus/1.0 (+local research corpus)',
+    'WorkSurvivalKit/1.28 (public music availability check)',
     'WPMU DEV Broken Link Checker Local Engine',
     'Yearn-Podcast-Importer/1.0',
     'YotoPodcastApi-ffprobe/1.0',
@@ -2465,4 +2474,35 @@ const botIpHashes = new Set([
     'f3f74b625c382bb7bc4239156d78bcd00181c0b0', // 2026-12-09 for 2026-12-08 401319 tensorwave Mozilla/5.0 (compatible; podcast-archiver)
     '1f340c1bfafc7dd955bf78ab42855c05341e747e', // 2026-12-10 for 2026-12-09 7922   comcast    Overcast
     '2101cf3256fd38c2887f371e7340cdaf0dad3f7f', // 2026-12-10 for 2026-12-09 852    telus      Overcast
+    '03d1705fbdc26e4af6bd6ffd6d5c8c11d21c1c2f', // 2026-12-11 for 2026-12-10 20473  constant   Chrome, Safari, Firefox, Edge
+    '063809d840c26fd749ea0797909d219246b0a350', // 2026-12-11 for 2026-12-10 20473  constant   Chrome, Safari, Firefox, Edge
+    '245b4f9dffaa806de358be0f74eadfef42a76cff', // 2026-12-11 for 2026-12-10 20473  constant   Chrome, Safari, Firefox, Edge
+    '2f738878b7097ebd6cbdff42b7c5b9da128495fe', // 2026-12-11 for 2026-12-10 20473  constant   Chrome, Safari, Firefox, Edge
+    '405bb67940ab7dac468a0734ea16e735fd82e635', // 2026-12-11 for 2026-12-10 20473  constant   Chrome, Safari, Firefox, Edge
+    '47829a7221bde6675b306920785811ddb82c71f0', // 2026-12-11 for 2026-12-10 20473  constant   Chrome, Safari, Firefox, Edge
+    '4e643dd7cf7ff67b0b5d03422e4c4b7c410ef561', // 2026-12-11 for 2026-12-10 20473  constant   Chrome, Safari, Firefox, Edge
+    '564a8e7c1396015319d554b5027eab4a8f8b7360', // 2026-12-11 for 2026-12-10 20473  constant   Chrome, Safari, Firefox, Edge
+    '5754dbc71a6ecd21660b5b54d4d35d035af6a43d', // 2026-12-11 for 2026-12-10 20473  constant   Chrome, Safari, Firefox, Edge
+    '5e880d68fa0344e739a0e66a7e25e86f2362277c', // 2026-12-11 for 2026-12-10 20473  constant   Chrome, Safari, Firefox, Edge
+    '605d4cff15c805dd0174b2ea643f757e58fa0a4b', // 2026-12-11 for 2026-12-10 20473  constant   Chrome, Safari, Firefox, Edge
+    '661115f8c001cb2612ba594c9ebb74f8e06c9903', // 2026-12-11 for 2026-12-10 20473  constant   Chrome, Safari, Firefox, Edge
+    '6d76170234a49669cc03ba0fd26bc482bd59d162', // 2026-12-11 for 2026-12-10 14593  spacex     Overcast
+    '74ca1acbe754bd9996724d50670927824d805830', // 2026-12-11 for 2026-12-10 20473  constant   Chrome, Safari, Firefox, Edge
+    '78951ecc4619e6c361a8a862772e6eb8dbbb7176', // 2026-12-11 for 2026-12-10 12322  freesas    Chrome, AntennaPod
+    '8121958efdcc33746ddb06c44fb53349b146691e', // 2026-12-11 for 2026-12-10 52362  servicios  AppleCoreMedia
+    '86aaa3cb070f74710efe0010fb36481f7ab4f349', // 2026-12-11 for 2026-12-10 20473  constant   Chrome, Safari, Firefox, Edge
+    'b639f90a9fe28c795fffbcf1ce24a48eb2b23221', // 2026-12-11 for 2026-12-10 204428 ssnet      Firefox, Internet Explorer, Chrome
+    'bf65334afc949e5b383c9f0a4e1f1d8fd69b5e85', // 2026-12-11 for 2026-12-10 1257   tele2      Overcast
+    'c89b9fbdda20eaf283cdc9c684891c85d526de9d', // 2026-12-11 for 2026-12-10 4181   tdstelecom Overcast
+    'c8be22354dfb783f87c3c55887ca5b8eb16e5929', // 2026-12-11 for 2026-12-10 20473  constant   Chrome, Safari, Firefox, Edge
+    'ca15dab2678d3ec656a0544eb902695ca77b2ec3', // 2026-12-11 for 2026-12-10 7922   comcast    Overcast
+    'cfc0a6202d39b839eca00df06fb0819ffc901dcd', // 2026-12-11 for 2026-12-10 20473  constant   Chrome, Safari, Firefox, Edge
+    'd15ffe9011755439698de52518e25d5ced66698a', // 2026-12-11 for 2026-12-10 852    telus      Overcast
+    'd596a3044404ff6faa781c317a8989f4fdc7bd91', // 2026-12-11 for 2026-12-10 20473  constant   Chrome, Safari, Firefox, Edge
+    'de76357dd956b3bd69972d5fc4f1704b5682ca8e', // 2026-12-11 for 2026-12-10 208172 proton     gPodder, Pocket Casts
+    'decdbd6d4cc0cc85d4e03341d5a9a65570a42304', // 2026-12-11 for 2026-12-10 1257   tele2      Overcast
+    'e47d5686119e63bb3c9e23f22eb52b6fd255eec2', // 2026-12-11 for 2026-12-10 20473  constant   Chrome, Safari, Firefox, Edge
+    'ead6c7aedab6a42290dacdd52626a6d0b8c9da5c', // 2026-12-11 for 2026-12-10 20473  constant   Chrome, Safari, Firefox, Edge
+    'f2508a4e83dd2f240f164482822730cf12de704e', // 2026-12-11 for 2026-12-10 50266  odido      Spotify
+    'f80f59e8db33517d471cf7e75908ef65b7380730', // 2026-12-11 for 2026-12-10 20473  constant   Chrome, Safari, Firefox, Edge
 ]);
