@@ -49,7 +49,7 @@ jobs:
   deploy-staging:
     runs-on: ubuntu-22.04
     env:
-      DEPLOY_SHA: 80d39fe3c4e7ade7d608f08d2f615c22fbfb215c
+      DEPLOY_SHA: 49eedcda9f5c7171813b3e71646633c73a23a52e
     steps:
       - name: Checkout
         uses: actions/checkout@v3
@@ -78,7 +78,7 @@ jobs:
   deploy-prod:
     runs-on: ubuntu-22.04
     env:
-      DEPLOY_SHA: 80d39fe3c4e7ade7d608f08d2f615c22fbfb215c
+      DEPLOY_SHA: 49eedcda9f5c7171813b3e71646633c73a23a52e
     steps:
       - name: Checkout
         uses: actions/checkout@v3
