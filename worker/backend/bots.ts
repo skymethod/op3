@@ -114,6 +114,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'HebrewPodcastsResearch/0.1 (academic research, Hebrew University of Jerusalem)',
     'HiddenPod/1.0',
     'HiddenPodPipeline/1.0 (audio-quality-analysis; +https://hiddenpod.com)',
+    'IdeaEngineResearch/1.0 (public evidence)',
     'instance:5045-slk-podcast-scraper@prdapp47',
     'InworldTTS-DataPipeline/1.0 (+research dataset collection; contact yufei@inworld.ai)',
     'IssueChecker/1.0 (podcast feed reader)',
@@ -158,6 +159,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'Mozilla/5.0 (compatible; podcast-archiver)',
     'Mozilla/5.0 (compatible; podcast-audio-fetch/1.0)',
     'Mozilla/5.0 (compatible; podcast-collection/1.1; NYU CSMaP research)',
+    'Mozilla/5.0 (compatible; podcast-dataset-builder/1.0)',
     'Mozilla/5.0 (compatible; podcast-duration/1.0)',
     'Mozilla/5.0 (compatible; podcast-transcriber/1.0)',
     'Mozilla/5.0 (compatible; PodcastAudioDownloader/1.0)',
@@ -195,6 +197,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'Mozilla/5.0 (podcast-downloader)',
     'Mozilla/5.0 (podcast-fetcher)',
     'Mozilla/5.0 (podcast-harvest; research)',
+    'Mozilla/5.0 (podcast-pipeline forward worker)',
     'Mozilla/5.0 (podcast-player-check)',
     'Mozilla/5.0 (podcast-research)',
     'Mozilla/5.0 (PrettyData Industry Watch)',
@@ -215,10 +218,12 @@ export const EXTRA_BOT_USER_AGENTS = [
     'Mozilla/5.0 (X11; Linux x86_64) podcast-dl/1.0',
     'Mozilla/5.0 (X11; Linux x86_64) podcast-transcripts/1.0 (personal archive)',
     'Mozilla/5.0 (X11; Linux x86_64) podmirror/1.1 (personal podcast client)',
+    'Mozilla/5.0 (X11; Linux x86_64) proteus-podcast-research/1.0',
     'Mozilla/5.0 (X11; Linux x86_64) socrates-library/1.0 (private research archive)',
     'Mozilla/5.0 Gabble-feed-sample/1.0',
     'Mozilla/5.0 podcast-archive-downloader/1.0',
     'Mozilla/5.0 podcast-archiver)',
+    'Mozilla/5.0 podcast-catalog',
     'Mozilla/5.0 podcast-client',
     'Mozilla/5.0 Skip2Spot-transcriber/2',
     'Mozilla/5.0 stereo-conversation-research/1.0',
@@ -240,6 +245,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'nuance-net-ingest/0.1',
     'nuance-podcast-download/1.0',
     'NumberEightFetch Python/3.12',
+    'OfflineAccess/0.1 podcast fetcher',
     'ohdio-archiver/1.0 (personal podcast downloader; one request at a time)',
     'okapirank/0.1 (+https://github.com/anselbrandt/okapirank)',
     'openclaw-feed-enclosure-check/1.0',
@@ -250,11 +256,13 @@ export const EXTRA_BOT_USER_AGENTS = [
     'Overcast Transcription Service (+http://overcast.fm/; iOS podcast app)',
     'overcast-agent (unknown version) CFNetwork/3896.200.61 Darwin/27.2.0',
     'PaidcastAudioFetcher/1.0 (+podcast benchmark)',
+    'Parallax-Podcast-Archive/1.0',
     'Pinwheel/1.0 (podcast feed monitor)',
     'piqo-scribe/0.1',
     'pkb/0.1 (Podcast Knowledge Base)',
     'playerweek/0.1 (personal research archive)',
     'pod-intel/0.1 (Livingston Insights transcription)',
+    'pod-monster/0.1.0 (+https://github.com/atdrago/pod-monster-native)',
     'PodApp-Dev/1.0',
     'podarch/0.1 (personal archive)',
     'Podcast research fetcher/1.0 (University of Oxford)',
@@ -262,6 +270,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'podcast-archive-backfill/1.0 (personal archive)',
     'podcast-archiver/1.0 (personal archive; +https://github.com)',
     'podcast-archiver/1.0 (personal offline listening)',
+    'podcast-archiver/1.0',
     'podcast-brain/1.0 (personal archiving)',
     'podcast-classification-research/1.0 (academic; audio-download; caleb.eynon@chicagobooth.edu)',
     'podcast-corpus/1.0 (research archive)',
@@ -282,6 +291,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'PodcastArchive/1.0',
     'PodcastArchiver/1.0',
     'PodcastAudioArchive/1.0',
+    'PodcastAudioEditor/1.0 (personal podcast download)',
     'PodcastAudioResearch/1.0 (+RSS enclosure downloader',
     'PodcastAudioResearch/1.0 (+RSS enclosure downloader)',
     'PodcastCorpusBot/1.0 (+research dataset; contact zhangling@gmail.com)',
@@ -289,6 +299,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'PodcastDownloader/1.0 (+https://github.com/)',
     'PodcastDownloader/1.5 (PowerShell)',
     'PodcastEpisodeFetcher/1.0 (re-download of public podcast episodes; one request per host at a time)',
+    'podcaster-de-audit/1.0 (German podcast catalog research by Infobay AI Labs; rate-limited 2 req/s; feeds + 500KB samples only)',
     'PodcastHarvester/1.0 (training data collection)',
     'podcastindex-downloader/1.0 (+https://podcastindex.org)',
     'PodcastPileNativeArchive/1.0',
@@ -2505,4 +2516,13 @@ const botIpHashes = new Set([
     'ead6c7aedab6a42290dacdd52626a6d0b8c9da5c', // 2026-12-11 for 2026-12-10 20473  constant   Chrome, Safari, Firefox, Edge
     'f2508a4e83dd2f240f164482822730cf12de704e', // 2026-12-11 for 2026-12-10 50266  odido      Spotify
     'f80f59e8db33517d471cf7e75908ef65b7380730', // 2026-12-11 for 2026-12-10 20473  constant   Chrome, Safari, Firefox, Edge
+    '03db2681e03cdfe4d9cdc4a56e85050c3c0d6f50', // 2026-12-12 for 2026-12-11 1257   tele2      Overcast
+    '11b73963eaa069af5b5d74cb49d4cb31363c1b29', // 2026-12-12 for 2026-12-11 1257   tele2      Overcast
+    '156c0869bd9421263e7646e44cb0f60c6038d1f2', // 2026-12-12 for 2026-12-11 52362  servicios  AppleCoreMedia
+    '3d17bfbe0395eedfeaf8b04ef6a4571abb5b9d27', // 2026-12-12 for 2026-12-11 52362  servicios  AppleCoreMedia
+    '561edb13e605517227dc7cccefa22e4b323c291b', // 2026-12-12 for 2026-12-11 714    apple      AppleCoreMedia
+    '5aba8fdb2df4e5f4d687c1fb067a7d81c216a607', // 2026-12-12 for 2026-12-11 7922   comcast    Overcast
+    '63fa8f040ac1bf6ec9177d3ae61553c23afb4097', // 2026-12-12 for 2026-12-11 21928  tmobile    AppleCoreMedia
+    '6aae61f5004467cdf824d2cef5c820b943f09322', // 2026-12-12 for 2026-12-11 52362  servicios  AppleCoreMedia
+    'eae570948ac8081932eda868c0c67c531d4c4764', // 2026-12-12 for 2026-12-11 52362  servicios  AppleCoreMedia
 ]);
