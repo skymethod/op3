@@ -16,6 +16,8 @@ import { DoNames } from '../do_names.ts';
 import { computeServerUrl } from '../client_params.ts';
 import { newTextResponse } from '../responses.ts';
 import { queryStorage } from './storage.ts';
+import { IsolateId } from '../isolate_id.ts';
+import { formatDuration } from '../duration.ts';
 
 export class HitsController {
     private readonly storage: DurableObjectStorage;
@@ -44,7 +46,7 @@ export class HitsController {
 
     async logRawRedirectsBatch(request: Unkinded<LogRawRedirectsBatchRequest>): Promise<Unkinded<LogRawRedirectsBatchResponse>> {
         const { rawRedirectsByMessageId, rpcSentTime } = request;
-        const { encryptIpAddress, hashIpAddress, colo, storage, rpcClient, durableObjectName, knownServerUrls } = this;
+        const { encryptIpAddress, hashIpAddress, colo, rpcClient, durableObjectName, knownServerUrls } = this;
         if (durableObjectName === DoNames.hitsServer) throw new Error('NO!');
         const { maxMinuteFiles = defaultMaxMinuteFiles } = await this.getOrLoadState();
         const rpcReceivedTime = new Date().toISOString();
@@ -239,7 +241,8 @@ export class HitsController {
 
         if (/^\/hits[12]?\/state$/.test(targetPath)) {
             const state = await this.getOrLoadState();
-            if (operationKind === 'select') return { results: [ { v: '20261111b', durableObjectName, colo, ...state, recentMinuteTimestamps, knownServerUrls: knownServerUrls.length } ] };
+            const isolateId = IsolateId.get();
+            if (operationKind === 'select') return { results: [ { v: '20261212a', isolateId, isolateAge: formatDuration(IsolateId.ageInSeconds() * 1000), durableObjectName, colo, ...state, recentMinuteTimestamps, knownServerUrls: knownServerUrls.length } ] };
             if (operationKind === 'update') {
                 const { 'max-minutefiles': maxMinuteFilesStr, ...rest } = parameters;
                 if (Object.keys(rest).length > 0) throw new Error(`Unsupported parameters: ${JSON.stringify(rest)}`);
