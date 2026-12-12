@@ -11,7 +11,7 @@ fi
 
 # install deno
 DENO_VERSION="v1.46.3"
-DENOFLARE_VERSION="4e25659532eb44bf2dead216dcf7d5155248835a"
+DENOFLARE_VERSION="344ef3323a9aff4024108501d02e27437334eac5"
 curl -fsSL https://deno.land/x/install/install.sh | DENO_INSTALL=./deno-$DENO_VERSION sh -s $DENO_VERSION
 
 # exit early if already deployed
