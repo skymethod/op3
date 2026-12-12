@@ -1,6 +1,6 @@
 import { timed } from '../async.ts';
-import { isStringRecord } from '../check.ts';
-import { DurableObjectStorage, K2Producer, RedBlackTree, chunk } from '../deps.ts';
+import { isStringRecord, tryParseInt } from '../check.ts';
+import { Bytes, DurableObjectStorage, K2Producer, RedBlackTree, chunk, consumeK2Records, acknowledgeK2Batch, releaseK2Batch } from '../deps.ts';
 import { AdminDataRequest, AdminDataResponse, LogRawRedirectsBatchRequest, LogRawRedirectsBatchResponse, PackedRedirectLogsResponse, QueryPackedRedirectLogsRequest, Unkinded, QueryHitsIndexRequest, RpcClient, UrlsExternalNotification, LocalAlarmPayload, RawRedirect, isRawRedirect } from '../rpc_model.ts';
 import { executeWithRetries } from '../sleep.ts';
 import { consoleError, consoleWarn } from '../tracer.ts';
@@ -18,8 +18,10 @@ import { newTextResponse } from '../responses.ts';
 import { queryStorage } from './storage.ts';
 import { IsolateId } from '../isolate_id.ts';
 import { formatDuration, tryParseDurationMillis } from '../duration.ts';
+import { generateUuid } from '../uuid.ts';
+import { traceRedirectsBatch } from '../routes/process_redirects_batch.ts';
 
-const VERSION = '20261212c';
+const VERSION = '20261212d';
 
 export class HitsController {
     private readonly storage: DurableObjectStorage;
@@ -32,12 +34,14 @@ export class HitsController {
     private readonly durableObjectName: string;
     private readonly knownServerUrls: string[] = [];
     private readonly hitsStream?: K2Producer;
+    private readonly hitsConsumer?: string;
+    private readonly instance: string;
 
     private attNums: AttNums | undefined;
     private state: State | undefined;
     private recentMinuteTimestamps: string[] = [];
 
-    constructor(storage: DurableObjectStorage, hitsBlobs: Blobs, colo: string, rpcClient: RpcClient | undefined, durableObjectName: string, encryptIpAddress: IpAddressEncryptionFn, hashIpAddress: IpAddressHashingFn, hitsStream: K2Producer | undefined) {
+    constructor(storage: DurableObjectStorage, hitsBlobs: Blobs, colo: string, rpcClient: RpcClient | undefined, durableObjectName: string, encryptIpAddress: IpAddressEncryptionFn, hashIpAddress: IpAddressHashingFn, hitsStream: K2Producer | undefined, hitsConsumer: string | undefined, instance: string) {
         this.storage = storage;
         this.hitsBlobs = hitsBlobs;
         this.colo = colo;
@@ -46,6 +50,8 @@ export class HitsController {
         this.encryptIpAddress = encryptIpAddress;
         this.hashIpAddress = hashIpAddress;
         this.hitsStream = hitsStream;
+        this.hitsConsumer = hitsConsumer;
+        this.instance = instance;
     }
 
     async logRawRedirectsBatch(request: Unkinded<LogRawRedirectsBatchRequest>): Promise<Unkinded<LogRawRedirectsBatchResponse>> {
@@ -216,7 +222,7 @@ export class HitsController {
 
     async adminExecuteDataQuery(req: Unkinded<AdminDataRequest>): Promise<Unkinded<AdminDataResponse>> {
         const { operationKind, targetPath, parameters = {}, dryRun } = req;
-        const { storage, recentMinuteTimestamps, colo, knownServerUrls, hashIpAddress, durableObjectName, rpcClient, hitsStream } = this;
+        const { storage, recentMinuteTimestamps, colo, knownServerUrls, hashIpAddress, durableObjectName, rpcClient, hitsStream, hitsConsumer, instance } = this;
        
         if (operationKind === 'select' && /^\/hits[12]?\/attnums$/.test(targetPath)) return { results: [ await storage.get('hits.attNums') ] };
         if (operationKind === 'update' && targetPath === '/hits2/attnums') {
@@ -325,14 +331,50 @@ export class HitsController {
                 await storage.put('alarm.fired', { fired: new Date().toISOString(), parameters });
             }
         }
-        if (targetPath === '/hits2/stream' && hitsStream) {
+        if (targetPath === '/hits2/stream' && hitsStream && instance === 'ci') {
             if (operationKind === 'update') {
                 const { rr } = parameters;
                 if (typeof rr === 'string') {
                     const rawRedirect: RawRedirect = JSON.parse(rr);
                     if (!isRawRedirect(rawRedirect)) throw new Error(`Bad rr: ${rr}`);
-                    const result = await hitsStream.send([ { content: new TextEncoder().encode(JSON.stringify(rawRedirect)) }]);
+                    const { uuid } = rawRedirect;
+                    const result = await hitsStream.send([ { content: new TextEncoder().encode(JSON.stringify(rawRedirect)), headers: { uuid } }]);
                     return { results: [ result ] };
+                }
+            }
+        }
+        if (targetPath === '/hits2/consumer' && hitsConsumer && instance === 'ci') {
+            const [ apiToken, streamId, subscriptionId, workerId ] = hitsConsumer.split(':');
+            if (operationKind === 'update') {
+                const { action } = parameters;
+                if (action === 'poll') {
+                    const { max } = parameters;
+                    const maxRecords = tryParseInt(max) ?? 100;
+                    const consumerStart = Date.now();
+                    const rawRedirectsByMessageId: Record<string, { rawRedirects: RawRedirect[], timestamp: string }> = {};
+                    const { batch_id: batchId, leased_until_ms: _, records } = await consumeK2Records({ apiToken, streamId, maxRecords, subscriptionId, workerId });
+                    if (records.length === 0) return { message: 'no records' };
+                    if (typeof batchId !== 'string') throw new Error(`Unexpected batchId: ${batchId}`);
+                    try {
+                        let ackCount = 0;
+                        for (const { content, headers: { uuid } = { uuid: undefined }, timestamp_ms } of records) {
+                            const rr = JSON.parse(Bytes.ofBase64(content).utf8());
+                            if (!isRawRedirect(rr)) throw new Error(`Unsupported content (${uuid}): ${content}`);
+                            rawRedirectsByMessageId[uuid ?? generateUuid()] = { rawRedirects: [ rr ], timestamp: new Date(timestamp_ms).toISOString() };
+                            ackCount++;
+                        }
+                        const response = await this.logRawRedirectsBatch({ rawRedirectsByMessageId, rpcSentTime: new Date(consumerStart).toISOString() });
+                        traceRedirectsBatch(response, { consumerStart, ackCount, retryCount: 0, batchUuid: batchId, colo, source: 'k2-consumer-poll' });
+                        await acknowledgeK2Batch({ apiToken, batchId, streamId, subscriptionId, workerId });
+                        return { results: [ response ]};
+                    } catch (e) {
+                        try {
+                            await releaseK2Batch({ apiToken, batchId, streamId, subscriptionId, workerId });
+                        } catch {
+                            // we tried
+                        }
+                        throw e;
+                    }
                 }
             }
         }

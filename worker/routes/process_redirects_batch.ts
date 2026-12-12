@@ -1,6 +1,6 @@
 import { QueueMessage } from '../deps.ts';
 import { DoNames } from '../do_names.ts';
-import { RawRedirect, RpcClient } from '../rpc_model.ts';
+import { LogRawRedirectsBatchResponse, RawRedirect, RpcClient, Unkinded } from '../rpc_model.ts';
 import { writeTraceEvent } from '../tracer.ts';
 import { generateUuid } from '../uuid.ts';
 
@@ -19,7 +19,7 @@ export async function processRedirectsBatch({ batch, rpcClient, consumerStart, c
         rawRedirectsByMessageId[id] = { rawRedirects, timestamp: timestamp.toISOString() };
     }
     const response = await rpcClient.logRawRedirectsBatch({ rawRedirectsByMessageId, rpcSentTime: new Date().toISOString() }, DoNames.hitsServer2);
-    const { processedMessageIds, colo: doColo, rpcSentTime, rpcReceivedTime, minTimestamp, medTimestamp, maxTimestamp, messageCount, redirectCount, putCount, evictedCount, newUrlCount, times: { packRawRedirects, saveAttNums, ensureMinuteFileLoaded, saveMinuteFile, saveIndexRecords, sendNotification } } = response;
+    const { processedMessageIds } = response;
     const messageIds = new Set(processedMessageIds);
     let ackCount = 0;
     let retryCount = 0;
@@ -32,6 +32,12 @@ export async function processRedirectsBatch({ batch, rpcClient, consumerStart, c
             retryCount++;
         }
     }
+    const { consumerTime } = traceRedirectsBatch(response, { consumerStart, ackCount, retryCount, batchUuid, colo, source });
+    return { response, consumerTime, ackCount, retryCount };
+}
+
+export function traceRedirectsBatch(response: Unkinded<LogRawRedirectsBatchResponse>, { consumerStart, ackCount, retryCount, batchUuid, colo, source }: { consumerStart: number, ackCount: number, retryCount: number, batchUuid: string, colo: string | undefined, source: string }) {
+    const { colo: doColo, rpcSentTime, rpcReceivedTime, minTimestamp, medTimestamp, maxTimestamp, messageCount, redirectCount, putCount, evictedCount, newUrlCount, times: { packRawRedirects, saveAttNums, ensureMinuteFileLoaded, saveMinuteFile, saveIndexRecords, sendNotification } } = response;
     const consumerStartTime = new Date(consumerStart).toISOString();
     const consumerTime = Date.now() - consumerStart;
     const doubles: number[] = [ messageCount, redirectCount, putCount, evictedCount, ackCount, retryCount, newUrlCount ];
@@ -40,5 +46,5 @@ export async function processRedirectsBatch({ batch, rpcClient, consumerStart, c
         strings: [ '', batchUuid, colo ?? '', doColo, rpcSentTime, rpcReceivedTime, minTimestamp ?? '', medTimestamp ?? '', maxTimestamp ?? '', consumerStartTime, source ],
         doubles: [ ...doubles, ...Array(20 - doubles.length - times.length).fill(0), ...times.reverse() ],
     });
-    return { response, consumerTime, ackCount, retryCount };
+    return { consumerTime };
 }

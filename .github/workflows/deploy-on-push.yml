@@ -47,6 +47,7 @@ jobs:
           XFETCHER: ${{ secrets.XFETCHER }}
           QHI_VPC: 01a1ac56-68b3-71a0-b590-4e7c49d62747 # qhi-dev
           HITS_STREAM: 2e435c9deab54fce9c7cacaf39f15f7f # hits_beta_ci
+          HITS_CONSUMER: ${{ secrets.CI_HITS_CONSUMER }}
   deploy-staging:
     runs-on: ubuntu-22.04
     env:
@@ -77,6 +78,7 @@ jobs:
           XFETCHER: ${{ secrets.XFETCHER }}
           QHI_VPC: 01a1ac56-68b3-71a0-b590-4e7c49d62747 # qhi-dev
           HITS_STREAM: 840e57cd8c5346a3a0c2b8c8400bd54c # hits_beta_staging
+          HITS_CONSUMER: ${{ secrets.STAGING_HITS_CONSUMER }}
   deploy-prod:
     runs-on: ubuntu-22.04
     env:
@@ -107,3 +109,4 @@ jobs:
           XFETCHER: ${{ secrets.XFETCHER }}
           QHI_VPC: 01a1ac56-68b3-71a0-b590-4e7c49d62747 # qhi-dev
           HITS_STREAM: 25af7d81aebc44bdb2da7df754a5d8be # hits_beta_prod
+          HITS_CONSUMER: ${{ secrets.PROD_HITS_CONSUMER }}

@@ -33,4 +33,5 @@ export interface WorkerEnv {
     readonly xfetcher?: string;
     readonly qhiVpc?: VpcService;
     readonly hitsStream?: K2Producer;
+    readonly hitsConsumer?: string;
 }

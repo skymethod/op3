@@ -1,5 +1,5 @@
 import { computeOther, computeRawIpAddress, tryComputeColo } from './cloudflare_request.ts';
-import { CfCache, CfGlobalCaches, ModuleWorkerContext, QueueMessageBatch, R2Bucket, Bytes } from './deps.ts';
+import { CfCache, CfGlobalCaches, ModuleWorkerContext, QueueMessageBatch, R2Bucket, Bytes, K2Record } from './deps.ts';
 import { computeHomeResponse } from './routes/home.ts';
 import { computeInfoResponse } from './routes/info.ts';
 import { computeRedirectResponse, tryParseRedirectRequest } from './routes/redirect_episode.ts';
@@ -160,6 +160,7 @@ type HlsResult = { response: Response, sid?: string, pid?: string, pendingWork?:
 const pendingRawRedirects: RawRedirect[] = [];
 let banlist: Banlist | undefined;
 const hmacKeys = new Map<string, CryptoKey>();
+const encoder = new TextEncoder();
 
 function isRawRedirectAbusive(rawRedirect: RawRedirect): boolean { // abusive requests that gum up the system
     const asnStr = rawRedirect.other ? rawRedirect.other.asn : undefined;
@@ -191,7 +192,7 @@ async function tryComputeRedirectResponse(request: Request, opts: { env: WorkerE
 
     // do the expensive work after quickly returning the redirect response
     context.waitUntil((async () => {
-        const { backendNamespace, backendSqlNamespace, kvNamespace, podcastIndexCredentials: secret } = env;
+        const { backendNamespace, backendSqlNamespace, kvNamespace, podcastIndexCredentials: secret, instance } = env;
         const { method } = request;
         let colo = 'XXX';
         let rawIpAddress = '';
@@ -233,7 +234,7 @@ async function tryComputeRedirectResponse(request: Request, opts: { env: WorkerE
 
                 // send raw redirects the new way
                 try {
-                    const { queue2 } = env;
+                    const { queue2, hitsStream } = env;
                     if (queue2) {
                         try {
                             await sendWithRetries(queue2, rawRedirects, { tag: 'queue2.send', contentType: 'json' });
@@ -246,6 +247,11 @@ async function tryComputeRedirectResponse(request: Request, opts: { env: WorkerE
                                 throw new Error(`Error saving for later (colo=${colo}): ${(e2 as Error).message} queue2.send error: ${(e as Error).stack || e}`);
                             }
                         }
+                    }
+                    // also send to k2 on ci
+                    if (hitsStream && instance === 'ci') {
+                        const { success } = await hitsStream.send(rawRedirects.map(rawRedirect => ({ content: encoder.encode(JSON.stringify(rawRedirect)), headers: { uuid: rawRedirect.uuid } })));
+                        if (!success) throw new Error(`hitsStream.send failed`);
                     }
                 } catch (e) {
                     consoleError('worker-sending-redirects-message', `Error sending raw redirects message: ${(e as Error).stack || e}`);

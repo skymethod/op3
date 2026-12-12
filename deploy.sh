@@ -65,4 +65,5 @@ ${BASELIME_API_KEY:+--secret-binding baselimeApiKey:$BASELIME_API_KEY} \
 ${LIMITER_1:+--ratelimit-binding limiter1:$LIMITER_1} \
 ${XFETCHER:+--secret-binding xfetcher:$XFETCHER} \
 ${QHI_VPC:+--vpc-service-binding qhiVpc:$QHI_VPC} \
-${HITS_STREAM:+--k2-binding hitsStream:$HITS_STREAM}
+${HITS_STREAM:+--k2-binding hitsStream:$HITS_STREAM} \
+${HITS_CONSUMER:+--secret-binding hitsConsumer:$HITS_CONSUMER}
