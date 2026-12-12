@@ -33,6 +33,7 @@ NO_COLOR=1 DENO_VERSION=$DENO_VERSION DENOFLARE_VERSION=${DENOFLARE_VERSION} ./d
 push ./worker/worker.ts --account-id $CF_ACCOUNT_ID --api-token $CF_API_TOKEN --custom-domain $CF_CUSTOM_DOMAIN --name $CF_SCRIPT_NAME --logpush \
 --compatibility-date 2022-11-30 \
 --compatibility-flag cache_option_enabled \
+--compatibility-flag rpc \
 --text-binding instance:$INSTANCE \
 --text-binding deployTime:$(date -u +"%Y-%m-%dT%H:%M:%SZ") \
 --text-binding deployRepositoryUrl:$DEPLOY_REPOSITORY_URL \
