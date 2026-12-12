@@ -1,4 +1,4 @@
-import { DurableObjectNamespace, AnalyticsEngine, R2Bucket, KVNamespace, Queue, Ratelimiter, VpcService } from './deps.ts';
+import { DurableObjectNamespace, AnalyticsEngine, R2Bucket, KVNamespace, Queue, Ratelimiter, VpcService, K2Producer } from './deps.ts';
 
 export interface WorkerEnv {
     readonly instance: string;
@@ -32,4 +32,5 @@ export interface WorkerEnv {
     readonly limiter1?: Ratelimiter;
     readonly xfetcher?: string;
     readonly qhiVpc?: VpcService;
+    readonly hitsStream?: K2Producer;
 }

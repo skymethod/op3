@@ -69,7 +69,7 @@ export class BackendDO {
             writeTraceEvent({ kind: 'do-fetch', colo, durableObjectClass, durableObjectId, durableObjectName: durableObjectName ?? '<unnamed>', isolateId, method, pathname });
 
             if (!durableObjectName) throw new Error(`Missing do-name header!`);
-            const { backendNamespace, backendSqlNamespace, redirectLogNotificationDelaySeconds, deploySha, deployTime, origin, podcastIndexCredentials, blobsBucket, roBlobsBucket, queue2, instance, xfetcher } = this.env;
+            const { backendNamespace, backendSqlNamespace, redirectLogNotificationDelaySeconds, deploySha, deployTime, origin, podcastIndexCredentials, blobsBucket, roBlobsBucket, queue2, instance, xfetcher, hitsStream } = this.env;
             if (!backendNamespace) throw new Error(`Missing backendNamespace!`);
             if (!backendSqlNamespace) throw new Error(`Missing backendSqlNamespace!`);
             const rpcClient = new CloudflareRpcClient(backendNamespace, backendSqlNamespace, 3);
@@ -142,7 +142,7 @@ export class BackendDO {
                         if (blobsBucket === undefined) throw new Error(`'blobsBucket' is required to init HitsController`);
                         const hitsBlobs = new R2BucketBlobs({ bucket: blobsBucket, prefix: 'hits/' });
                         const { encryptIpAddress, hashIpAddress } = getOrLoadHashingFns();
-                        if (!this.hitsController) this.hitsController = new HitsController(storage, hitsBlobs, colo, rpcClient, durableObjectName, encryptIpAddress, hashIpAddress);
+                        if (!this.hitsController) this.hitsController = new HitsController(storage, hitsBlobs, colo, rpcClient, durableObjectName, encryptIpAddress, hashIpAddress, hitsStream);
                         return this.hitsController;
                     }
 

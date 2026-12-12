@@ -1,7 +1,7 @@
 import { timed } from '../async.ts';
 import { isStringRecord } from '../check.ts';
-import { DurableObjectStorage, RedBlackTree, chunk } from '../deps.ts';
-import { AdminDataRequest, AdminDataResponse, LogRawRedirectsBatchRequest, LogRawRedirectsBatchResponse, PackedRedirectLogsResponse, QueryPackedRedirectLogsRequest, Unkinded, QueryHitsIndexRequest, RpcClient, UrlsExternalNotification, LocalAlarmPayload } from '../rpc_model.ts';
+import { DurableObjectStorage, K2Producer, RedBlackTree, chunk } from '../deps.ts';
+import { AdminDataRequest, AdminDataResponse, LogRawRedirectsBatchRequest, LogRawRedirectsBatchResponse, PackedRedirectLogsResponse, QueryPackedRedirectLogsRequest, Unkinded, QueryHitsIndexRequest, RpcClient, UrlsExternalNotification, LocalAlarmPayload, RawRedirect, isRawRedirect } from '../rpc_model.ts';
 import { executeWithRetries } from '../sleep.ts';
 import { consoleError, consoleWarn } from '../tracer.ts';
 import { AttNums } from './att_nums.ts';
@@ -19,6 +19,8 @@ import { queryStorage } from './storage.ts';
 import { IsolateId } from '../isolate_id.ts';
 import { formatDuration, tryParseDurationMillis } from '../duration.ts';
 
+const VERSION = '20261212c';
+
 export class HitsController {
     private readonly storage: DurableObjectStorage;
     private readonly hitsBlobs: Blobs;
@@ -29,12 +31,13 @@ export class HitsController {
     private readonly rpcClient?: RpcClient;
     private readonly durableObjectName: string;
     private readonly knownServerUrls: string[] = [];
+    private readonly hitsStream?: K2Producer;
 
     private attNums: AttNums | undefined;
     private state: State | undefined;
     private recentMinuteTimestamps: string[] = [];
 
-    constructor(storage: DurableObjectStorage, hitsBlobs: Blobs, colo: string, rpcClient: RpcClient | undefined, durableObjectName: string, encryptIpAddress: IpAddressEncryptionFn, hashIpAddress: IpAddressHashingFn) {
+    constructor(storage: DurableObjectStorage, hitsBlobs: Blobs, colo: string, rpcClient: RpcClient | undefined, durableObjectName: string, encryptIpAddress: IpAddressEncryptionFn, hashIpAddress: IpAddressHashingFn, hitsStream: K2Producer | undefined) {
         this.storage = storage;
         this.hitsBlobs = hitsBlobs;
         this.colo = colo;
@@ -42,6 +45,7 @@ export class HitsController {
         this.durableObjectName = durableObjectName;
         this.encryptIpAddress = encryptIpAddress;
         this.hashIpAddress = hashIpAddress;
+        this.hitsStream = hitsStream;
     }
 
     async logRawRedirectsBatch(request: Unkinded<LogRawRedirectsBatchRequest>): Promise<Unkinded<LogRawRedirectsBatchResponse>> {
@@ -212,7 +216,7 @@ export class HitsController {
 
     async adminExecuteDataQuery(req: Unkinded<AdminDataRequest>): Promise<Unkinded<AdminDataResponse>> {
         const { operationKind, targetPath, parameters = {}, dryRun } = req;
-        const { storage, recentMinuteTimestamps, colo, knownServerUrls, hashIpAddress, durableObjectName, rpcClient } = this;
+        const { storage, recentMinuteTimestamps, colo, knownServerUrls, hashIpAddress, durableObjectName, rpcClient, hitsStream } = this;
        
         if (operationKind === 'select' && /^\/hits[12]?\/attnums$/.test(targetPath)) return { results: [ await storage.get('hits.attNums') ] };
         if (operationKind === 'update' && targetPath === '/hits2/attnums') {
@@ -242,7 +246,7 @@ export class HitsController {
         if (/^\/hits[12]?\/state$/.test(targetPath)) {
             const state = await this.getOrLoadState();
             const isolateId = IsolateId.get();
-            if (operationKind === 'select') return { results: [ { v: '20261212b', isolateId, isolateAge: formatDuration(IsolateId.ageInSeconds() * 1000), durableObjectName, colo, ...state, recentMinuteTimestamps, knownServerUrls: knownServerUrls.length } ] };
+            if (operationKind === 'select') return { results: [ { v: VERSION, isolateId, isolateAge: formatDuration(IsolateId.ageInSeconds() * 1000), durableObjectName, colo, ...state, recentMinuteTimestamps, knownServerUrls: knownServerUrls.length } ] };
             if (operationKind === 'update') {
                 const { 'max-minutefiles': maxMinuteFilesStr, ...rest } = parameters;
                 if (Object.keys(rest).length > 0) throw new Error(`Unsupported parameters: ${JSON.stringify(rest)}`);
@@ -319,6 +323,17 @@ export class HitsController {
         if (targetPath === '/hits2/alarm-fired') {
             if (operationKind === 'update') {
                 await storage.put('alarm.fired', { fired: new Date().toISOString(), parameters });
+            }
+        }
+        if (targetPath === '/hits2/stream' && hitsStream) {
+            if (operationKind === 'update') {
+                const { rr } = parameters;
+                if (typeof rr === 'string') {
+                    const rawRedirect: RawRedirect = JSON.parse(rr);
+                    if (!isRawRedirect(rawRedirect)) throw new Error(`Bad rr: ${rr}`);
+                    const result = await hitsStream.send([ { content: new TextEncoder().encode(JSON.stringify(rawRedirect)) }]);
+                    return { results: [ result ] };
+                }
             }
         }
 
