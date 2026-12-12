@@ -1,6 +1,6 @@
 import { ManualColo } from './manual_colo.ts';
 import { Bytes, DurableObjectState, DurableObjectStorage } from '../deps.ts';
-import { checkDOInfo, DOInfo, isRpcRequest, isValidAlarmPayload, KeyKind, RpcClient, RpcResponse } from '../rpc_model.ts';
+import { checkDOInfo, DOInfo, isLocalAlarmPayload, isRpcRequest, isValidAlarmPayload, KeyKind, RpcClient, RpcResponse } from '../rpc_model.ts';
 import { IsolateId } from '../isolate_id.ts';
 import { WorkerEnv } from '../worker_env.ts';
 import { RedirectLogController } from './redirect_log_controller.ts';
@@ -340,6 +340,10 @@ export class BackendDO {
             const { storage } = this.state;
             const payload = await storage.get('alarm.payload');
             console.log(`BackendDO.alarm: ${JSON.stringify(payload)}`);
+            if (isLocalAlarmPayload(payload)) {
+                const { doName, request } = payload;
+                await this.fetch(new Request('https://backend/rpc', { method: 'POST', body: JSON.stringify(request), headers: { 'do-name': doName } }));
+            }
             if (isValidAlarmPayload(payload)) {
                 // workaround no logs for alarm handlers
                 // make an rpc call back to this object

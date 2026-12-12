@@ -1,7 +1,7 @@
 import { timed } from '../async.ts';
 import { isStringRecord } from '../check.ts';
 import { DurableObjectStorage, RedBlackTree, chunk } from '../deps.ts';
-import { AdminDataRequest, AdminDataResponse, LogRawRedirectsBatchRequest, LogRawRedirectsBatchResponse, PackedRedirectLogsResponse, QueryPackedRedirectLogsRequest, Unkinded, QueryHitsIndexRequest, RpcClient, UrlsExternalNotification } from '../rpc_model.ts';
+import { AdminDataRequest, AdminDataResponse, LogRawRedirectsBatchRequest, LogRawRedirectsBatchResponse, PackedRedirectLogsResponse, QueryPackedRedirectLogsRequest, Unkinded, QueryHitsIndexRequest, RpcClient, UrlsExternalNotification, LocalAlarmPayload } from '../rpc_model.ts';
 import { executeWithRetries } from '../sleep.ts';
 import { consoleError, consoleWarn } from '../tracer.ts';
 import { AttNums } from './att_nums.ts';
@@ -17,7 +17,7 @@ import { computeServerUrl } from '../client_params.ts';
 import { newTextResponse } from '../responses.ts';
 import { queryStorage } from './storage.ts';
 import { IsolateId } from '../isolate_id.ts';
-import { formatDuration } from '../duration.ts';
+import { formatDuration, tryParseDurationMillis } from '../duration.ts';
 
 export class HitsController {
     private readonly storage: DurableObjectStorage;
@@ -242,7 +242,7 @@ export class HitsController {
         if (/^\/hits[12]?\/state$/.test(targetPath)) {
             const state = await this.getOrLoadState();
             const isolateId = IsolateId.get();
-            if (operationKind === 'select') return { results: [ { v: '20261212a', isolateId, isolateAge: formatDuration(IsolateId.ageInSeconds() * 1000), durableObjectName, colo, ...state, recentMinuteTimestamps, knownServerUrls: knownServerUrls.length } ] };
+            if (operationKind === 'select') return { results: [ { v: '20261212b', isolateId, isolateAge: formatDuration(IsolateId.ageInSeconds() * 1000), durableObjectName, colo, ...state, recentMinuteTimestamps, knownServerUrls: knownServerUrls.length } ] };
             if (operationKind === 'update') {
                 const { 'max-minutefiles': maxMinuteFilesStr, ...rest } = parameters;
                 if (Object.keys(rest).length > 0) throw new Error(`Unsupported parameters: ${JSON.stringify(rest)}`);
@@ -282,6 +282,44 @@ export class HitsController {
 
         if (targetPath.startsWith('/hits1/hits2/') && rpcClient) {
             return await rpcClient.adminExecuteDataQuery({ targetPath: targetPath.substring('/hits1'.length), operationKind, dryRun, parameters }, DoNames.hitsServer2);
+        }
+
+        if (targetPath === '/hits2/alarm') {
+            const computeDuration = (alarm: number | null) => typeof alarm === 'number' ? formatDuration(alarm - Date.now()) : undefined;
+            const alarm = await storage.getAlarm();
+            const payload = await storage.get('alarm.payload');
+            const duration = computeDuration(alarm);
+            if (operationKind === 'select') {
+                const fired = await storage.get('alarm.fired');
+                return { results: [ { alarm, duration, payload, fired } ] };
+            } else if (operationKind === 'delete' || operationKind === 'update') {
+                let newPayload: unknown | undefined;
+                if (operationKind === 'delete') {
+                    await storage.deleteAlarm();
+                } else {
+                    const { duration } = parameters;
+                    const millis = tryParseDurationMillis(duration);
+                    if (millis === undefined || millis < 0) throw new Error(`Bad duration: ${duration}`);
+                    await storage.transaction(async txn => {
+                        const request: AdminDataRequest = {
+                            kind: 'admin-data',
+                            operationKind: 'update',
+                            targetPath: '/hits2/alarm-fired',
+                            parameters: { scheduled: new Date().toISOString() },
+                        }
+                        const payload: LocalAlarmPayload = { kind: 'local', doName: durableObjectName, request };
+                        await txn.put('alarm.payload', payload);
+                        await txn.setAlarm(Date.now() + millis);
+                    });
+                }
+                const newAlarm = await storage.getAlarm();
+                return { results: [ { alarm, duration, payload, newAlarm, newAlarmDuration: computeDuration(newAlarm), newPayload } ] };
+            }
+        }
+        if (targetPath === '/hits2/alarm-fired') {
+            if (operationKind === 'update') {
+                await storage.put('alarm.fired', { fired: new Date().toISOString(), parameters });
+            }
         }
 
         throw new Error(`Unsupported hits query`);

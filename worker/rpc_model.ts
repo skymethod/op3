@@ -191,6 +191,10 @@ export interface AlarmRequest {
     readonly fromIsolateId: string;
 }
 
+export type LocalAlarmPayload = { kind: 'local', doName: string, request: RpcRequest }
+
+export const isLocalAlarmPayload = (obj: unknown): obj is LocalAlarmPayload => isStringRecord(obj) && obj.kind === 'local' && typeof obj.doName === 'string' && isRpcRequest(obj.request);
+
 export interface GetNewRedirectLogsRequest {
     readonly kind: 'get-new-redirect-logs';
     readonly limit: number;
