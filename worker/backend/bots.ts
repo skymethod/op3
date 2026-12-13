@@ -54,6 +54,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'audio-corpus-fetch/1.0 (research; polite, rate-limited)',
     'AudioAgiPodcastStereoProbe/0.1 (personal speech research)',
     'AudioCorpusPipeline/1.0',
+    'audion-ai/1.0 (+https://audion.ai)',
     'audioscrape-backfill-feeder/1.0',
     'audiosearch-analysis/0.6',
     'AudioXL-MediaRecovery/1.0',
@@ -127,6 +128,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'kweb-wikify/0.1 (podcast player)',
     'kyutai-research-sampler/1.0 (dataset audit; contact: atsumoto.ohashi@kyutai.org)',
     'LanternDirectoryFeedValidator/1.0',
+    'LeadDealsMediaCheck/1 (+admin)',
     'Lexicast/0.1.0 (+https://lexicast.ai/podcasters)',
     'LocalPodcastArchive/2.0 (personal offline player)',
     'Lumina/1.4.5 personal RSS reader',
@@ -176,8 +178,10 @@ export const EXTRA_BOT_USER_AGENTS = [
     'Mozilla/5.0 (compatible; Thinkbot/0.5.8; +In_the_test_phase,_if_the_Thinkbot_brings_you_trouble,_please_block_its_IP_address._Thank_you.)',
     'Mozilla/5.0 (compatible; TrackPodcasts/1.0; +https://trackpodcasts.com)',
     'Mozilla/5.0 (compatible; TrimBrain/1.0; +https://trimbrain.ai)',
+    'Mozilla/5.0 (compatible; ZipiFeedCheck/1.0)',
     'Mozilla/5.0 (compatible; ZvukIngest/1.0; +https://zvuk.com)',
     'Mozilla/5.0 (Consilience Library harvest; MP26)',
+    'Mozilla/5.0 (family offline library)',
     'Mozilla/5.0 (ListinUpPodcastArchive/1.0)',
     'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) podcast_dl/1.0',
     'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) podcast-research/1.0',
@@ -185,12 +189,14 @@ export const EXTRA_BOT_USER_AGENTS = [
     'Mozilla/5.0 (Macintosh) board-advisor/1.0 (personal research index)',
     'Mozilla/5.0 (Macintosh) personal-archive',
     'Mozilla/5.0 (Macintosh) podcast-archive-downloader',
+    'Mozilla/5.0 (Macintosh) podcast-chapter-survey',
     'Mozilla/5.0 (offline archive; personal research)',
     'Mozilla/5.0 (personal archive download)',
     'Mozilla/5.0 (personal podcast archiver)',
     'Mozilla/5.0 (personal podcast downloader)',
     'Mozilla/5.0 (podcast client) exp1-podcast-transcripts',
     'Mozilla/5.0 (podcast client)',
+    'Mozilla/5.0 (podcast research client)',
     'Mozilla/5.0 (podcast research; contact: research@example.com)',
     'Mozilla/5.0 (podcast research; personal use)',
     'Mozilla/5.0 (podcast-archiver; personal offline use)',
@@ -201,6 +207,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'Mozilla/5.0 (podcast-player-check)',
     'Mozilla/5.0 (podcast-research)',
     'Mozilla/5.0 (PrettyData Industry Watch)',
+    'Mozilla/5.0 (research download)',
     'Mozilla/5.0 (research)',
     'Mozilla/5.0 (signalmusic podcast-dl)',
     'Mozilla/5.0 (Sofia podcast downloader)',
@@ -278,6 +285,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'podcast-meta-crawl/1.0 (langsamer Forschungs-Crawl, resumierbar)',
     'podcast-miner/0.1 (+https://podcastindex.org)',
     'podcast-pipeline/0.1 (+https://github.com/)',
+    'podcast-pipeline/0.2 (research ingest; feed reader)',
     'podcast-pull/1.0 (+personal podcast archive)',
     'podcast-repo-rss-parser/1.0',
     'podcast-research-client/1.0',
@@ -320,6 +328,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'Podscan Collector/2.0 (+https://podscan.fm)',
     'Podscud/1.0 (Enclosure Liveness; +https://podscud.com)',
     'Podscud/1.0 (Feed Fetcher; +https://podscud.com)',
+    'PodsonaClipRelay/1.0 (+https://podsona.ai/for-podcasters)',
     'PodSync/1.1 (Raspberry Pi podcast downloader)',
     'Podzone/1.0 (+https://podzone.fm; podcast indexing)',
     'PoliticalOS/0.1 (podcast archive; research)',
@@ -363,6 +372,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'TingDian/1.0 (podcast mirror for personal study)',
     'TopSurf-AudioPreflight/1.0',
     'TrackP-research/0.1',
+    'transcript-fetcher/1.0',
     'umia-indexing-feed-sample/1 (+https://github.com/umia-core/indexing-module)',
     'varostream-qos/1.0',
     'voiceai-harvest/0.2 (jeremy@hi-desk.de)',
@@ -2525,4 +2535,9 @@ const botIpHashes = new Set([
     '63fa8f040ac1bf6ec9177d3ae61553c23afb4097', // 2026-12-12 for 2026-12-11 21928  tmobile    AppleCoreMedia
     '6aae61f5004467cdf824d2cef5c820b943f09322', // 2026-12-12 for 2026-12-11 52362  servicios  AppleCoreMedia
     'eae570948ac8081932eda868c0c67c531d4c4764', // 2026-12-12 for 2026-12-11 52362  servicios  AppleCoreMedia
+    '0cbc3f1908a6c61694abb6e5bd265d063862ef50', // 2026-12-13 for 2026-12-12 1257   tele2      Overcast
+    '6c0e234eafce37372070ac1474cac354b89f3184', // 2026-12-13 for 2026-12-12 402909 verdacloud AppleCoreMedia, Apple Podcasts, Overcast, Pocket Casts
+    '7c0d33a7e19de8ee43072e834cd868c6ba4cfb48', // 2026-12-13 for 2026-12-12 852    telus      Overcast
+    'aa9d57840fa4fb7000fdbdba8b6c1cdf79e1178a', // 2026-12-13 for 2026-12-12 7922   comcast    Overcast
+    'f9d905a5c2dbf6d1888c41e2fa3989e907f52d21', // 2026-12-13 for 2026-12-12 140641 yotta      AppleCoreMedia, Pocket Casts, Apple Podcasts, Overcast, ffmpeg
 ]);
