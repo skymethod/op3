@@ -163,6 +163,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'Mozilla/5.0 (compatible; podcast-collection/1.1; NYU CSMaP research)',
     'Mozilla/5.0 (compatible; podcast-dataset-builder/1.0)',
     'Mozilla/5.0 (compatible; podcast-duration/1.0)',
+    'Mozilla/5.0 (compatible; podcast-research-sampler/1.0)',
     'Mozilla/5.0 (compatible; podcast-transcriber/1.0)',
     'Mozilla/5.0 (compatible; PodcastAudioDownloader/1.0)',
     'Mozilla/5.0 (compatible; PodcastDataBench/1.0; +https://example.invalid/asr-prep)',
@@ -329,6 +330,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'Podscud/1.0 (Enclosure Liveness; +https://podscud.com)',
     'Podscud/1.0 (Feed Fetcher; +https://podscud.com)',
     'PodsonaClipRelay/1.0 (+https://podsona.ai/for-podcasters)',
+    'PodsonaTranscriber/1.0 (podcast app; +https://podsona.ai/for-podcasters)',
     'PodSync/1.1 (Raspberry Pi podcast downloader)',
     'Podzone/1.0 (+https://podzone.fm; podcast indexing)',
     'PoliticalOS/0.1 (podcast archive; research)',
@@ -342,6 +344,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'r2n/1.0 (+https://github.com/Buildtall-Systems/buildtall)',
     'RadioMaster+/1.3.0',
     'Reel/1.0 (length check)',
+    'RESEARCH-01/1.0 (private research podcast reader)',
     'Reverb-Podcast/1.0 (+bcguardian.com)',
     'rss-migrator-qa',
     'rss-to-whisper/2.0.0 https://github.com/baz8080/rss_to_whisper',
@@ -2540,4 +2543,9 @@ const botIpHashes = new Set([
     '7c0d33a7e19de8ee43072e834cd868c6ba4cfb48', // 2026-12-13 for 2026-12-12 852    telus      Overcast
     'aa9d57840fa4fb7000fdbdba8b6c1cdf79e1178a', // 2026-12-13 for 2026-12-12 7922   comcast    Overcast
     'f9d905a5c2dbf6d1888c41e2fa3989e907f52d21', // 2026-12-13 for 2026-12-12 140641 yotta      AppleCoreMedia, Pocket Casts, Apple Podcasts, Overcast, ffmpeg
+    '031660a4ea8434f23173394e31c677fe445bbeb3', // 2026-12-14 for 2026-12-13 395139 nypresby   RESEARCH-01/1.0 (private research podcast reader)
+    '791ae0ee13b7289a60cb8966db54aa177d3d8436', // 2026-12-14 for 2026-12-13 7922   comcast    Overcast
+    '8991294ec195fd555b8c34f777a5009999f968e6', // 2026-12-14 for 2026-12-13 53735  irenca     Overcast, ffmpeg, Pocket Casts, Apple Podcasts, AppleCoreMedia
+    'b62cb4ad8b4e33ef305dd3932d1b559608d99d41', // 2026-12-14 for 2026-12-13 53735  irenca     Pocket Casts, Overcast, Apple Podcasts, AppleCoreMedia, ffmpeg
+    'd87dc543542b645c421794aaa30728782832f4bc', // 2026-12-14 for 2026-12-13 1257   tele2      Overcast
 ]);
