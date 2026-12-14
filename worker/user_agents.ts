@@ -19,7 +19,7 @@ export type EntityResult = Entity & { device?: Entity, referrer?: Entity };
 
 // GENERATED
 
-// from user-agents-v2@a7e170b4cdc123e30c5036fe77c807e5d447927c (2026-12-09T23:23:10Z)
+// from user-agents-v2@ff22f9845522cacb63d7fea54f5a82891e007592 (2026-12-14T19:05:41Z)
 
 export function findUserAgentEntity(userAgent: string): Entity | undefined {
 
@@ -127,6 +127,7 @@ export function findUserAgentEntity(userAgent: string): Entity | undefined {
     if (/Goodpods\/\d+\.\d+/.test(userAgent)) return { name: `Goodpods Bot`, type: 'bot' };
     if (/Mediapartners-Google/.test(userAgent)) return { name: `Google Adsense Bot`, type: 'bot' };
     if (/AdsBot-Google|Google-AdWords-Express/.test(userAgent)) return { name: `Google AdsBot`, type: 'bot' };
+    if (/^Google-Agent$/.test(userAgent)) return { name: `Google Agent`, type: 'bot' };
     if (/^GoogleAgent-URLContext/.test(userAgent)) return { name: `Google Gemini`, type: 'bot' };
     if (/^Google-Lens$/.test(userAgent)) return { name: `Google Lens`, type: 'bot' };
     if (/Google-Podcast/.test(userAgent)) return { name: `Google Podcasts Manager`, type: 'bot' };
@@ -189,6 +190,7 @@ export function findUserAgentEntity(userAgent: string): Entity | undefined {
     if (/^op3-fetcher\//.test(userAgent)) return { name: `OP3 Fetcher`, type: 'bot' };
     if (/GPTBot\//.test(userAgent)) return { name: `OpenAI GPTBot`, type: 'bot' };
     if (/^OppnabolagBot/.test(userAgent)) return { name: `OppnabolagBot`, type: 'bot' };
+    if (/^Overcast.*Apple Watch/.test(userAgent)) return { name: `Overcast (Watch)`, type: 'bot' };
     if (/^Overcast\/1\.0 Podcast Sync/.test(userAgent)) return { name: `Overcast feed parser`, type: 'bot' };
     if (/^Overcast%20Transcriber\//.test(userAgent)) return { name: `Overcast Transcriber`, type: 'bot' };
     if (/^Owler \(/.test(userAgent)) return { name: `Owler Open Web Crawler`, type: 'bot' };
@@ -749,7 +751,7 @@ export function findUserAgentEntity(userAgent: string): Entity | undefined {
     if (/^OnceUponAPod\//.test(userAgent)) return { name: `Once Upon a Pod`, type: 'app' };
     if (/^OpenStream\/\d/.test(userAgent)) return { name: `OpenStream`, type: 'app' };
     if (/^Outcast[\/ ]/.test(userAgent)) return { name: `Outcast`, type: 'app' };
-    if (/^Overcast\/|^Overcast.*Apple Watch|^Overcast Player |^Watch\/\d+ CFNetwork\//.test(userAgent)) return { name: `Overcast`, type: 'app' };
+    if (/^Overcast\/|^Overcast Player |^Watch\/\d+ CFNetwork\//.test(userAgent)) return { name: `Overcast`, type: 'app' };
     if (/^Podcast Overhaul\/|^Overhaul FM\//.test(userAgent)) return { name: `Overhaul`, type: 'app' };
     if (/^Palco MP3/.test(userAgent)) return { name: `Palco MP3`, type: 'app' };
     if (/(^Pandora\/| Pandora\/)/.test(userAgent)) return { name: `Pandora`, type: 'app' };
@@ -759,6 +761,7 @@ export function findUserAgentEntity(userAgent: string): Entity | undefined {
     if (/^PeaCast\//.test(userAgent)) return { name: `PeaCast`, type: 'app' };
     if (/^Pelevo\//.test(userAgent)) return { name: `Pelevo`, type: 'app' };
     if (/^phonostar-Player\/\d/.test(userAgent)) return { name: `phonostar Radio-App`, type: 'app' };
+    if (/^PhraseByPhrase\//.test(userAgent)) return { name: `PhraseByPhrase`, type: 'app' };
     if (/^Pinepods\//.test(userAgent)) return { name: `Pinepods`, type: 'app' };
     if (/^Playapod/.test(userAgent)) return { name: `Playapod`, type: 'app' };
     if (/^PlaydioCast\//.test(userAgent)) return { name: `PlaydioCast Podcast Radio`, type: 'app' };

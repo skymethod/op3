@@ -24,7 +24,7 @@ Deno.test({
 
 // GENERATED
 
-// from user-agents-v2@a7e170b4cdc123e30c5036fe77c807e5d447927c (2026-12-09T23:23:10Z)
+// from user-agents-v2@ff22f9845522cacb63d7fea54f5a82891e007592 (2026-12-14T19:05:41Z)
 
 const botTests = {
     '1PodcastAppFetcher/1.0 (+https://1podcastapp.com/fetcher)': { type: 'bot', name: `1PodcastAppFetcher` },
@@ -156,6 +156,7 @@ const botTests = {
     'Goodpods/2.2': { type: 'bot', name: `Goodpods Bot` },
     'Mediapartners-Google': { type: 'bot', name: `Google Adsense Bot` },
     'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; Mozilla/5.0, Google-AdWords-Express) Chrome/137.0.7151.119 Safari/537.36': { type: 'bot', name: `Google AdsBot` },
+    'Google-Agent': { type: 'bot', name: `Google Agent` },
     'GoogleAgent-URLContext': { type: 'bot', name: `Google Gemini` },
     'Google-Lens': { type: 'bot', name: `Google Lens` },
     'Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/86.0.4240.96 Mobile Safari/537.36 (compatible; Googlebot/2.1; http://www.google.com/bot.html)': { type: 'bot', name: `Googlebot` },
@@ -240,6 +241,7 @@ const botTests = {
     'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; GPTBot/1.0; +https://openai.com/gptbot)': { type: 'bot', name: `OpenAI GPTBot` },
     'OppnabolagBot/0.1 (+https://oppnabolag.se/bot;)': { type: 'bot', name: `OppnabolagBot` },
     'OppnabolagBot-Audio/0.1 (+https://oppnabolag.se/bot;)': { type: 'bot', name: `OppnabolagBot` },
+    'Overcast (+http://overcast.fm/; Apple Watch podcast app)': { type: 'bot', name: `Overcast (Watch)` },
     'Overcast/1.0 Podcast Sync': { type: 'bot', name: `Overcast feed parser` },
     'Overcast/1.0 Podcast Sync (+http://overcast.fm/)': { type: 'bot', name: `Overcast feed parser` },
     'Overcast/1.0 Podcast Sync (1 subscribers; feed-id=1234567; +http://overcast.fm/)': { type: 'bot', name: `Overcast feed parser` },
@@ -1080,7 +1082,6 @@ const appTests = {
     'Outcast/1957 CFNetwork/889.7 Darwin/17.2.0': { type: 'app', name: `Outcast` },
     'Outcast 3.1.6': { type: 'app', name: `Outcast` },
     'Overcast/3.0 (+http://overcast.fm/; iOS podcast app)': { type: 'app', name: `Overcast` },
-    'Overcast (+http://overcast.fm/; Apple Watch podcast app)': { type: 'app', name: `Overcast` },
     'Overcast/792 CFNetwork/1098.7 Darwin/19.0.0': { type: 'app', name: `Overcast` },
     'Overcast Player 66271': { type: 'app', name: `Overcast` },
     'Watch/1140 CFNetwork/3860.200.71 Darwin/25.1.0': { type: 'app', name: `Overcast` },
@@ -1101,6 +1102,8 @@ const appTests = {
     'Pelevo/1.0.0 (Linux; Android 14; SM-S911U)': { type: 'app', name: `Pelevo` },
     'Pelevo/1.0.0 (iPhone; iOS 17.5; iPhone15,2)': { type: 'app', name: `Pelevo` },
     'phonostar-Player/4.08': { type: 'app', name: `phonostar Radio-App` },
+    'PhraseByPhrase/2.4.07 (Android 35; podcast player)': { type: 'app', name: `PhraseByPhrase` },
+    'PhraseByPhrase/2.4.07 (iOS 26.1; podcast player)': { type: 'app', name: `PhraseByPhrase` },
     'Pinepods/0.8.1 b20252203 (phone;android BP2A.250605.031.A3.S931U1UES7BYLR) https://github.com/madeofpendletonwool/pinepods': { type: 'app', name: `Pinepods` },
     'Playapod/2.4.11': { type: 'app', name: `Playapod` },
     'PlaydioCast/272 CFNetwork/1496.0.7 Darwin/23.5.0': { type: 'app', name: `PlaydioCast Podcast Radio` },
