@@ -18,7 +18,6 @@ import { newTextResponse } from '../responses.ts';
 import { queryStorage } from './storage.ts';
 import { IsolateId } from '../isolate_id.ts';
 import { formatDuration, tryParseDurationMillis } from '../duration.ts';
-import { generateUuid } from '../uuid.ts';
 import { traceRedirectsBatch } from '../routes/process_redirects_batch.ts';
 
 const VERSION = '20261212d';
@@ -36,6 +35,7 @@ export class HitsController {
     private readonly hitsStream?: K2Producer;
     private readonly hitsConsumer?: string;
     private readonly instance: string;
+    private readonly alarmLog: { time: string, response?: Unkinded<AdminDataResponse>, error?: string }[] = [];
 
     private attNums: AttNums | undefined;
     private state: State | undefined;
@@ -252,9 +252,10 @@ export class HitsController {
         if (/^\/hits[12]?\/state$/.test(targetPath)) {
             const state = await this.getOrLoadState();
             const isolateId = IsolateId.get();
-            if (operationKind === 'select') return { results: [ { v: VERSION, isolateId, isolateAge: formatDuration(IsolateId.ageInSeconds() * 1000), durableObjectName, colo, ...state, recentMinuteTimestamps, knownServerUrls: knownServerUrls.length } ] };
+            const alarm = await storage.getAlarm();
+            if (operationKind === 'select') return { results: [ { v: VERSION, isolateId, isolateAge: formatDuration(IsolateId.ageInSeconds() * 1000), durableObjectName, colo, ...state, recentMinuteTimestamps, knownServerUrls: knownServerUrls.length, alarm: alarm ? formatDuration(alarm) : null } ] };
             if (operationKind === 'update') {
-                const { 'max-minutefiles': maxMinuteFilesStr, ...rest } = parameters;
+                const { 'max-minutefiles': maxMinuteFilesStr, 'consume-interval': consumeInterval, 'consume-max-records': consumeMaxRecordsStr, ...rest } = parameters;
                 if (Object.keys(rest).length > 0) throw new Error(`Unsupported parameters: ${JSON.stringify(rest)}`);
                 const changes: string[] = [];
                 let newState = state;
@@ -265,9 +266,30 @@ export class HitsController {
                         changes.push(`state.maxMinuteFiles: ${state.maxMinuteFiles} -> ${maxMinuteFiles}`);
                     }
                 }
+                let consumeIntervalChanged = false;
+                if (typeof consumeInterval === 'string') {
+                    const consumeIntervalMillis = tryParseDurationMillis(consumeInterval);
+                    if (consumeIntervalMillis === undefined || consumeIntervalMillis < 0) throw new Error(`Bad consumeInterval: ${consumeInterval}`);
+                    if (consumeInterval !== state.consumeInterval) {
+                        newState = { ...state, consumeInterval };
+                        changes.push(`state.consumeInterval: ${state.consumeInterval} -> ${consumeInterval}`);
+                        consumeIntervalChanged = true;
+                    }
+                }
+                if (typeof consumeMaxRecordsStr === 'string') {
+                    const consumeMaxRecords = parseInt(consumeMaxRecordsStr);
+                    if (consumeMaxRecords !== state.consumeMaxRecords) {
+                        newState = { ...state, consumeMaxRecords };
+                        changes.push(`state.consumeMaxRecords: ${state.consumeMaxRecords} -> ${consumeMaxRecords}`);
+                    }
+                }
                 if (changes.length > 0) {
+                    if (!isValidState(newState)) throw new Error(`Invalid newState: ${JSON.stringify(newState)}`);
                     await storage.put('hits.state', newState);
                     this.state = newState;
+                }
+                if (consumeIntervalChanged) {
+                    await this.rescheduleAlarm();
                 }
                 return { message: changes.length > 0 ? changes.join(', ') : 'no changes' };
             }
@@ -294,43 +316,12 @@ export class HitsController {
             return await rpcClient.adminExecuteDataQuery({ targetPath: targetPath.substring('/hits1'.length), operationKind, dryRun, parameters }, DoNames.hitsServer2);
         }
 
-        if (targetPath === '/hits2/alarm') {
-            const computeDuration = (alarm: number | null) => typeof alarm === 'number' ? formatDuration(alarm - Date.now()) : undefined;
-            const alarm = await storage.getAlarm();
-            const payload = await storage.get('alarm.payload');
-            const duration = computeDuration(alarm);
-            if (operationKind === 'select') {
-                const fired = await storage.get('alarm.fired');
-                return { results: [ { alarm, duration, payload, fired } ] };
-            } else if (operationKind === 'delete' || operationKind === 'update') {
-                let newPayload: unknown | undefined;
-                if (operationKind === 'delete') {
-                    await storage.deleteAlarm();
-                } else {
-                    const { duration } = parameters;
-                    const millis = tryParseDurationMillis(duration);
-                    if (millis === undefined || millis < 0) throw new Error(`Bad duration: ${duration}`);
-                    await storage.transaction(async txn => {
-                        const request: AdminDataRequest = {
-                            kind: 'admin-data',
-                            operationKind: 'update',
-                            targetPath: '/hits2/alarm-fired',
-                            parameters: { scheduled: new Date().toISOString() },
-                        }
-                        const payload: LocalAlarmPayload = { kind: 'local', doName: durableObjectName, request };
-                        await txn.put('alarm.payload', payload);
-                        await txn.setAlarm(Date.now() + millis);
-                    });
-                }
-                const newAlarm = await storage.getAlarm();
-                return { results: [ { alarm, duration, payload, newAlarm, newAlarmDuration: computeDuration(newAlarm), newPayload } ] };
-            }
-        }
         if (targetPath === '/hits2/alarm-fired') {
             if (operationKind === 'update') {
-                await storage.put('alarm.fired', { fired: new Date().toISOString(), parameters });
+                await this.handleAlarm(parameters);
             }
         }
+
         if (targetPath === '/hits2/stream' && hitsStream && instance === 'ci') {
             if (operationKind === 'update') {
                 const { rr } = parameters;
@@ -343,43 +334,56 @@ export class HitsController {
                 }
             }
         }
+
         if (targetPath === '/hits2/consumer' && hitsConsumer && instance === 'ci') {
-            const [ apiToken, streamId, subscriptionId, workerId ] = hitsConsumer.split(':');
             if (operationKind === 'update') {
                 const { action } = parameters;
                 if (action === 'poll') {
-                    const { max } = parameters;
+                    const { max, save: saveStr } = parameters;
                     const maxRecords = tryParseInt(max) ?? 100;
-                    const consumerStart = Date.now();
-                    const rawRedirectsByMessageId: Record<string, { rawRedirects: RawRedirect[], timestamp: string }> = {};
-                    const { batch_id: batchId, leased_until_ms: _, records } = await consumeK2Records({ apiToken, streamId, maxRecords, subscriptionId, workerId });
-                    if (records.length === 0) return { message: 'no records' };
-                    if (typeof batchId !== 'string') throw new Error(`Unexpected batchId: ${batchId}`);
-                    try {
-                        let ackCount = 0;
-                        for (const { content, headers: { uuid } = { uuid: undefined }, timestamp_ms } of records) {
-                            const rr = JSON.parse(Bytes.ofBase64(content).utf8());
-                            if (!isRawRedirect(rr)) throw new Error(`Unsupported content (${uuid}): ${content}`);
-                            rawRedirectsByMessageId[uuid ?? generateUuid()] = { rawRedirects: [ rr ], timestamp: new Date(timestamp_ms).toISOString() };
-                            ackCount++;
-                        }
-                        const response = await this.logRawRedirectsBatch({ rawRedirectsByMessageId, rpcSentTime: new Date(consumerStart).toISOString() });
-                        traceRedirectsBatch(response, { consumerStart, ackCount, retryCount: 0, batchUuid: batchId, colo, source: 'k2-consumer-poll' });
-                        await acknowledgeK2Batch({ apiToken, batchId, streamId, subscriptionId, workerId });
-                        return { results: [ response ]};
-                    } catch (e) {
-                        try {
-                            await releaseK2Batch({ apiToken, batchId, streamId, subscriptionId, workerId });
-                        } catch {
-                            // we tried
-                        }
-                        throw e;
-                    }
+                    const save = saveStr === 'true';
+                    return await this.consumerPoll({ maxRecords, save });
                 }
             }
         }
 
         throw new Error(`Unsupported hits query`);
+    }
+
+    async consumerPoll({ maxRecords, save, scheduled, target }: { maxRecords: number, save: boolean, scheduled?: string, target?: string }): Promise<Unkinded<AdminDataResponse>> {
+        const { hitsConsumer, colo } = this;
+        if (typeof hitsConsumer !== 'string') return { message: 'no hitsConsumer'};
+
+        const [ apiToken, streamId, subscriptionId, workerId ] = hitsConsumer.split(':');
+
+        const consumerStart = Date.now();
+        const rawRedirectsByMessageId: Record<string, { rawRedirects: RawRedirect[], timestamp: string }> = {};
+        const { batch_id: batchId, leased_until_ms: _, records } = await consumeK2Records({ apiToken, streamId, maxRecords, subscriptionId, workerId });
+        if (records.length === 0) return { message: 'no records' };
+        if (typeof batchId !== 'string') throw new Error(`Unexpected batchId: ${batchId}`);
+        try {
+            for (const { content, headers: { uuid } = { uuid: undefined }, timestamp_ms } of records) {
+                const rr = JSON.parse(Bytes.ofBase64(content).utf8());
+                if (!isRawRedirect(rr)) throw new Error(`Unsupported content (${uuid}): ${content}`);
+                rawRedirectsByMessageId[rr.uuid] = { rawRedirects: [ rr ], timestamp: new Date(timestamp_ms).toISOString() };
+            }
+            const message = `Consumed ${records.length} records (${JSON.stringify({ maxRecords, save, scheduled, target })})`;
+            const results: unknown[] = [];
+            if (save) {
+                const response = await this.logRawRedirectsBatch({ rawRedirectsByMessageId, rpcSentTime: new Date(consumerStart).toISOString() });
+                traceRedirectsBatch(response, { consumerStart, ackCount: records.length, retryCount: 0, batchUuid: batchId, colo, source: 'k2-consumer-poll' });
+                results.push(response);
+            }
+            await acknowledgeK2Batch({ apiToken, batchId, streamId, subscriptionId, workerId });
+            return { message, results };
+        } catch (e) {
+            try {
+                await releaseK2Batch({ apiToken, batchId, streamId, subscriptionId, workerId });
+            } catch {
+                // we tried
+            }
+            throw e;
+        }
     }
 
     async queryPackedRedirectLogs(request: Unkinded<QueryPackedRedirectLogsRequest>): Promise<PackedRedirectLogsResponse> {
@@ -440,6 +444,49 @@ export class HitsController {
         }
 
         return newTextResponse(lines.join('\n'));
+    }
+
+    async rescheduleAlarm(base: number = Date.now()): Promise<void> {
+        const { storage, durableObjectName } = this;
+        const { consume, consumeInterval } = await this.getOrLoadState();
+        const consumeEnabled = consume === 'drain' || consume === 'save';
+        const consumeIntervalMillis = typeof consumeInterval === 'string' ? tryParseDurationMillis(consumeInterval) : undefined;
+        await storage.transaction(async txn => {
+            if (consumeEnabled && typeof consumeIntervalMillis === 'number') {
+                const alarmMillis = base + Math.round(consumeIntervalMillis);
+                const request: AdminDataRequest = {
+                    kind: 'admin-data',
+                    operationKind: 'update',
+                    targetPath: '/hits2/alarm-fired',
+                    parameters: { scheduled: new Date().toISOString(), target: new Date(alarmMillis).toISOString() },
+                }
+                const payload: LocalAlarmPayload = { kind: 'local', doName: durableObjectName, request };
+                await txn.put('alarm.payload', payload);
+                await txn.setAlarm(alarmMillis);
+            } else {
+                await txn.delete('alarm.payload');
+                await txn.deleteAlarm();
+            }
+        });
+    }
+
+    async handleAlarm(parameters: Record<string, string>) {
+        const start = Date.now();
+        const time = new Date(start).toISOString();
+        const { alarmLog } = this;
+        const { consumeMaxRecords: maxRecords = defaultConsumeMaxRecords, consume } = await this.getOrLoadState();
+        const { scheduled, target } = parameters;
+        const save = consume === 'save';
+        try {
+            const response = await this.consumerPoll({ maxRecords, save, scheduled, target });
+            alarmLog.push({ time, response });
+        } catch (e) {
+            console.warn(`Error in handleAlarm`, e);
+            alarmLog.push({ time, error: `${(e as Error).stack || e}` });
+        }
+        while (alarmLog.length > 50) alarmLog.shift();
+
+        await this.rescheduleAlarm(start);
     }
 
     //
@@ -503,14 +550,21 @@ export class HitsController {
 
 const encoder = new TextEncoder();
 const defaultMaxMinuteFiles = 5; // how many of the most recently changed minutefiles can be in memory at once, expect ~682kb/minutefile
+const defaultConsumeMaxRecords = 100; // what it was for queue consumer
 
 type State = {
     maxMinuteFiles?: number,
+    consume?: 'off' | 'drain' | 'save',
+    consumeInterval?: string,
+    consumeMaxRecords?: number,
 };
 
 function isValidState(obj: unknown): obj is State {
     return isStringRecord(obj) 
         && (obj.maxMinuteFiles === undefined || typeof obj.maxMinuteFiles === 'number')
+        && (obj.consume === undefined || obj.consume === 'off' || obj.consume === 'drain' || obj.consume === 'save')
+        && (obj.consumeInterval === undefined || typeof obj.consumeInterval === 'string')
+        && (obj.consumeMaxRecords === undefined || typeof obj.consumeMaxRecords === 'number')
         ;
 }
 
@@ -536,7 +590,7 @@ async function loadState(storage: DurableObjectStorage): Promise<State> {
             consoleError('hits-loading-state', `Error loading State from record ${JSON.stringify(record)}: ${(e as Error).stack || e}`);
         }
     }
-    return { maxMinuteFiles: defaultMaxMinuteFiles };
+    return { maxMinuteFiles: defaultMaxMinuteFiles, consumeMaxRecords: defaultConsumeMaxRecords };
 }
 
 function compareMinuteFileEntry(lhs: [ string, string ], rhs: [ string, string ]): number {

@@ -1,5 +1,5 @@
 import { computeOther, computeRawIpAddress, tryComputeColo } from './cloudflare_request.ts';
-import { CfCache, CfGlobalCaches, ModuleWorkerContext, QueueMessageBatch, R2Bucket, Bytes, K2Record } from './deps.ts';
+import { CfCache, CfGlobalCaches, ModuleWorkerContext, QueueMessageBatch, R2Bucket, Bytes } from './deps.ts';
 import { computeHomeResponse } from './routes/home.ts';
 import { computeInfoResponse } from './routes/info.ts';
 import { computeRedirectResponse, tryParseRedirectRequest } from './routes/redirect_episode.ts';
