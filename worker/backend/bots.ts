@@ -43,6 +43,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'aidetect/0.1',
     'airabbitCatalog/0.1 (+https://github.com/airorbit; stream directory health checker)',
     'AIXBrowser-Podcast-Playback-Check/1.0',
+    'AMA-Research-stage234/1.0',
     'amilabs-interleaved-research/0.1 (sanghyun@amilabs.xyz)',
     'ANTWORT-research/0.1',
     'ART19-Transcoder-Zwei/2.0.610 (+https://art19.com) Node.js/22.23.1',
@@ -164,6 +165,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'Mozilla/5.0 (compatible; podcast-dataset-builder/1.0)',
     'Mozilla/5.0 (compatible; podcast-duration/1.0)',
     'Mozilla/5.0 (compatible; podcast-research-sampler/1.0)',
+    'Mozilla/5.0 (compatible; podcast-search-student-project)',
     'Mozilla/5.0 (compatible; podcast-transcriber/1.0)',
     'Mozilla/5.0 (compatible; PodcastAudioDownloader/1.0)',
     'Mozilla/5.0 (compatible; PodcastDataBench/1.0; +https://example.invalid/asr-prep)',
@@ -217,6 +219,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'Mozilla/5.0 (Windows NT 10.0; Win64; x64) BibleStudy/1.0',
     'Mozilla/5.0 (Windows NT 10.0; Win64; x64) NoAgendaArchiver/2.2',
     'Mozilla/5.0 (Windows NT 10.0; Win64; x64) PodcastCorpus/1.0',
+    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) PodcastResearch/1.0',
     'Mozilla/5.0 (Windows NT 10.0; Win64; x64) podtag/1.0',
     'Mozilla/5.0 (X11; Linux x86_64) AeVox-research/0.1',
     'Mozilla/5.0 (X11; Linux x86_64) BibleStudy/1.0',
@@ -303,6 +306,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'PodcastAudioEditor/1.0 (personal podcast download)',
     'PodcastAudioResearch/1.0 (+RSS enclosure downloader',
     'PodcastAudioResearch/1.0 (+RSS enclosure downloader)',
+    'PodcastAvailabilityResearch/1.0',
     'PodcastCorpusBot/1.0 (+research dataset; contact zhangling@gmail.com)',
     'PodcastDataEnricher/2.0 (audio-research; admin@podcasthawk.com)',
     'PodcastDownloader/1.0 (+https://github.com/)',
@@ -337,6 +341,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'PopfilterPodcastIndexer/1.0',
     'Prism/0.1 (+local podcast transcription)',
     'proc-data-podcast-downloader/1.0',
+    'Project-Vulcan-Podcast-Transcript/1.0',
     'PSW-Archive/1.0 (authorized member archive; contact: paul@example.com)',
     'public-audio-downloader/1.0',
     'PublicFrenchYouthPodcastArchive/1.0 (+offline-preservation)',
@@ -380,6 +385,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'varostream-qos/1.0',
     'voiceai-harvest/0.2 (jeremy@hi-desk.de)',
     'voicegraph-audio-locator-verifier/0.1',
+    'Waaten Podcast Health/1.0',
     'website-deployment-verifier/1.0',
     'WhichPodcastClipBuilder/1.0 (+https://whichpodcast.com)',
     'WhichPodcastLinkCheck/1.0 (+https://whichpodcast.com)',
@@ -2548,4 +2554,44 @@ const botIpHashes = new Set([
     '8991294ec195fd555b8c34f777a5009999f968e6', // 2026-12-14 for 2026-12-13 53735  irenca     Overcast, ffmpeg, Pocket Casts, Apple Podcasts, AppleCoreMedia
     'b62cb4ad8b4e33ef305dd3932d1b559608d99d41', // 2026-12-14 for 2026-12-13 53735  irenca     Pocket Casts, Overcast, Apple Podcasts, AppleCoreMedia, ffmpeg
     'd87dc543542b645c421794aaa30728782832f4bc', // 2026-12-14 for 2026-12-13 1257   tele2      Overcast
+    '029f2620de2f5122e7737dc7de18169609cec9bc', // 2026-12-15 for 2026-12-14 59437  northern   Overcast, Apple Podcasts, Pocket Casts, AppleCoreMedia, ffmpeg
+    '0d70c758d25bfafef83cda9d71fc93e10fcb8ccf', // 2026-12-15 for 2026-12-14 59437  northern   AppleCoreMedia, Overcast, Apple Podcasts, ffmpeg, Pocket Casts
+    '126a079d13a9d2fccf9b009240b661fb2b03cf03', // 2026-12-15 for 2026-12-14 59437  northern   ffmpeg, Pocket Casts, AppleCoreMedia, Overcast, Apple Podcasts
+    '14b9d9ad18032eb3287debcda997168e982663dd', // 2026-12-15 for 2026-12-14 1257   tele2      Overcast
+    '15e4b5f527832b0d99e00ca0f17d5ccd7ef7722c', // 2026-12-15 for 2026-12-14 59437  northern   ffmpeg, Overcast, AppleCoreMedia, Apple Podcasts, Pocket Casts
+    '165a53c9e5822b21d581ecfa22ec7d459605a29d', // 2026-12-15 for 2026-12-14 53735  irenca     Apple Podcasts, Overcast, AppleCoreMedia, Pocket Casts, ffmpeg
+    '1cdce86ca41ded56afc0387a4471ba793872a21d', // 2026-12-15 for 2026-12-14 59437  northern   Apple Podcasts, AppleCoreMedia, Pocket Casts, ffmpeg, Overcast
+    '23691ae77decc154c74a2b952fafdea7112aab95', // 2026-12-15 for 2026-12-14 1257   tele2      Overcast
+    '263606b350c96062088976908a2d2d4dc262c7b5', // 2026-12-15 for 2026-12-14 53735  irenca     Apple Podcasts, Overcast, AppleCoreMedia, Pocket Casts, ffmpeg
+    '32c15bf85e526561b2a1ce43cbb755d6dbe6ef0f', // 2026-12-15 for 2026-12-14 55990  huaweicloud AMA-Research-stage234/1.0, Chrome
+    '4bea47509eccb7f82efdfc67a33717386bf776a4', // 2026-12-15 for 2026-12-14 53735  irenca     AppleCoreMedia, Overcast, Apple Podcasts, ffmpeg, Pocket Casts
+    '53d8af387e63a9c4365c4ee937aa6ad160e2684c', // 2026-12-15 for 2026-12-14 59437  northern   Apple Podcasts, Pocket Casts, AppleCoreMedia, ffmpeg, Overcast
+    '55ef3b6846155bec1132e916c9dacb3f306bd135', // 2026-12-15 for 2026-12-14 59437  northern   AppleCoreMedia, Overcast, Pocket Casts, ffmpeg, Apple Podcasts
+    '61ee6419672a9d5cbbbe35e71d51ff4c23ce3f94', // 2026-12-15 for 2026-12-14 59437  northern   Pocket Casts, Overcast, AppleCoreMedia, Apple Podcasts, ffmpeg
+    '6336ed3c381e22c9fc90774ee97b098735b84bbf', // 2026-12-15 for 2026-12-14 59437  northern   ffmpeg, Apple Podcasts, Overcast, Pocket Casts, AppleCoreMedia
+    '63bb5c2614e7ebcd3ad79b1a4dd26a0620dd417a', // 2026-12-15 for 2026-12-14 53735  irenca     Apple Podcasts, AppleCoreMedia, Overcast, ffmpeg, Pocket Casts
+    '675ea6431ac254b41d9192a34614a6b73d625cd7', // 2026-12-15 for 2026-12-14 53735  irenca     Apple Podcasts, ffmpeg, AppleCoreMedia, Overcast, Pocket Casts
+    '6fb656c16462a4b540f4da3a650f8b2f207d4b53', // 2026-12-15 for 2026-12-14 53735  irenca     Pocket Casts, AppleCoreMedia, Overcast, ffmpeg, Apple Podcasts
+    '7fc5b28c28861d18e947d34d4072878ad7b7feb7', // 2026-12-15 for 2026-12-14 59437  northern   ffmpeg, Overcast, Apple Podcasts, AppleCoreMedia, Pocket Casts
+    '8a4b15d781931302c32e56fecd52001ca5a764ba', // 2026-12-15 for 2026-12-14 59437  northern   Overcast, AppleCoreMedia, ffmpeg, Apple Podcasts, Pocket Casts
+    '995629c3de39469f1c04040ac30ba008da2de92d', // 2026-12-15 for 2026-12-14 59437  northern   Apple Podcasts, ffmpeg, Overcast, Pocket Casts, AppleCoreMedia
+    '9ad6a48ed508d6863579dc7c30141f567838a745', // 2026-12-15 for 2026-12-14 59437  northern   Apple Podcasts, Pocket Casts, ffmpeg, AppleCoreMedia, Overcast
+    '9b40e3318f1c372810177925e6e4305b5905058e', // 2026-12-15 for 2026-12-14 53735  irenca     ffmpeg, AppleCoreMedia, Apple Podcasts, Pocket Casts, Overcast
+    '9d2688871e1de5e581cd1ec382badc346ba8ae84', // 2026-12-15 for 2026-12-14 59437  northern   Apple Podcasts, AppleCoreMedia, Pocket Casts, Overcast, ffmpeg
+    '9ea563cdb86a857c01a7c19506a8ca701c9522ff', // 2026-12-15 for 2026-12-14 7922   comcast    Overcast
+    'a713d4d88ce04a60c9df09a2cf2cfdb231df5834', // 2026-12-15 for 2026-12-14 59437  northern   Pocket Casts, AppleCoreMedia, Apple Podcasts, ffmpeg, Overcast
+    'aee935a99a56237e0a8db089f6eb32ad4c3b67d1', // 2026-12-15 for 2026-12-14 7922   comcast    Overcast
+    'b407cab66e30815ea4c886d21ec4ec0a3257cbbc', // 2026-12-15 for 2026-12-14 3352   telefonica Overcast
+    'bafd3fe987d0479c3ee907ae772f5933eddfb016', // 2026-12-15 for 2026-12-14 53735  irenca     Overcast, AppleCoreMedia, ffmpeg, Apple Podcasts, Pocket Casts
+    'bc0c0b1d8521ff294515f94c73ba4c3075785fa1', // 2026-12-15 for 2026-12-14 59437  northern   Overcast, Apple Podcasts, AppleCoreMedia, Pocket Casts, ffmpeg
+    'bf67a3182f541dc6be7931a8d7bb4b3bc34ba0fa', // 2026-12-15 for 2026-12-14 53735  irenca     AppleCoreMedia, Overcast, ffmpeg, Pocket Casts, Apple Podcasts
+    'bfa301838f2506742621fb0c1a463b6bc3637300', // 2026-12-15 for 2026-12-14 3352   telefonica PrestoCast, AppleCoreMedia
+    'c095f8eb2a32b7124f46f9921def9bd964088c9a', // 2026-12-15 for 2026-12-14 53735  irenca     ffmpeg, AppleCoreMedia, Overcast, Pocket Casts, Apple Podcasts
+    'cd0a4bca6f7ef8fe64c2ffd32e48eb83f7ba94ef', // 2026-12-15 for 2026-12-14 53735  irenca     ffmpeg, Overcast, Pocket Casts, AppleCoreMedia, Apple Podcasts
+    'd4b9ec510e26425e640e8b4e3adeb4dc121de341', // 2026-12-15 for 2026-12-14 53735  irenca     Pocket Casts, Overcast, Apple Podcasts, ffmpeg, AppleCoreMedia
+    'd6950704239837ecc7dfbacbdc46351cae403c67', // 2026-12-15 for 2026-12-14 59437  northern   ffmpeg, Apple Podcasts, AppleCoreMedia, Overcast, Pocket Casts
+    'd7469631d36d746b5ca7a68c3cb0bdb5f0bdbc46', // 2026-12-15 for 2026-12-14 26253  southcen   Overcast
+    'dca9da3f4aaaf1e94227dea6fbdd97b9c8c0de46', // 2026-12-15 for 2026-12-14 19413  roanoke    Overcast
+    'e63cda5e35c55640126858f2418f3345243cbc1e', // 2026-12-15 for 2026-12-14 6128   cablevision Chrome
+    'f1e99c0cd7a2401811cf20307907c6b9b331c7db', // 2026-12-15 for 2026-12-14 812    rogers     Overcast
 ]);
