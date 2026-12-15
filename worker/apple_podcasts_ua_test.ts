@@ -54,6 +54,7 @@ Deno.test({
             'Podcasts/4024.600.2 (iPhone; iPhone14,6; CPU iPhone OS 17_6_1 like Mac OS X; en_US) CFNetwork/1498.700.2 Darwin/23.6.0 Mobile/21G93',
             'Podcasts/4025.200.6 (Macintosh; Intel Mac OS X 15_2; Macmini8,1; 24C101) CFNetwork/1568.300.101 Darwin/24.2.0',
             'Podcasts/4025.300.3 (iPad; iPad16,1; CPU OS 18_3_2 like Mac OS X; en_US) CFNetwork/1568.400.12 Darwin/24.3.0 Mobile/22D82',
+            'Podcasts/4025.510.1 CFNetwork/3826 Darwin/24',
         ];
         for (const userAgent of bad) {
             assertEquals(parseApplePodcastsUserAgent(userAgent), undefined);

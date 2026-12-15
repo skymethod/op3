@@ -9,6 +9,7 @@ export function parseApplePodcastsUserAgent(userAgent: string): ApplePodcastsUse
     if (/^Podcast\/\d+\.\d+\.\d+ linux /.test(userAgent)) return undefined; // Podcast/0.1.0 linux Linux 6.8.0-110-generic ...
     if (/^Podcaster\/\d+\.\d+( \(Android.*?\))?/.test(userAgent)) return undefined; // Podcaster/1.0 (Android), Podcaster/1.0 (Android; com.podcaster.app)
     if (/^Podcasts\/\d+\.\d+\.\d+ \(/.test(userAgent)) return undefined;   // Podcasts/4025.100.4 (... fake
+    if (userAgent.endsWith(' Darwin/24')) return undefined; // Podcasts/4025.510.1 CFNetwork/3826 Darwin/24
     const m = /^([^/\s]+)\/(\d+)(\.(\d+))?(\.(\d+))?(\.(\d+))? CFNetwork\/(\d+)(\.(\d+))?(\.(\d+))?(\.(\d+))?(\.(\d+))? Darwin\/(\d+)\.(\d+)\.(\d+)( (\(x86_64\)( [0-9A-Za-z]{6})?|Opendium|(?:\(x86_64\) )?\[client-ip-hash:.*?\]|[^\s]+))?$/.exec(userAgent);
     if (!m) throw new Error(`Unsupported Apple Podcasts user-agent: ${userAgent}`);
     const [ _, appName, 
