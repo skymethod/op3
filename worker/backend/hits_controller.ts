@@ -20,7 +20,7 @@ import { IsolateId } from '../isolate_id.ts';
 import { formatDuration, tryParseDurationMillis } from '../duration.ts';
 import { traceRedirectsBatch } from '../routes/process_redirects_batch.ts';
 
-const VERSION = '20261212d';
+const VERSION = '20261216a';
 
 export class HitsController {
     private readonly storage: DurableObjectStorage;
