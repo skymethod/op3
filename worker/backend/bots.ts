@@ -43,6 +43,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'aidetect/0.1',
     'airabbitCatalog/0.1 (+https://github.com/airorbit; stream directory health checker)',
     'AIXBrowser-Podcast-Playback-Check/1.0',
+    'AMA-Podcast-Research/1.0 (audio diarization; local research)',
     'AMA-Research-stage234/1.0',
     'amilabs-interleaved-research/0.1 (sanghyun@amilabs.xyz)',
     'ANTWORT-research/0.1',
@@ -239,6 +240,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'Mozilla/5.0 Skip2Spot-transcriber/2',
     'Mozilla/5.0 stereo-conversation-research/1.0',
     'msh-pdf-origin-canary/1',
+    'MyApp/1.0',
     'na-download/1.0 (+https://noagendashow.net)',
     'Namarix-Ops/1.0 (+https://namarix.ai)',
     'narya-tts-data-jp-podcast-downloader/1.0',
@@ -307,6 +309,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'PodcastAudioResearch/1.0 (+RSS enclosure downloader',
     'PodcastAudioResearch/1.0 (+RSS enclosure downloader)',
     'PodcastAvailabilityResearch/1.0',
+    'PodcastClient/1.0',
     'PodcastCorpusBot/1.0 (+research dataset; contact zhangling@gmail.com)',
     'PodcastDataEnricher/2.0 (audio-research; admin@podcasthawk.com)',
     'PodcastDownloader/1.0 (+https://github.com/)',
@@ -360,6 +363,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'scratch-lm-research-podcast-fetch/1.0 (private)',
     'scribe/0.1 (+https://github.com/Vycari/scribe)',
     'shelest-research-podcast-survey/0.1',
+    'ShuttlePodcasts-ASR/1.0',
     'SOND-LinkCheck/1.0 (+https://sond.com)',
     'SOND-LinkCheck/1.0 (+https://sond.com/link-check)',
     'SparkTutor/0.1 (personal podcast archiver)',
@@ -2594,4 +2598,18 @@ const botIpHashes = new Set([
     'dca9da3f4aaaf1e94227dea6fbdd97b9c8c0de46', // 2026-12-15 for 2026-12-14 19413  roanoke    Overcast
     'e63cda5e35c55640126858f2418f3345243cbc1e', // 2026-12-15 for 2026-12-14 6128   cablevision Chrome
     'f1e99c0cd7a2401811cf20307907c6b9b331c7db', // 2026-12-15 for 2026-12-14 812    rogers     Overcast
+    '0b98209a2ecfb6d8d774c5db63e01b926eedb183', // 2026-12-16 for 2026-12-15 20634  telecom    Chrome
+    '57ad170d6441990a2f9a16beaa15f2be222742fc', // 2026-12-16 for 2026-12-15 852    telus      Overcast
+    '599492fbbe41f38d780487d4ad3cfa586bca20ca', // 2026-12-16 for 2026-12-15 8075   microsoft  MyApp/1.0
+    '5e00f89de6382ce3e75a41e3acef2acb420005ec', // 2026-12-16 for 2026-12-15 53735  irenca     AppleCoreMedia, ffmpeg, Pocket Casts, Overcast, Apple Podcasts
+    '6ca19c5670f92288ac8592206705c9856cda72bf', // 2026-12-16 for 2026-12-15 137    consortium Chrome
+    '712ef570230b0b689c1428e23cb84a50b6ba5c7a', // 2026-12-16 for 2026-12-15 12119  itv3       Overcast
+    '85eb020ef8e3564af50789f680b4128b315da673', // 2026-12-16 for 2026-12-15 53735  irenca     ffmpeg, Pocket Casts, AppleCoreMedia, Overcast, Apple Podcasts
+    '9ffc99ebcefa2337d906886cc17ef04fe6856199', // 2026-12-16 for 2026-12-15 140641 yotta      ffmpeg, Apple Podcasts, AppleCoreMedia, Pocket Casts, Overcast
+    'b24de2fb050b830ccd96cc6147a356f104b733f1', // 2026-12-16 for 2026-12-15 11776  breezeline MyApp/1.0
+    'b74f78679b9b3d828e411b3c6459e32ec6dca679', // 2026-12-16 for 2026-12-15 680    verein     PodcastClient/1.0
+    'c3fb303878d66e578197ae771ddf645c54dd6710', // 2026-12-16 for 2026-12-15 396982 google     AppleCoreMedia
+    'e03e452112afb77a215b4489b3bc61a5ec16ccce', // 2026-12-16 for 2026-12-15 1257   tele2      Overcast
+    'f52e86171b8b48f5283f70dbdae7540ee328dd85', // 2026-12-16 for 2026-12-15 680    verein     PodcastClient/1.0
+    'fc29499d0bd6f32e74d708f9e6baf467b650ab96', // 2026-12-16 for 2026-12-15 10796  charter    Overcast
 ]);
