@@ -27,8 +27,6 @@ export interface WorkerEnv {
     readonly queue2Name?: string;
     readonly roRpcClientParams?: string;
     readonly debugWebhookUrl?: string;
-    readonly baselimeEventsUrl?: string;
-    readonly baselimeApiKey?: string;
     readonly limiter1?: Ratelimiter;
     readonly xfetcher?: string;
     readonly qhiVpc?: VpcService;
