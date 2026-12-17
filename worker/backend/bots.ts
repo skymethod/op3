@@ -69,6 +69,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'BunkEntertainmentPodcastMonitor/1.0 (chris@bunkentertainment.com)',
     'CarmenASRResearch/1.0 (+https://askcarmen.eu)',
     'CastopodMobile/0.1 (transcriber)',
+    'cc-podcast-audio/1.0 (research download of Creative Commons licensed podcasts; andrew.yates@jhu.edu)',
     'ChariotPodcastFetcher/1.0',
     'CodexPodcastTranscriber/1.0',
     'commoncrawl-video-screen/1.0',
@@ -210,6 +211,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'Mozilla/5.0 (podcast-pipeline forward worker)',
     'Mozilla/5.0 (podcast-player-check)',
     'Mozilla/5.0 (podcast-research)',
+    'Mozilla/5.0 (podcast-sync)',
     'Mozilla/5.0 (PrettyData Industry Watch)',
     'Mozilla/5.0 (research download)',
     'Mozilla/5.0 (research)',
@@ -243,6 +245,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'MyApp/1.0',
     'na-download/1.0 (+https://noagendashow.net)',
     'Namarix-Ops/1.0 (+https://namarix.ai)',
+    'napa-duration-probe/1',
     'narya-tts-data-jp-podcast-downloader/1.0',
     'NellPodcastCorpus/0.1 (+https://nell.ai)',
     'NeoLabPodcastArchive/1.0 (+https://neolab.ai/acquisition)',
@@ -316,6 +319,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'PodcastDownloader/1.5 (PowerShell)',
     'PodcastEpisodeFetcher/1.0 (re-download of public podcast episodes; one request per host at a time)',
     'podcaster-de-audit/1.0 (German podcast catalog research by Infobay AI Labs; rate-limited 2 req/s; feeds + 500KB samples only)',
+    'PodcastFeedReader/1.0',
     'PodcastHarvester/1.0 (training data collection)',
     'podcastindex-downloader/1.0 (+https://podcastindex.org)',
     'PodcastPileNativeArchive/1.0',
@@ -360,6 +364,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'RunnyBunny-AudioPreflight/1.0',
     's2st-research-podcast-fetcher/1.0',
     'SalarybookResearch/1.0 (+mailto:naitik@salarybook.co.in)',
+    'SchoumanTV-RoddelPraat-Archive/1.0',
     'scratch-lm-research-podcast-fetch/1.0 (private)',
     'scribe/0.1 (+https://github.com/Vycari/scribe)',
     'shelest-research-podcast-survey/0.1',
@@ -2612,4 +2617,11 @@ const botIpHashes = new Set([
     'e03e452112afb77a215b4489b3bc61a5ec16ccce', // 2026-12-16 for 2026-12-15 1257   tele2      Overcast
     'f52e86171b8b48f5283f70dbdae7540ee328dd85', // 2026-12-16 for 2026-12-15 680    verein     PodcastClient/1.0
     'fc29499d0bd6f32e74d708f9e6baf467b650ab96', // 2026-12-16 for 2026-12-15 10796  charter    Overcast
+    '15e78d8c6bea0eec3fc41b7638b0107ff2b1efca', // 2026-12-17 for 2026-12-16 1257   tele2      Overcast
+    '348ae3769d4b3bc4dbaf62e77d6a7615bc49d17c', // 2026-12-17 for 2026-12-16 7922   comcast    Overcast
+    '7bc6a881c9a4a80cbce0c6455faa88a0eb60555f', // 2026-12-17 for 2026-12-16 16276  ovh        PodcastFeedReader/1.0
+    '94092d397bfdafb5bcb31d2e8aebf44ce8870ba3', // 2026-12-17 for 2026-12-16 16276  ovh        PodcastFeedReader/1.0
+    'ae556f168b1a2e4367a2f498036d7b2a280abfce', // 2026-12-17 for 2026-12-16 7018   att        Mozilla/5.0 (podcast-sync), curl
+    'edd06dc4c59b3cc3cd63bba5b4ca953e53d74f11', // 2026-12-17 for 2026-12-16 16276  ovh        PodcastFeedReader/1.0
+    'f81be08237e20085e889a5c7dfcabecbdd2c71ec', // 2026-12-17 for 2026-12-16 852    telus      Overcast
 ]);
