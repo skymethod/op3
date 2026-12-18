@@ -56,6 +56,8 @@ export const EXTRA_BOT_USER_AGENTS = [
     'audio-corpus-fetch/1.0 (research; polite, rate-limited)',
     'AudioAgiPodcastStereoProbe/0.1 (personal speech research)',
     'AudioCorpusPipeline/1.0',
+    'AudioDramaResearch/1.0 (podcast feed validation)',
+    'audiolane/0.1 (personal study library; polite, cached)',
     'audion-ai/1.0 (+https://audion.ai)',
     'audioscrape-backfill-feeder/1.0',
     'audiosearch-analysis/0.6',
@@ -71,6 +73,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'CastopodMobile/0.1 (transcriber)',
     'cc-podcast-audio/1.0 (research download of Creative Commons licensed podcasts; andrew.yates@jhu.edu)',
     'ChariotPodcastFetcher/1.0',
+    'CityRadioV4V/0.1 (+private test)',
     'CodexPodcastTranscriber/1.0',
     'commoncrawl-video-screen/1.0',
     'Cormorant-Podcast-Audio-Check/1.0',
@@ -188,6 +191,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'Mozilla/5.0 (Consilience Library harvest; MP26)',
     'Mozilla/5.0 (family offline library)',
     'Mozilla/5.0 (ListinUpPodcastArchive/1.0)',
+    'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 BatchPublicWorker/1.0',
     'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) podcast_dl/1.0',
     'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) podcast-research/1.0',
     'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 (KHTML, like Gecko) podcast-research-local',
@@ -196,9 +200,11 @@ export const EXTRA_BOT_USER_AGENTS = [
     'Mozilla/5.0 (Macintosh) podcast-archive-downloader',
     'Mozilla/5.0 (Macintosh) podcast-chapter-survey',
     'Mozilla/5.0 (offline archive; personal research)',
+    'Mozilla/5.0 (pb-midroll)',
     'Mozilla/5.0 (personal archive download)',
     'Mozilla/5.0 (personal podcast archiver)',
     'Mozilla/5.0 (personal podcast downloader)',
+    'Mozilla/5.0 (podcast client; research)',
     'Mozilla/5.0 (podcast client) exp1-podcast-transcripts',
     'Mozilla/5.0 (podcast client)',
     'Mozilla/5.0 (podcast research client)',
@@ -264,11 +270,14 @@ export const EXTRA_BOT_USER_AGENTS = [
     'OfflineAccess/0.1 podcast fetcher',
     'ohdio-archiver/1.0 (personal podcast downloader; one request at a time)',
     'okapirank/0.1 (+https://github.com/anselbrandt/okapirank)',
+    'open-speech-dataset-builder/0.1 (research; low rate)',
+    'open-speech-dataset-builder/0.1 (research)',
     'openclaw-feed-enclosure-check/1.0',
     'openthepod-transcribe-worker/1.0',
     'OpenWorldRadio-Podcast-Fast-Qualifier/1.0',
     'OrqaSupply/0.1 (research; https://orqa.co)',
     'OSzIronMan/1.0 (+https://oszgroup.com/protect.html; defensive threat recognition; contact bergerbiz@gmail.com)',
+    'outbound-signals-podcast-transcribe/1.0 (research)',
     'Overcast Transcription Service (+http://overcast.fm/; iOS podcast app)',
     'overcast-agent (unknown version) CFNetwork/3896.200.61 Darwin/27.2.0',
     'PaidcastAudioFetcher/1.0 (+podcast benchmark)',
@@ -333,6 +342,8 @@ export const EXTRA_BOT_USER_AGENTS = [
     'podchaser-language-downloader/1.0',
     'PodFinder/1.0 (+https://podfinder.com)',
     'PodGraph-sante/1.0 (+https://podgraph.app)',
+    'PodGraph/1.0 (+https://podgraph.ai; enricher)',
+    'Podlinker-Enclosure-Check/1.0 (https://podlinker.com)',
     'PoDownloader/1.0 (RSS podcast downloader; contact: your_email@example.com)',
     'PodPulse/1.0 local-parakeet',
     'Podquest/0.1 (+https://podquest.app)',
@@ -2624,4 +2635,8 @@ const botIpHashes = new Set([
     'ae556f168b1a2e4367a2f498036d7b2a280abfce', // 2026-12-17 for 2026-12-16 7018   att        Mozilla/5.0 (podcast-sync), curl
     'edd06dc4c59b3cc3cd63bba5b4ca953e53d74f11', // 2026-12-17 for 2026-12-16 16276  ovh        PodcastFeedReader/1.0
     'f81be08237e20085e889a5c7dfcabecbdd2c71ec', // 2026-12-17 for 2026-12-16 852    telus      Overcast
+    '092ebf52c907c89dcfc0cf00032364ae9374bada', // 2026-12-18 for 2026-12-17 1257   tele2      Overcast
+    '14ddfa999ad89aa3f68ad9fe100f4514c850a2e1', // 2026-12-18 for 2026-12-17 7922   comcast    Overcast
+    '612c85cc88e05ee553b97fd95de3b4c073cb0ab2', // 2026-12-18 for 2026-12-17 7922   comcast    Overcast
+    'd2e3c316009d6e4c4582aa31d4529a90d334e2d0', // 2026-12-18 for 2026-12-17 1257   tele2      Overcast
 ]);
