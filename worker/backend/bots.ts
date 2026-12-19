@@ -79,6 +79,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'Cormorant-Podcast-Audio-Check/1.0',
     'CREscope/1.0 (podcast research pipeline)',
     'csv-link-downloader/1.0',
+    'CultureAI-LiveWatch/1 (+https://cultureai.com)',
     'CyberToolchain-Corpus/0.1 (+https://cybertoolchain.github.io)',
     'CyotekWebCopy/1.9 CyotekHTTP/6.4',
     'daily-digest/0.1 (+https://github.com/ahmadalli/jumbled/tree/main/projects/daily-digest)',
@@ -169,6 +170,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'Mozilla/5.0 (compatible; podcast-collection/1.1; NYU CSMaP research)',
     'Mozilla/5.0 (compatible; podcast-dataset-builder/1.0)',
     'Mozilla/5.0 (compatible; podcast-duration/1.0)',
+    'Mozilla/5.0 (compatible; podcast-research-client/1.0)',
     'Mozilla/5.0 (compatible; podcast-research-sampler/1.0)',
     'Mozilla/5.0 (compatible; podcast-search-student-project)',
     'Mozilla/5.0 (compatible; podcast-transcriber/1.0)',
@@ -177,6 +179,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'Mozilla/5.0 (compatible; PodcastFeedReader/1.0)',
     'Mozilla/5.0 (compatible; PodcastUrlChecker/1.0)',
     'Mozilla/5.0 (compatible; PodricBot/1.0; +http://podric.com)',
+    'Mozilla/5.0 (compatible; RadioDB-parser/0.1)',
     'Mozilla/5.0 (compatible; research-inventory/0.1)',
     'Mozilla/5.0 (compatible; research-podcast-fetch/1.0)',
     'Mozilla/5.0 (compatible; social-post podcast indexer)',
@@ -230,6 +233,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'Mozilla/5.0 (Windows NT 10.0; Win64; x64) PodcastCorpus/1.0',
     'Mozilla/5.0 (Windows NT 10.0; Win64; x64) PodcastResearch/1.0',
     'Mozilla/5.0 (Windows NT 10.0; Win64; x64) podtag/1.0',
+    'Mozilla/5.0 (Windows NT 10.0; Win64) spreaker-cpt-collect/1.0',
     'Mozilla/5.0 (X11; Linux x86_64) AeVox-research/0.1',
     'Mozilla/5.0 (X11; Linux x86_64) BibleStudy/1.0',
     'Mozilla/5.0 (X11; Linux x86_64) dsc-offline-archive (personal offline copy)',
@@ -316,6 +320,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'PodcastArchive/1.0 (research audio collection)',
     'PodcastArchive/1.0',
     'PodcastArchiver/1.0',
+    'PodcastASR/3.0',
     'PodcastAudioArchive/1.0',
     'PodcastAudioEditor/1.0 (personal podcast download)',
     'PodcastAudioResearch/1.0 (+RSS enclosure downloader',
@@ -357,6 +362,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'Podzone/1.0 (+https://podzone.fm; podcast indexing)',
     'PoliticalOS/0.1 (podcast archive; research)',
     'PopfilterPodcastIndexer/1.0',
+    'primetime-video-pipeline/1',
     'Prism/0.1 (+local podcast transcription)',
     'proc-data-podcast-downloader/1.0',
     'Project-Vulcan-Podcast-Transcript/1.0',
@@ -364,6 +370,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'public-audio-downloader/1.0',
     'PublicFrenchYouthPodcastArchive/1.0 (+offline-preservation)',
     'PulsewireV4V/0.6 enclosure verifier',
+    'PurpleCougar/1.0 (podcast downloader)',
     'r2n/1.0 (+https://github.com/Buildtall-Systems/buildtall)',
     'RadioMaster+/1.3.0',
     'Reel/1.0 (length check)',
@@ -401,6 +408,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'TopSurf-AudioPreflight/1.0',
     'TrackP-research/0.1',
     'transcript-fetcher/1.0',
+    'UB-podcast-research/0.1 (academic study of podcast content)',
     'umia-indexing-feed-sample/1 (+https://github.com/umia-core/indexing-module)',
     'varostream-qos/1.0',
     'voiceai-harvest/0.2 (jeremy@hi-desk.de)',
@@ -2639,4 +2647,5 @@ const botIpHashes = new Set([
     '14ddfa999ad89aa3f68ad9fe100f4514c850a2e1', // 2026-12-18 for 2026-12-17 7922   comcast    Overcast
     '612c85cc88e05ee553b97fd95de3b4c073cb0ab2', // 2026-12-18 for 2026-12-17 7922   comcast    Overcast
     'd2e3c316009d6e4c4582aa31d4529a90d334e2d0', // 2026-12-18 for 2026-12-17 1257   tele2      Overcast
+    'ea3a7adf237298f9ae1ba224595a7bcfd726dd02', // 2026-12-19 for 2026-12-18 7922   comcast    Overcast
 ]);
