@@ -3,7 +3,7 @@ import { DoNames } from '../do_names.ts';
 import { AdminDataRequest, AdminDataResponse, DOInfo, isValidDOInfo, RpcClient, Unkinded } from '../rpc_model.ts';
 import { queryStorage } from './storage.ts';
 
-const VERSION = '20261220c';
+const VERSION = '20261220d';
 
 export async function register(info: DOInfo, storage: DurableObjectStorage) {
     await storage.put(`reg.id.${info.id}`, info);
@@ -41,7 +41,7 @@ export async function adminExecuteDataQueryRegistry({ operationKind, targetPath,
                 skipped.push([ info.id, info.name ]);
                 continue;
             }
-            records.key = info;
+            records[`reg.id.${info.id}`] = info;
         }
         for (const batch of chunk(Object.entries(records), 128)) {
             await storage.put(Object.fromEntries(batch))
