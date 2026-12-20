@@ -1,5 +1,5 @@
 import { DurableObjectStorage } from '../deps.ts';
-import { AdminDataRequest, AdminDataResponse, DOInfo, isValidDOInfo, RpcClient, Unkinded } from '../rpc_model.ts';
+import { AdminDataRequest, AdminDataResponse, DOInfo, isValidDOInfo, Unkinded } from '../rpc_model.ts';
 import { queryStorage } from './storage.ts';
 
 const VERSION = '20261220f';

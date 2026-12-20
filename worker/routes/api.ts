@@ -123,9 +123,7 @@ export async function routeAdminDataRequest(request: Unkinded<AdminDataRequest>,
         return await rpcClient.adminExecuteDataQuery({ operationKind, targetPath, parameters, dryRun }, DoNames.keyServer);
     } else if (targetPath.startsWith('/crl/')) {
         return await rpcClient.adminExecuteDataQuery({ operationKind, targetPath, parameters, dryRun }, DoNames.combinedRedirectLog);
-    } else if (operationKind === 'select' && targetPath === '/api-keys') {
-        return await rpcClient.adminExecuteDataQuery({ operationKind, targetPath, parameters, dryRun }, DoNames.apiKeyServer);
-    } else if (operationKind === 'select' && targetPath.startsWith('/api-keys/info/')) {
+    } else if (operationKind === 'select' && (targetPath === '/api-keys' || targetPath.startsWith('/api-keys/'))) {
         return await rpcClient.adminExecuteDataQuery({ operationKind, targetPath, parameters, dryRun }, DoNames.apiKeyServer);
     } else if (targetPath === '/feed-notifications') {
         return await rpcClient.adminExecuteDataQuery({ operationKind, targetPath, parameters, dryRun }, DoNames.showServer);

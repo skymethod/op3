@@ -118,7 +118,7 @@ export class BackendDO {
                     }
 
                     const getOrLoadApiAuthController = () => {
-                        if (!this.apiAuthController) this.apiAuthController = new ApiAuthController(storage);
+                        if (!this.apiAuthController) this.apiAuthController = new ApiAuthController(storage, colo, durableObjectName, durableObjectClass);
                         return this.apiAuthController;
                     }
 

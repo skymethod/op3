@@ -5,13 +5,22 @@ import { ModifyApiKeyRequest, ApiKeyInfo, ApiKeyResponse, GenerateNewApiKeyReque
 import { addHours } from '../timestamp.ts';
 import { consoleInfo, consoleWarn } from '../tracer.ts';
 import { generateUuid, isValidUuid } from '../uuid.ts';
+import { queryStorage } from './storage.ts';
+
+const VERSION = '20261220a';
 
 export class ApiAuthController {
 
     private readonly storage: DurableObjectStorage;
+    private readonly colo: string;
+    private readonly durableObjectName: string;
+    private readonly durableObjectClass: string;
 
-    constructor(storage: DurableObjectStorage) {
+    constructor(storage: DurableObjectStorage, colo: string, durableObjectName: string, durableObjectClass: string) {
         this.storage = storage;
+        this.colo = colo;
+        this.durableObjectName = durableObjectName;
+        this.durableObjectClass = durableObjectClass;
     }
 
     async resolveApiToken(request: Unkinded<ResolveApiTokenRequest>): Promise<ResolveApiTokenResponse> {
@@ -182,7 +191,10 @@ export class ApiAuthController {
     }
 
     async adminExecuteDataQuery(req: Unkinded<AdminDataRequest>): Promise<Unkinded<AdminDataResponse>> {
-        const { operationKind, targetPath } = req;
+        const { storage, colo, durableObjectName, durableObjectClass } = this;
+        const { operationKind, targetPath, parameters = {} } = req;
+        if (operationKind === 'select' && targetPath === '/api-keys/storage') return await queryStorage(storage, parameters);
+        if (operationKind === 'select' && targetPath === '/api-keys/state') return { results: [ { version: VERSION, colo, durableObjectName, durableObjectClass } ] };
         if (operationKind === 'select' && targetPath === '/api-keys') {
             const results: ApiKeyInfo[] = [];
             const map = await this.storage.list({ prefix: 'ak.1.'});
