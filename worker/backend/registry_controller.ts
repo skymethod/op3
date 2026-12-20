@@ -3,7 +3,7 @@ import { DoNames } from '../do_names.ts';
 import { AdminDataRequest, AdminDataResponse, DOInfo, isValidDOInfo, RpcClient, Unkinded } from '../rpc_model.ts';
 import { queryStorage } from './storage.ts';
 
-const VERSION = '20261220b';
+const VERSION = '20261220c';
 
 export async function register(info: DOInfo, storage: DurableObjectStorage) {
     await storage.put(`reg.id.${info.id}`, info);
