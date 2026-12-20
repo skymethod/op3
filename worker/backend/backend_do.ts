@@ -8,7 +8,7 @@ import { IpAddressEncryptionFn, IpAddressHashingFn } from './raw_redirects.ts';
 import { KeyClient, KeyFetcher } from './key_client.ts';
 import { KeyController } from './key_controller.ts';
 import { encrypt, hmac, importAesKey, importHmacKey } from '../crypto.ts';
-import { listRegistry, register } from './registry_controller.ts';
+import { adminExecuteDataQueryRegistry, register } from './registry_controller.ts';
 import { checkDeleteDurableObjectAllowed, tryParseDurableObjectRequest, tryParseRedirectLogRequest } from '../routes/admin_api.ts';
 import { CloudflareRpcClient } from '../cloudflare_rpc_client.ts';
 import { CombinedRedirectLogController } from './combined_redirect_log_controller.ts';
@@ -185,8 +185,8 @@ export class BackendDO {
                         return newRpcResponse({ kind: 'ok' });
                     } else if (obj.kind === 'admin-data') {
                         const { operationKind, targetPath = '', parameters, dryRun = false } = obj;
-                        if (operationKind === 'select' && targetPath === '/registry' && durableObjectName === DoNames.registry) {
-                            return newRpcResponse({ kind: 'admin-data', results: await listRegistry(storage) });
+                        if (/^\/registry2?\/?/.test(targetPath) && [ DoNames.registry, DoNames.registry2 ].includes(durableObjectName)) {
+                            return newRpcResponse({ kind: 'admin-data', ...await adminExecuteDataQueryRegistry(obj, storage, durableObjectName, rpcClient, colo) });
                         } else if (operationKind === 'select' && targetPath === '/keys' && durableObjectName === DoNames.keyServer) {
                             return newRpcResponse({ kind: 'admin-data', results: await getOrLoadKeyController().listKeys() });
                         } else if (targetPath.startsWith('/crl/') && durableObjectName === DoNames.combinedRedirectLog) {

@@ -1,5 +1,9 @@
 import { DurableObjectStorage } from '../deps.ts';
-import { DOInfo, isValidDOInfo } from '../rpc_model.ts';
+import { DoNames } from '../do_names.ts';
+import { AdminDataRequest, AdminDataResponse, DOInfo, isValidDOInfo, RpcClient, Unkinded } from '../rpc_model.ts';
+import { queryStorage } from './storage.ts';
+
+const VERSION = '20261220a';
 
 export async function register(info: DOInfo, storage: DurableObjectStorage) {
     await storage.put(`reg.id.${info.id}`, info);
@@ -14,6 +18,17 @@ export async function register(info: DOInfo, storage: DurableObjectStorage) {
 export async function listRegistry(storage: DurableObjectStorage): Promise<DOInfo[]> {
     const map = await storage.list({ prefix: 'reg.id.' });
     return [...map.values()].filter(isValidDOInfo);
+}
+
+export async function adminExecuteDataQueryRegistry({ operationKind, targetPath, parameters = {} }: Unkinded<AdminDataRequest>, storage: DurableObjectStorage, durableObjectName: string, rpcClient: RpcClient, colo: string): Promise<Unkinded<AdminDataResponse>> {
+    if (operationKind === 'select' && /^\/registry2?$/.test(targetPath)) return { results: await listRegistry(storage) };
+    if (operationKind === 'select' && /^\/registry2?\/state$/.test(targetPath)) return { results: [ { version: VERSION, colo } ] };
+    if (operationKind === 'select' && /^\/registry2?\/storage$/.test(targetPath)) return await queryStorage(storage, parameters);
+    if (operationKind === 'update' && targetPath === '/registry/reg2' && durableObjectName === DoNames.registry) {
+        return await rpcClient.adminExecuteDataQuery({ operationKind, targetPath }, DoNames.registry2);
+    }
+
+    throw new Error(`Unsupported registry query`);
 }
 
 //

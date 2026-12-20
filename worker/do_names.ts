@@ -4,6 +4,7 @@ export class DoNames {
     static readonly combinedRedirectLog = 'combined-redirect-log';
     static readonly showServer = 'show-server';
     static readonly registry = 'registry';
+    static readonly registry2 = 'registry-2';
     static readonly keyServer = 'key-server';
     static readonly apiKeyServer = 'api-key-server';
     static readonly hitsServer = 'hits-server';
@@ -31,6 +32,6 @@ export class DoNames {
     
     static readonly isHlsInstance = (name: string) => name.startsWith('hls-instance-');
 
-    static readonly isSqlInstance = (name: string) => DoNames.isHlsInstance(name) || [ DoNames.hlsServer, DoNames.hitsServer2 ].includes(name);
+    static readonly isSqlInstance = (name: string) => DoNames.isHlsInstance(name) || [ DoNames.hlsServer, DoNames.hitsServer2, DoNames.registry2 ].includes(name);
 
 }
