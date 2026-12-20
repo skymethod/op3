@@ -117,9 +117,7 @@ export async function computeApiResponse(request: ApiRequest, opts: Opts): Promi
 
 export async function routeAdminDataRequest(request: Unkinded<AdminDataRequest>, rpcClient: RpcClient, statsBlobs: Blobs | undefined): Promise<Unkinded<AdminDataResponse>> {
     const { operationKind, targetPath, parameters, dryRun } = request;
-    if (targetPath === '/registry' || targetPath.startsWith('/registry/')) {
-        return await rpcClient.adminExecuteDataQuery({ operationKind, targetPath, parameters, dryRun }, DoNames.registry);
-    } else if (targetPath === '/registry2' || targetPath.startsWith('/registry2/')) {
+    if (targetPath === '/registry2' || targetPath.startsWith('/registry2/')) {
         return await rpcClient.adminExecuteDataQuery({ operationKind, targetPath, parameters, dryRun }, DoNames.registry2);
     } else if (operationKind === 'select' && targetPath === '/keys') {
         return await rpcClient.adminExecuteDataQuery({ operationKind, targetPath, parameters, dryRun }, DoNames.keyServer);

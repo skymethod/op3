@@ -185,8 +185,8 @@ export class BackendDO {
                         return newRpcResponse({ kind: 'ok' });
                     } else if (obj.kind === 'admin-data') {
                         const { operationKind, targetPath = '', parameters, dryRun = false } = obj;
-                        if (/^\/registry2?\/?/.test(targetPath) && [ DoNames.registry, DoNames.registry2 ].includes(durableObjectName)) {
-                            return newRpcResponse({ kind: 'admin-data', ...await adminExecuteDataQueryRegistry(obj, storage, durableObjectName, rpcClient, colo, durableObjectClass) });
+                        if ((targetPath === '/registry2' || targetPath.startsWith('/registry2/')) && durableObjectName === DoNames.registry2) {
+                            return newRpcResponse({ kind: 'admin-data', ...await adminExecuteDataQueryRegistry(obj, storage, durableObjectName, colo, durableObjectClass) });
                         } else if (operationKind === 'select' && targetPath === '/keys' && durableObjectName === DoNames.keyServer) {
                             return newRpcResponse({ kind: 'admin-data', results: await getOrLoadKeyController().listKeys() });
                         } else if (targetPath.startsWith('/crl/') && durableObjectName === DoNames.combinedRedirectLog) {
