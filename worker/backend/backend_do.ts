@@ -59,7 +59,7 @@ export class BackendDO {
             const colo = await ManualColo.get();
             const durableObjectName = request.headers.get('do-name');
             const durableObjectId = this.state.id.toString();
-            const durableObjectClass = 'BackendDO';
+            const durableObjectClass = this.constructor.name;
             console.log('logprops:', { colo, durableObjectClass, durableObjectId, durableObjectName });
 
             setWorkerInfo({ colo, name: durableObjectName ?? '<unnamed>' });
@@ -186,7 +186,7 @@ export class BackendDO {
                     } else if (obj.kind === 'admin-data') {
                         const { operationKind, targetPath = '', parameters, dryRun = false } = obj;
                         if (/^\/registry2?\/?/.test(targetPath) && [ DoNames.registry, DoNames.registry2 ].includes(durableObjectName)) {
-                            return newRpcResponse({ kind: 'admin-data', ...await adminExecuteDataQueryRegistry(obj, storage, durableObjectName, rpcClient, colo) });
+                            return newRpcResponse({ kind: 'admin-data', ...await adminExecuteDataQueryRegistry(obj, storage, durableObjectName, rpcClient, colo, durableObjectClass) });
                         } else if (operationKind === 'select' && targetPath === '/keys' && durableObjectName === DoNames.keyServer) {
                             return newRpcResponse({ kind: 'admin-data', results: await getOrLoadKeyController().listKeys() });
                         } else if (targetPath.startsWith('/crl/') && durableObjectName === DoNames.combinedRedirectLog) {
@@ -356,7 +356,7 @@ export class BackendDO {
                     return;
                 }
                 const { id: durableObjectId, name: durableObjectName, colo } = info;
-                writeTraceEvent({ kind: 'do-alarm', colo, durableObjectClass: 'BackendDO', durableObjectId, durableObjectName: durableObjectName, isolateId: fromIsolateId });
+                writeTraceEvent({ kind: 'do-alarm', colo, durableObjectClass: this.constructor.name, durableObjectId, durableObjectName: durableObjectName, isolateId: fromIsolateId });
 
                 setWorkerInfo({ colo, name: durableObjectName ?? '<unnamed>' });
                 
@@ -419,7 +419,7 @@ export class BackendDO {
         (async () => {
             try {
                 console.log(`ensureInitialized: registering`);
-                await rpcClient.registerDO({ info }, DoNames.registry);
+                await rpcClient.registerDO({ info }, DoNames.registry2);
                 console.log(`ensureInitialized: registered`);
             } catch (e) {
                 consoleWarn('backend-do-register', `Error registering do: ${(e as Error).stack || e}`);
