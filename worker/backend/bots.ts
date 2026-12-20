@@ -92,6 +92,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'DeepDuplexDataFactory/1.0 (+https://github.com/deepduplex)',
     'deulli-ingest/0.1 (+research use)',
     'DialFlipper/1.0 podcast-transcript-worker',
+    'DialogueCollector/1.0',
     'DiarizationPodcastDownloader/1.0 (public episode download), Wispr-Diarization-Research/0.1',
     'DiarizationPodcastDownloader/1.0 (public episode download)',
     'dossier/0.1 (podcast research; contact via repo)',
@@ -140,6 +141,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'LocalPodcastArchive/2.0 (personal offline player)',
     'Lumina/1.4.5 personal RSS reader',
     'luna-podcatcher/0.1 (+downloader)',
+    'media-library-podcast-sample/0.3 (podcast research; one download per episode)',
     'media-rss-transcripts/1 (personal podcast archive)',
     'Melo/1.0 (+https://themelo.in)',
     'MEM personal transcripts research pipeline (mem10121@nyu.edu)',
@@ -286,6 +288,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'overcast-agent (unknown version) CFNetwork/3896.200.61 Darwin/27.2.0',
     'PaidcastAudioFetcher/1.0 (+podcast benchmark)',
     'Parallax-Podcast-Archive/1.0',
+    'Penn-APPC-podcast-research/0.1',
     'Pinwheel/1.0 (podcast feed monitor)',
     'piqo-scribe/0.1',
     'pkb/0.1 (Podcast Knowledge Base)',
@@ -294,6 +297,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'pod-monster/0.1.0 (+https://github.com/atdrago/pod-monster-native)',
     'PodApp-Dev/1.0',
     'podarch/0.1 (personal archive)',
+    'podcaister/0.1 (+recording duration verification)',
     'Podcast research fetcher/1.0 (University of Oxford)',
     'podcast_dl/1.0 (+https://example.local) Python-urllib',
     'podcast-archive-backfill/1.0 (personal archive)',
@@ -414,6 +418,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'voiceai-harvest/0.2 (jeremy@hi-desk.de)',
     'voicegraph-audio-locator-verifier/0.1',
     'Waaten Podcast Health/1.0',
+    'WaveAI-STT/1.0',
     'website-deployment-verifier/1.0',
     'WhichPodcastClipBuilder/1.0 (+https://whichpodcast.com)',
     'WhichPodcastLinkCheck/1.0 (+https://whichpodcast.com)',
@@ -2648,4 +2653,8 @@ const botIpHashes = new Set([
     '612c85cc88e05ee553b97fd95de3b4c073cb0ab2', // 2026-12-18 for 2026-12-17 7922   comcast    Overcast
     'd2e3c316009d6e4c4582aa31d4529a90d334e2d0', // 2026-12-18 for 2026-12-17 1257   tele2      Overcast
     'ea3a7adf237298f9ae1ba224595a7bcfd726dd02', // 2026-12-19 for 2026-12-18 7922   comcast    Overcast
+    '2ad75b9168e7b396594189e4f834183f4839ad16', // 2026-12-20 for 2026-12-19 9829   bharat     Chrome
+    '30e41f3ac78b87b795bd4bc2fc1d2f4578bb4f41', // 2026-12-20 for 2026-12-19 53735  irenca     Overcast, AppleCoreMedia, ffmpeg, Apple Podcasts, Pocket Casts
+    '317689abb4e122b0213d1f2c5b7698c317e60512', // 2026-12-20 for 2026-12-19 53735  irenca     AppleCoreMedia, ffmpeg, Apple Podcasts, Pocket Casts, Overcast
+    '9713b035f248cabd4725c4842d278a8ba958883e', // 2026-12-20 for 2026-12-19 53735  irenca     Overcast, AppleCoreMedia, Apple Podcasts, ffmpeg, Pocket Casts
 ]);
