@@ -34,7 +34,7 @@ export async function adminExecuteDataQueryRegistry({ operationKind, targetPath,
         const skipped: [ string, string][] = [];
         for (const result of results) {
             const [ key, info, ...rest ] = result as [ string, DOInfo ];
-            if (!(typeof key === 'string' && isValidDOInfo(info) && Object.keys(rest).length > 0)) throw new Error(JSON.stringify({ key }));
+            if (!(typeof key === 'string' && isValidDOInfo(info) && Object.keys(rest).length === 0)) throw new Error(JSON.stringify({ key }));
             const local = localById[info.id];
             if (local && local.lastSeen > info.lastSeen) {
                 // local is newer, skip
