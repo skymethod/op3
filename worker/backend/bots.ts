@@ -74,6 +74,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'cc-podcast-audio/1.0 (research download of Creative Commons licensed podcasts; andrew.yates@jhu.edu)',
     'ChariotPodcastFetcher/1.0',
     'CityRadioV4V/0.1 (+private test)',
+    'CLR-PromoEngine/1.0',
     'CodexPodcastTranscriber/1.0',
     'commoncrawl-video-screen/1.0',
     'Cormorant-Podcast-Audio-Check/1.0',
@@ -148,6 +149,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'Mimia/1.0 (+https://github.com/clairemcwhite/mimia)',
     'Miso-S2S-RSS-Collector/2.0',
     'moonshine-podcast-crawl/1.0 (+https://podcastindex.org)',
+    'MovieNight/1.9 (home podcast reader)',
     'Mozilla/5.0 (BitcoinQuest Beats verifier)',
     'Mozilla/5.0 (CAE tenant ingest)',
     'Mozilla/5.0 (compatible; ArtemRSSDirectory/2.0; +https://static.sashakuzina.com/rss-directory/rss_sources.csv)',
@@ -264,6 +266,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'NerraDashboardBot/1.0 (+https://nerranetwork.com/management.html)',
     'NerraPipelineValidator/1.0',
     'NigerianPodcastCorpus/0.1 (public RSS research acquisition)',
+    'NMNU-V4V CityRadioV4V/0.1 (+private test)',
     'NoAgendaArchiveDownloader/1.0 (personal archival use)',
     'NoAgendaArchiveDownloader/1.0',
     'NoAgendaPersonalArchive/1.0 (individual listener; reasonable concurrency)',
@@ -2657,4 +2660,11 @@ const botIpHashes = new Set([
     '30e41f3ac78b87b795bd4bc2fc1d2f4578bb4f41', // 2026-12-20 for 2026-12-19 53735  irenca     Overcast, AppleCoreMedia, ffmpeg, Apple Podcasts, Pocket Casts
     '317689abb4e122b0213d1f2c5b7698c317e60512', // 2026-12-20 for 2026-12-19 53735  irenca     AppleCoreMedia, ffmpeg, Apple Podcasts, Pocket Casts, Overcast
     '9713b035f248cabd4725c4842d278a8ba958883e', // 2026-12-20 for 2026-12-19 53735  irenca     Overcast, AppleCoreMedia, Apple Podcasts, ffmpeg, Pocket Casts
+    '0cfac34010822ffe5916c4b98542b61aa70edab4', // 2026-12-21 for 2026-12-20 133612 vodafone   MovieNight/1.9 (home podcast reader)
+    '1a8b5fa866cb4d08b887edcd08d7ce50cadfca01', // 2026-12-21 for 2026-12-20 24940  hetzner    Podcastly
+    '2122604197cb05a64f535aa158f6bb7893a166b4', // 2026-12-21 for 2026-12-20 1257   tele2      Overcast
+    '5ee65ca36b0f99c00caef49e2cf14d80d0421574', // 2026-12-21 for 2026-12-20 8075   microsoft  Pocket Casts, Overcast, AppleCoreMedia, Apple Podcasts, ffmpeg
+    'ac665b2332f8c15ce27f071bfabc99cc7ca89ea1', // 2026-12-21 for 2026-12-20 16019  vodafone   Mozilla/5.0 InstCastMusic/1.0
+    'c9643a50c189bdb311c27ecf87600a69238dabe4', // 2026-12-21 for 2026-12-20 1257   tele2      Overcast
+    'f420ed69fb481096348c8238930c2eeb645e4970', // 2026-12-21 for 2026-12-20 1257   tele2      Overcast
 ]);
