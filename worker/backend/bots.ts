@@ -160,6 +160,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'Mozilla/5.0 (compatible; bulk-downloader/1.0)',
     'Mozilla/5.0 (compatible; cc-video-dataset/1.0)',
     'Mozilla/5.0 (compatible; ContentAnalyzer/1.0; SEO Research Tool)',
+    'Mozilla/5.0 (compatible; DCDAudioIngest/1.0)',
     'Mozilla/5.0 (compatible; dispatch/1.0)',
     'Mozilla/5.0 (compatible; DuplexChatFetch/1.0)',
     'Mozilla/5.0 (compatible; EchoSponsorbook/1.0)',
@@ -168,6 +169,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'Mozilla/5.0 (compatible; InvisibleNetwork-PodcastCheck/1.0; +https://invisiblenetwork.ai/about#podcasts)',
     'Mozilla/5.0 (compatible; jamie-loader/1.0)',
     'Mozilla/5.0 (compatible; no-agenda-diarization-tool/1.0)',
+    'Mozilla/5.0 (compatible; noagenda-downloader/1.0)',
     'Mozilla/5.0 (compatible; NoAgendaArchiveDownloader/1.0)',
     'Mozilla/5.0 (compatible; podcast-archiver)',
     'Mozilla/5.0 (compatible; podcast-audio-fetch/1.0)',
@@ -183,6 +185,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'Mozilla/5.0 (compatible; PodcastFeedReader/1.0)',
     'Mozilla/5.0 (compatible; PodcastUrlChecker/1.0)',
     'Mozilla/5.0 (compatible; PodricBot/1.0; +http://podric.com)',
+    'Mozilla/5.0 (compatible; PublicPodcastResearchCollector/1.0; +RSS-based; respectful-rate-limit)',
     'Mozilla/5.0 (compatible; RadioDB-parser/0.1)',
     'Mozilla/5.0 (compatible; research-inventory/0.1)',
     'Mozilla/5.0 (compatible; research-podcast-fetch/1.0)',
@@ -343,6 +346,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'PodcastFeedReader/1.0',
     'PodcastHarvester/1.0 (training data collection)',
     'podcastindex-downloader/1.0 (+https://podcastindex.org)',
+    'Podcastistan archive intake/1.0',
     'PodcastPileNativeArchive/1.0',
     'PodcastPipeline',
     'PodcastResearchArchive/1.0 (public RSS enclosures)',
@@ -403,6 +407,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'spotify-tech-podcast-discovery/1.0',
     'SRN-External-Audit/1.0',
     'StableKraft-Feed-Parser/1.0',
+    'stacapod/1.0 (playability check)',
     'StarlingPodcastCollector/0.1 (+https://scm.mdeo.co/alee/project-starling)',
     'streamr-qos/1.0',
     'subscriber-rss-downloader/1.0',
@@ -2667,4 +2672,7 @@ const botIpHashes = new Set([
     'ac665b2332f8c15ce27f071bfabc99cc7ca89ea1', // 2026-12-21 for 2026-12-20 16019  vodafone   Mozilla/5.0 InstCastMusic/1.0
     'c9643a50c189bdb311c27ecf87600a69238dabe4', // 2026-12-21 for 2026-12-20 1257   tele2      Overcast
     'f420ed69fb481096348c8238930c2eeb645e4970', // 2026-12-21 for 2026-12-20 1257   tele2      Overcast
+    '83090b904905566bc586cf4600ca0b83dae2faf6', // 2026-12-22 for 2026-12-21 1257   tele2      Overcast
+    'd097c1caabd3595b7b74e09f960efc9b94b79b79', // 2026-12-22 for 2026-12-21 19165  webpass    Chrome
+    'd7acddb30ae9604d79c3c089865b2e7c133fd233', // 2026-12-22 for 2026-12-21 16591  gfiber     Podcastistan archive intake/1.0
 ]);
