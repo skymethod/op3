@@ -968,6 +968,7 @@ async function indexItems(feedUrlOrRecord: string | FeedRecord, opts: { storage:
     const feedRecordId = feedRecord.id;
 
     // update feed-level attributes if necessary
+    const feedArtworkUrl = feed.itunesImageHref ?? feed.imageUrl;
     if (feedRecord.title !== feed.title
             || feedRecord.podcastGuid !== feed.podcastGuid
             || feedRecord.generator !== feed.generator
@@ -976,6 +977,7 @@ async function indexItems(feedUrlOrRecord: string | FeedRecord, opts: { storage:
             || feedRecord.itunesType !== feed.itunesType
             || !equalItunesCategories(feedRecord.itunesCategories, feed.itunesCategories)
             || feedRecord.medium !== feed.medium
+            || feedRecord.artworkUrl !== feedArtworkUrl
         ) {
         const update: FeedRecord = { ...feedRecord,
             title: feed.title,
@@ -986,6 +988,7 @@ async function indexItems(feedUrlOrRecord: string | FeedRecord, opts: { storage:
             itunesType: feed.itunesType,
             itunesCategories: feed.itunesCategories,
             medium: feed.medium,
+            artworkUrl: feedArtworkUrl,
             updated: new Date().toISOString(),
         };
         await storage.put(computeFeedRecordKey(feedRecordId), update);
@@ -997,6 +1000,7 @@ async function indexItems(feedUrlOrRecord: string | FeedRecord, opts: { storage:
         if (feedRecord.itunesType !== feed.itunesType) rt.push(`updated itunesType from ${feedRecord.itunesType} -> ${feed.itunesType}`);
         if (!equalItunesCategories(feedRecord.itunesCategories, feed.itunesCategories)) rt.push(`updated itunesCategories from ${stringifyItunesCategories(feedRecord.itunesCategories)} -> ${stringifyItunesCategories(feed.itunesCategories)}`);
         if (feedRecord.medium !== feed.medium) rt.push(`updated medium from ${feedRecord.medium} -> ${feed.medium}`);
+        if (feedRecord.artworkUrl !== feedArtworkUrl) rt.push(`updated artworkUrl from ${feedRecord.artworkUrl} -> ${feedArtworkUrl}`);
         feedRecord = update;
     }
 
@@ -1300,7 +1304,7 @@ async function setShowAttributesFromFeed(feedRecord: FeedRecord, storage: Durabl
     let show = record;
     const upsertRecords: Record<string, DurableObjectStorageValue> = {};
     let deleteIndexKey: string | undefined;
-    const { title, podcastGuid: feedPodcastGuid, link, itunesAuthor, piFeed, medium } = feedRecord;
+    const { title, podcastGuid: feedPodcastGuid, link, itunesAuthor, piFeed, medium, artworkUrl } = feedRecord;
     const podcastGuid = feedPodcastGuid ?? piFeed?.podcastGuid;
     if (show.title !== title) {
         messages.push(`show.title ${show.title} -> ${title}`);
@@ -1329,6 +1333,11 @@ async function setShowAttributesFromFeed(feedRecord: FeedRecord, storage: Durabl
     if (show.medium !== medium) {
         messages.push(`show.medium ${show.medium} -> ${medium}`);
         show = { ...show, medium };
+        upsertRecords[showKey] = show;
+    }
+    if (show.artworkUrl !== artworkUrl) {
+        messages.push(`show.artworkUrl ${show.artworkUrl} -> ${artworkUrl}`);
+        show = { ...show, artworkUrl };
         upsertRecords[showKey] = show;
     }
     if (Object.keys(upsertRecords).length > 0 || deleteIndexKey) {

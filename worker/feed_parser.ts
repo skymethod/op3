@@ -13,6 +13,8 @@ export function parseFeed(feedContents: BufferSource | string): Feed {
     let feedItunesCategories: ([ string ] | [ string, string ])[] | undefined;
     let feedItunesType: string | undefined;
     let feedValue: Value | undefined;
+    let feedImageUrl: string | undefined;
+    let feedItunesImageHref: string | undefined;
     let level = 0;
     let itemGuid: string | undefined;
     let itemTitle: string | undefined;
@@ -148,12 +150,16 @@ export function parseFeed(feedContents: BufferSource | string): Feed {
                     }
                 }
             }
+            if (xpath === '/rss/channel/itunes:image' && ITUNES_NAMESPACE_URI === (findNamespaceUri('itunes') ?? '')) {
+                feedItunesImageHref = attributes.get('href');
+            }
         },
         onText: (text, path, _attributes, findNamespaceUri) => {
             const xpath = '/' + path.join('/');
             if (xpath === '/rss/channel/title') feedTitle = text;
             if (xpath === '/rss/channel/link') feedLink = text;
             if (xpath === '/rss/channel/generator') feedGenerator = text;
+            if (xpath === '/rss/channel/image/url') feedImageUrl = text;
             if (xpath === '/rss/channel/podcast:guid' && PODCAST_NAMESPACE_URIS.has(findNamespaceUri('podcast') ?? '')) feedPodcastGuid = undefinedIfBlank(text);
             if (xpath === '/rss/channel/podcast:medium' && PODCAST_NAMESPACE_URIS.has(findNamespaceUri('podcast') ?? '')) feedPodcastMedium = undefinedIfBlank(text);
             if (xpath === '/rss/channel/itunes:author' && ITUNES_NAMESPACE_URI === (findNamespaceUri('itunes') ?? '')) feedItunesAuthor = text;
@@ -197,7 +203,7 @@ export function parseFeed(feedContents: BufferSource | string): Feed {
     };
     parseXml(feedContents, callback);
     if (feedItunesCategories && !feedItunesCategories.every(isItunesCategory)) throw new Error(`Invalid itunesCategories: ${JSON.stringify(feedItunesCategories)}`);
-    return { title: feedTitle, link: feedLink, podcastGuid: feedPodcastGuid, medium: feedPodcastMedium, generator: feedGenerator, itunesAuthor: feedItunesAuthor, itunesType: feedItunesType, itunesCategories: feedItunesCategories, value: feedValue, items };
+    return { title: feedTitle, link: feedLink, podcastGuid: feedPodcastGuid, medium: feedPodcastMedium, generator: feedGenerator, itunesAuthor: feedItunesAuthor, itunesType: feedItunesType, itunesCategories: feedItunesCategories, value: feedValue, imageUrl: feedImageUrl, itunesImageHref: feedItunesImageHref, items };
 }
 
 //
@@ -239,6 +245,8 @@ export interface Feed {
     readonly itunesCategories?: ItunesCategory[];
     readonly items: readonly Item[];
     readonly value?: Value;
+    readonly imageUrl?: string;
+    readonly itunesImageHref?: string;
 }
 
 export interface Item {

@@ -55,6 +55,7 @@ export interface FeedRecord {
     readonly itunesCategories?: ItunesCategory[];
     readonly medium?: string;
     readonly itemFilters?: string[]; // only include items with enclosures meeting the filter e.g. /example.com/path/prefix/
+    readonly artworkUrl?: string;
 }
 
 export function isFeedRecord(obj: unknown): obj is FeedRecord {
@@ -83,6 +84,7 @@ export function isFeedRecord(obj: unknown): obj is FeedRecord {
         // && (obj.itunesCategories === undefined || Array.isArray(obj.itunesCategories) && obj.itunesCategories.every(isItunesCategory))
         && (obj.medium === undefined || typeof obj.medium === 'string')
         && (obj.itemFilters === undefined || Array.isArray(obj.itemFilters) && obj.itemFilters.every(v => typeof v === 'string'))
+        && (obj.artworkUrl === undefined || typeof obj.artworkUrl === 'string')
         ;
 }
 
@@ -203,6 +205,7 @@ export interface ShowRecord {
     readonly link?: string;
     readonly itunesAuthor?: string;
     readonly medium?: string;
+    readonly artworkUrl?: string;
 }
 
 export function isShowRecord(obj: unknown): obj is ShowRecord {
@@ -213,6 +216,7 @@ export function isShowRecord(obj: unknown): obj is ShowRecord {
         && isOptionalString(obj.link)
         && isOptionalString(obj.itunesAuthor)
         && isOptionalString(obj.medium)
+        && isOptionalString(obj.artworkUrl)
         ;
 }
 
