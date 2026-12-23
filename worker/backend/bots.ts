@@ -101,6 +101,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'Drupal/11.4.14 (+https://www.drupal.org/) GuzzleHttp/7',
     'DSC-Archive-Download/1.0',
     'DuplexChat-dataset-fetcher/1.0 (academic speech research; one-time fetch of episodes listed in the DuplexChat manifest)',
+    'DuplexChatAudio/1.0',
     'duplexdata-research/0.1',
     'DuplexIO/0.1 (podcast conversation pipeline evaluation)',
     'DuplexPipeline/2.0',
@@ -400,6 +401,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'ShuttlePodcasts-ASR/1.0',
     'SOND-LinkCheck/1.0 (+https://sond.com)',
     'SOND-LinkCheck/1.0 (+https://sond.com/link-check)',
+    'SonicPulse-EnterpriseAssurance/1.0 (+https://sonicpulse.ca)',
     'SparkTutor/0.1 (personal podcast archiver)',
     'SpeechLakeMediaDownloader/0.1 (+public RSS media; provenance preserved)',
     'speedspeak-feed-survey/0.1',
@@ -2675,4 +2677,7 @@ const botIpHashes = new Set([
     '83090b904905566bc586cf4600ca0b83dae2faf6', // 2026-12-22 for 2026-12-21 1257   tele2      Overcast
     'd097c1caabd3595b7b74e09f960efc9b94b79b79', // 2026-12-22 for 2026-12-21 19165  webpass    Chrome
     'd7acddb30ae9604d79c3c089865b2e7c133fd233', // 2026-12-22 for 2026-12-21 16591  gfiber     Podcastistan archive intake/1.0
+    '4edbdbd64b7e889eb0a7641a5a2d589a71f0ed90', // 2026-12-23 for 2026-12-22 3352   telefonica Podcast Republic, Pocket Casts
+    '800a3b970b0106caeac79d72b055cd149e195257', // 2026-12-23 for 2026-12-22 8075   microsoft  DuplexChatAudio/1.0
+    '96ba4929b8812dbd1d833e47c1c3b561759cc742', // 2026-12-23 for 2026-12-22 1257   tele2      Overcast
 ]);
