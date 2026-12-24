@@ -2680,4 +2680,18 @@ const botIpHashes = new Set([
     '4edbdbd64b7e889eb0a7641a5a2d589a71f0ed90', // 2026-12-23 for 2026-12-22 3352   telefonica Podcast Republic, Pocket Casts
     '800a3b970b0106caeac79d72b055cd149e195257', // 2026-12-23 for 2026-12-22 8075   microsoft  DuplexChatAudio/1.0
     '96ba4929b8812dbd1d833e47c1c3b561759cc742', // 2026-12-23 for 2026-12-22 1257   tele2      Overcast
+    '08c151c0b595492e25120af4e0da250575a8bd45', // 2026-12-24 for 2026-12-23 53735  irenca     Apple Podcasts, ffmpeg, Overcast, AppleCoreMedia, Pocket Casts
+    '3370520b65f271df4b1a76ff883d1e1720967b56', // 2026-12-24 for 2026-12-23 53735  irenca     AppleCoreMedia, Apple Podcasts, Pocket Casts, ffmpeg, Overcast
+    '5f564e66a3d4e646bb17e9aec82b8911ab86df1f', // 2026-12-24 for 2026-12-23 53735  irenca     Apple Podcasts, ffmpeg, Pocket Casts, AppleCoreMedia, Overcast
+    '645f071ac67e813ca66a0c97fc51a3aaed2fe300', // 2026-12-24 for 2026-12-23 53735  irenca     Pocket Casts, ffmpeg, AppleCoreMedia, Overcast, Apple Podcasts
+    '6dd586271941877c0a69a8c23fda5853115eed65', // 2026-12-24 for 2026-12-23 53735  irenca     Pocket Casts, ffmpeg, Overcast, Apple Podcasts, AppleCoreMedia
+    '7720b35f17856a5c846d24a4bbaedd70b079f4aa', // 2026-12-24 for 2026-12-23 1257   tele2      Overcast
+    '91e326386737249085935b2bcdda3ab9dfd117af', // 2026-12-24 for 2026-12-23 53735  irenca     Overcast, Pocket Casts, Apple Podcasts, AppleCoreMedia, ffmpeg
+    '92bd515eb43f1b38e3dbf85bd653b5a622decdd0', // 2026-12-24 for 2026-12-23 53735  irenca     Overcast, ffmpeg, Pocket Casts, Apple Podcasts, AppleCoreMedia
+    'bac23c845cf614afa013d506837d09f122db411d', // 2026-12-24 for 2026-12-23 53735  irenca     Overcast, AppleCoreMedia, Pocket Casts, ffmpeg, Apple Podcasts
+    'c02581149c2fdd704c77cafc9b50415781961c2f', // 2026-12-24 for 2026-12-23 7922   comcast    Chrome
+    'd810a81853ee368acb9c35c56885bc86414648df', // 2026-12-24 for 2026-12-23 53735  irenca     Pocket Casts, Apple Podcasts, Overcast, ffmpeg, AppleCoreMedia
+    'e5c7c61ba95176a4028c5f80548ccb0cc73d3f82', // 2026-12-24 for 2026-12-23 53735  irenca     AppleCoreMedia, ffmpeg, Pocket Casts, Apple Podcasts, Overcast
+    'f591b1b70575a7f569c6acfa21dad6c21a9f518c', // 2026-12-24 for 2026-12-23 53735  irenca     Pocket Casts, Overcast, AppleCoreMedia, ffmpeg, Apple Podcasts, Chrome
+    'ffba5191c5f7c8585ef49387c885532a05cfff6b', // 2026-12-24 for 2026-12-23 1257   tele2      Overcast
 ]);
