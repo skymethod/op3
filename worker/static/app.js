@@ -10404,7 +10404,7 @@ const METROS = {
     '606': `Dothan`,
     '609': `St. Louis`,
     '610': `Rockford`,
-    '611': `Rochestr-Mason City-Austin`,
+    '611': `Rochester-Mason City-Austin`,
     '612': `Shreveport`,
     '613': `Minneapolis-St. Paul`,
     '616': `Kansas City`,
