@@ -2694,4 +2694,7 @@ const botIpHashes = new Set([
     'e5c7c61ba95176a4028c5f80548ccb0cc73d3f82', // 2026-12-24 for 2026-12-23 53735  irenca     AppleCoreMedia, ffmpeg, Pocket Casts, Apple Podcasts, Overcast
     'f591b1b70575a7f569c6acfa21dad6c21a9f518c', // 2026-12-24 for 2026-12-23 53735  irenca     Pocket Casts, Overcast, AppleCoreMedia, ffmpeg, Apple Podcasts, Chrome
     'ffba5191c5f7c8585ef49387c885532a05cfff6b', // 2026-12-24 for 2026-12-23 1257   tele2      Overcast
+    '1adf661512da057bdb51977c6e6ec430aed2810c', // 2026-12-25 for 2026-12-24 53735  irenca     ffmpeg, Overcast, Pocket Casts, Apple Podcasts, AppleCoreMedia
+    '1e318e493d571f2ecc12ad89beeb99c6c93635c3', // 2026-12-25 for 2026-12-24 1257   tele2      Overcast
+    'ff6f0e4c2376ba8a63302a81b59a52370a3e4d05', // 2026-12-25 for 2026-12-24 53735  irenca     Apple Podcasts, Overcast, ffmpeg, Pocket Casts, AppleCoreMedia
 ]);
