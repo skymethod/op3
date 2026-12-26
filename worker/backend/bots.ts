@@ -2697,4 +2697,11 @@ const botIpHashes = new Set([
     '1adf661512da057bdb51977c6e6ec430aed2810c', // 2026-12-25 for 2026-12-24 53735  irenca     ffmpeg, Overcast, Pocket Casts, Apple Podcasts, AppleCoreMedia
     '1e318e493d571f2ecc12ad89beeb99c6c93635c3', // 2026-12-25 for 2026-12-24 1257   tele2      Overcast
     'ff6f0e4c2376ba8a63302a81b59a52370a3e4d05', // 2026-12-25 for 2026-12-24 53735  irenca     Apple Podcasts, Overcast, ffmpeg, Pocket Casts, AppleCoreMedia
+    '2ca3d4e11f3bee60adf12ae60b3884359c3dd999', // 2026-12-26 for 2026-12-25 53735  irenca     Pocket Casts, Overcast, ffmpeg, Apple Podcasts, AppleCoreMedia
+    '789422f2140179a9b2563577808b8441c8de1844', // 2026-12-26 for 2026-12-25 53735  irenca     Pocket Casts, AppleCoreMedia, ffmpeg, Overcast, Apple Podcasts
+    '8d121f1753cbcc0548f049cc5ce5b522a414f438', // 2026-12-26 for 2026-12-25 53735  irenca     ffmpeg, AppleCoreMedia, Overcast, Pocket Casts, Apple Podcasts
+    '91ae05a1afbe790ee5e11d7f706e96590c8db329', // 2026-12-26 for 2026-12-25 54665  northga    Overcast
+    'c6562cf60c16001aef03a2d37d8bc9b7bcb188b4', // 2026-12-26 for 2026-12-25 1257   tele2      Overcast
+    'ec346fe2e9d0028d151e190c8a6eb6963057c7bf', // 2026-12-26 for 2026-12-25 53735  irenca     Pocket Casts, AppleCoreMedia, Apple Podcasts, Overcast, ffmpeg, Chrome
+    'f331f92829babfdf5c70dd986f15f4c8b8ee41eb', // 2026-12-26 for 2026-12-25 216456 dcent      Firefox, Safari, Chrome, curl
 ]);
