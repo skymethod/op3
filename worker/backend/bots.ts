@@ -126,6 +126,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'HiddenPod/1.0',
     'HiddenPodPipeline/1.0 (audio-quality-analysis; +https://hiddenpod.com)',
     'IdeaEngineResearch/1.0 (public evidence)',
+    'InfobayPodcastIndexPipeline/1.0 (research; contact: Infobay AI Labs)',
     'instance:5045-slk-podcast-scraper@prdapp47',
     'InworldTTS-DataPipeline/1.0 (+research dataset collection; contact yufei@inworld.ai)',
     'IssueChecker/1.0 (podcast feed reader)',
@@ -140,6 +141,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'LanternDirectoryFeedValidator/1.0',
     'LeadDealsMediaCheck/1 (+admin)',
     'Lexicast/0.1.0 (+https://lexicast.ai/podcasters)',
+    'ListenRisePodcastFetcher/2.0',
     'LocalPodcastArchive/2.0 (personal offline player)',
     'Lumina/1.4.5 personal RSS reader',
     'luna-podcatcher/0.1 (+downloader)',
@@ -172,12 +174,14 @@ export const EXTRA_BOT_USER_AGENTS = [
     'Mozilla/5.0 (compatible; no-agenda-diarization-tool/1.0)',
     'Mozilla/5.0 (compatible; noagenda-downloader/1.0)',
     'Mozilla/5.0 (compatible; NoAgendaArchiveDownloader/1.0)',
+    'Mozilla/5.0 (compatible; podcast-archive/1.0)',
     'Mozilla/5.0 (compatible; podcast-archiver)',
     'Mozilla/5.0 (compatible; podcast-audio-fetch/1.0)',
     'Mozilla/5.0 (compatible; podcast-collection/1.1; NYU CSMaP research)',
     'Mozilla/5.0 (compatible; podcast-dataset-builder/1.0)',
     'Mozilla/5.0 (compatible; podcast-duration/1.0)',
     'Mozilla/5.0 (compatible; podcast-research-client/1.0)',
+    'Mozilla/5.0 (compatible; podcast-research-downloader/1.0)',
     'Mozilla/5.0 (compatible; podcast-research-sampler/1.0)',
     'Mozilla/5.0 (compatible; podcast-search-student-project)',
     'Mozilla/5.0 (compatible; podcast-transcriber/1.0)',
@@ -201,6 +205,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'Mozilla/5.0 (compatible; ZvukIngest/1.0; +https://zvuk.com)',
     'Mozilla/5.0 (Consilience Library harvest; MP26)',
     'Mozilla/5.0 (family offline library)',
+    'Mozilla/5.0 (japanese-practice)',
     'Mozilla/5.0 (ListinUpPodcastArchive/1.0)',
     'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 BatchPublicWorker/1.0',
     'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) podcast_dl/1.0',
@@ -276,6 +281,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'NoAgendaPersonalArchive/1.0 (individual listener; reasonable concurrency)',
     'NoAgendaPersonalArchive/1.0 (single sequential download)',
     'NoAgendaPersonalArchive/1.1 (personal podcast download)',
+    'NoAgendaPersonalArchiveDownloader/1.0',
     'Not A;Brand";v="99", "Chromium";v="90", "Google Chrome";v="90',
     'nuance-net-ingest/0.1',
     'nuance-podcast-download/1.0',
@@ -311,10 +317,12 @@ export const EXTRA_BOT_USER_AGENTS = [
     'podcast-archiver/1.0 (personal archive; +https://github.com)',
     'podcast-archiver/1.0 (personal offline listening)',
     'podcast-archiver/1.0',
+    'podcast-audio-reader/0.1 (research; downloads each public podcast episode once)',
     'podcast-brain/1.0 (personal archiving)',
     'podcast-classification-research/1.0 (academic; audio-download; caleb.eynon@chicagobooth.edu)',
     'podcast-corpus/1.0 (research archive)',
     'podcast-data/0.1 (+https://github.com/local/podcast-data)',
+    'podcast-dl/1.0 (personal podcast downloader)',
     'podcast-meta-crawl/1.0 (langsamer Forschungs-Crawl, resumierbar)',
     'podcast-miner/0.1 (+https://podcastindex.org)',
     'podcast-pipeline/0.1 (+https://github.com/)',
@@ -422,13 +430,18 @@ export const EXTRA_BOT_USER_AGENTS = [
     'TopSurf-AudioPreflight/1.0',
     'TrackP-research/0.1',
     'transcript-fetcher/1.0',
+    'TSUBAME-AsiaSpeechCatalog/1.0 (Podcast research)',
     'UB-podcast-research/0.1 (academic study of podcast content)',
     'umia-indexing-feed-sample/1 (+https://github.com/umia-core/indexing-module)',
     'varostream-qos/1.0',
+    'VimooAudioIngest/1.0',
+    'Vincent-web-audio-pilot/0.2',
     'voiceai-harvest/0.2 (jeremy@hi-desk.de)',
     'voicegraph-audio-locator-verifier/0.1',
+    'voicekit-fetch/0.13.0 (+audio transcription)',
     'Waaten Podcast Health/1.0',
     'WaveAI-STT/1.0',
+    'web-audio-pilot/0.2',
     'website-deployment-verifier/1.0',
     'WhichPodcastClipBuilder/1.0 (+https://whichpodcast.com)',
     'WhichPodcastLinkCheck/1.0 (+https://whichpodcast.com)',
@@ -2705,4 +2718,13 @@ const botIpHashes = new Set([
     'c6562cf60c16001aef03a2d37d8bc9b7bcb188b4', // 2026-12-26 for 2026-12-25 1257   tele2      Overcast
     'ec346fe2e9d0028d151e190c8a6eb6963057c7bf', // 2026-12-26 for 2026-12-25 53735  irenca     Pocket Casts, AppleCoreMedia, Apple Podcasts, Overcast, ffmpeg, Chrome
     'f331f92829babfdf5c70dd986f15f4c8b8ee41eb', // 2026-12-26 for 2026-12-25 216456 dcent      Firefox, Safari, Chrome, curl
+    '07fbf7af03aa2934533a23a6a0a59f271ee4af27', // 2026-12-27 for 2026-12-26 56478  hyperoptic Chrome
+    '2416dca27d3f412dc8399c34484c5220b50e076e', // 2026-12-27 for 2026-12-26 13335  cloudflare Chrome, Firefox, Safari
+    '38a989d193aab1e343661536064eda08a165f42d', // 2026-12-27 for 2026-12-26 396982 google     Podcast Addict
+    '4a95556c76b5311f0a919d5b25cb8a0b665eccc6', // 2026-12-27 for 2026-12-26 63179  twitter    podcast-audio-reader/0.1 (research; downloads each public podcast episode once)
+    '699c9e860280c5adc279afe5b5f0b457a8af7e83', // 2026-12-27 for 2026-12-26 13335  cloudflare Chrome, Firefox, Safari
+    'a5c575e8a251ea746d571a1ab5c43a76ff2d3bac', // 2026-12-27 for 2026-12-26 1257   tele2      Overcast
+    'a6954ade84d89e83624d57db0ccefa765683a008', // 2026-12-27 for 2026-12-26 18209  atria      InfobayPodcastIndexPipeline/1.0 (research; contact: Infobay AI Labs)
+    'bc2b7b084cfa9155b743013600256ce479628f1a', // 2026-12-27 for 2026-12-26 63179  twitter    podcast-audio-reader/0.1 (research; downloads each public podcast episode once)
+    'e7a9a06799fb2568fb2ffdbcead6febe51a72fad', // 2026-12-27 for 2026-12-26 37963  alibaba    Chrome
 ]);
