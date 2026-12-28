@@ -39,6 +39,7 @@ export function computeBotType({ agentType, agentName = '', deviceType, referrer
 }
 
 export const EXTRA_BOT_USER_AGENTS = [
+    'AcademicInterviewReader/1.0',
     'ai-music-detector-benchmark-downloader/0.1',
     'aidetect/0.1',
     'airabbitCatalog/0.1 (+https://github.com/airorbit; stream directory health checker)',
@@ -47,6 +48,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'AMA-Research-stage234/1.0',
     'amilabs-interleaved-research/0.1 (sanghyun@amilabs.xyz)',
     'ANTWORT-research/0.1',
+    'AppleFictionPodcastDownloader/9.0',
     'ART19-Transcoder-Zwei/2.0.610 (+https://art19.com) Node.js/22.23.1',
     'ART19-Transcoder-Zwei/2.1.675 (+https://art19.com) Node.js/24.18.0',
     'ART19-Transcoder-Zwei/2.1.708 (+https://art19.com) Node.js/24.21.0',
@@ -55,6 +57,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'Attentra/0.1',
     'audio-corpus-fetch/1.0 (research; polite, rate-limited)',
     'AudioAgiPodcastStereoProbe/0.1 (personal speech research)',
+    'AudioCheck/1.0',
     'AudioCorpusPipeline/1.0',
     'AudioDramaResearch/1.0 (podcast feed validation)',
     'audiolane/0.1 (personal study library; polite, cached)',
@@ -113,8 +116,10 @@ export const EXTRA_BOT_USER_AGENTS = [
     'EntropyVoiceDownloader/0.1',
     'eva-podcast-catalog/1.0',
     'fedcom-capture/1.0',
+    'feed-research-probe/0.1 (podcast metadata study)',
     'FeedBurner/1.0 (http://www.FeedBurner.com)',
     'FeedScanner/1.0',
+    'FennecCastServer/1.0',
     'fullduplex-research-audio-fetch/0.1',
     'fzjuelich-bot',
     'GladiaPodcastScraper/1.0 (+https://gladia.io; research dataset)',
@@ -320,6 +325,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'podcast-audio-reader/0.1 (research; downloads each public podcast episode once)',
     'podcast-brain/1.0 (personal archiving)',
     'podcast-classification-research/1.0 (academic; audio-download; caleb.eynon@chicagobooth.edu)',
+    'podcast-corpus-fetch/1.0 (automated research downloader)',
     'podcast-corpus/1.0 (research archive)',
     'podcast-data/0.1 (+https://github.com/local/podcast-data)',
     'podcast-dl/1.0 (personal podcast downloader)',
@@ -358,6 +364,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'Podcastistan archive intake/1.0',
     'PodcastPileNativeArchive/1.0',
     'PodcastPipeline',
+    'PodcastRepublicWorkflow/1.0',
     'PodcastResearchArchive/1.0 (public RSS enclosures)',
     'PodcastResearchPipeline/1.0',
     'PodcastTopicResearch/1.0 (SURF Research Cloud)',
@@ -392,6 +399,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'PulsewireV4V/0.6 enclosure verifier',
     'PurpleCougar/1.0 (podcast downloader)',
     'r2n/1.0 (+https://github.com/Buildtall-Systems/buildtall)',
+    'RadioCheck/1.0',
     'RadioMaster+/1.3.0',
     'Reel/1.0 (length check)',
     'RESEARCH-01/1.0 (private research podcast reader)',
@@ -410,6 +418,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'SOND-LinkCheck/1.0 (+https://sond.com)',
     'SOND-LinkCheck/1.0 (+https://sond.com/link-check)',
     'SonicPulse-EnterpriseAssurance/1.0 (+https://sonicpulse.ca)',
+    'SourceCatalogCheck/1.0',
     'SparkTutor/0.1 (personal podcast archiver)',
     'SpeechLakeMediaDownloader/0.1 (+public RSS media; provenance preserved)',
     'speedspeak-feed-survey/0.1',
@@ -418,6 +427,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'SRN-External-Audit/1.0',
     'StableKraft-Feed-Parser/1.0',
     'stacapod/1.0 (playability check)',
+    'Starcast-bench/1.0',
     'StarlingPodcastCollector/0.1 (+https://scm.mdeo.co/alee/project-starling)',
     'streamr-qos/1.0',
     'subscriber-rss-downloader/1.0',
@@ -2727,4 +2737,5 @@ const botIpHashes = new Set([
     'a6954ade84d89e83624d57db0ccefa765683a008', // 2026-12-27 for 2026-12-26 18209  atria      InfobayPodcastIndexPipeline/1.0 (research; contact: Infobay AI Labs)
     'bc2b7b084cfa9155b743013600256ce479628f1a', // 2026-12-27 for 2026-12-26 63179  twitter    podcast-audio-reader/0.1 (research; downloads each public podcast episode once)
     'e7a9a06799fb2568fb2ffdbcead6febe51a72fad', // 2026-12-27 for 2026-12-26 37963  alibaba    Chrome
+    '26940457c88b9134ebecf96a13a434bb0b7b0270', // 2026-12-28 for 2026-12-27 1257   tele2      Overcast
 ]);
