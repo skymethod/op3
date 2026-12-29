@@ -59,6 +59,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'AudioAgiPodcastStereoProbe/0.1 (personal speech research)',
     'AudioCheck/1.0',
     'AudioCorpusPipeline/1.0',
+    'AudioDramaArchive/1.0 (podcast RSS listener)',
     'AudioDramaResearch/1.0 (podcast feed validation)',
     'audiolane/0.1 (personal study library; polite, cached)',
     'audion-ai/1.0 (+https://audion.ai)',
@@ -106,6 +107,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'DuplexChat-dataset-fetcher/1.0 (academic speech research; one-time fetch of episodes listed in the DuplexChat manifest)',
     'DuplexChatAudio/1.0',
     'duplexdata-research/0.1',
+    'DuplexForge-Harvest/0.1 (speech podcast research)',
     'DuplexIO/0.1 (podcast conversation pipeline evaluation)',
     'DuplexPipeline/2.0',
     'EarWitnessAcquisition/1.0 (research project)',
@@ -316,6 +318,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'PodApp-Dev/1.0',
     'podarch/0.1 (personal archive)',
     'podcaister/0.1 (+recording duration verification)',
+    'Podcast catalog status check/1.0',
     'Podcast research fetcher/1.0 (University of Oxford)',
     'podcast_dl/1.0 (+https://example.local) Python-urllib',
     'podcast-archive-backfill/1.0 (personal archive)',
@@ -325,6 +328,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'podcast-audio-reader/0.1 (research; downloads each public podcast episode once)',
     'podcast-brain/1.0 (personal archiving)',
     'podcast-classification-research/1.0 (academic; audio-download; caleb.eynon@chicagobooth.edu)',
+    'podcast-coach-pipeline/0.2 (+mailto:support@mlguy.us)',
     'podcast-corpus-fetch/1.0 (automated research downloader)',
     'podcast-corpus/1.0 (research archive)',
     'podcast-data/0.1 (+https://github.com/local/podcast-data)',
@@ -359,6 +363,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'PodcastEpisodeFetcher/1.0 (re-download of public podcast episodes; one request per host at a time)',
     'podcaster-de-audit/1.0 (German podcast catalog research by Infobay AI Labs; rate-limited 2 req/s; feeds + 500KB samples only)',
     'PodcastFeedReader/1.0',
+    'PodcastFinder/1.0',
     'PodcastHarvester/1.0 (training data collection)',
     'podcastindex-downloader/1.0 (+https://podcastindex.org)',
     'Podcastistan archive intake/1.0',
@@ -418,6 +423,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'SOND-LinkCheck/1.0 (+https://sond.com)',
     'SOND-LinkCheck/1.0 (+https://sond.com/link-check)',
     'SonicPulse-EnterpriseAssurance/1.0 (+https://sonicpulse.ca)',
+    'SoundsLikeATrip-catalogue/1.0',
     'SourceCatalogCheck/1.0',
     'SparkTutor/0.1 (personal podcast archiver)',
     'SpeechLakeMediaDownloader/0.1 (+public RSS media; provenance preserved)',
@@ -440,6 +446,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'TopSurf-AudioPreflight/1.0',
     'TrackP-research/0.1',
     'transcript-fetcher/1.0',
+    'TrelisPodcastIngest/1.0 (+https://trelis.com)',
     'TSUBAME-AsiaSpeechCatalog/1.0 (Podcast research)',
     'UB-podcast-research/0.1 (academic study of podcast content)',
     'umia-indexing-feed-sample/1 (+https://github.com/umia-core/indexing-module)',
@@ -2738,4 +2745,8 @@ const botIpHashes = new Set([
     'bc2b7b084cfa9155b743013600256ce479628f1a', // 2026-12-27 for 2026-12-26 63179  twitter    podcast-audio-reader/0.1 (research; downloads each public podcast episode once)
     'e7a9a06799fb2568fb2ffdbcead6febe51a72fad', // 2026-12-27 for 2026-12-26 37963  alibaba    Chrome
     '26940457c88b9134ebecf96a13a434bb0b7b0270', // 2026-12-28 for 2026-12-27 1257   tele2      Overcast
+    '6197df3de0bf75c86ccc3f985fedf32867b23f64', // 2026-12-29 for 2026-12-28 209    centurylink Chrome
+    '7cdebf4b4e22fa8dffc753aaa969b8dacd71224d', // 2026-12-29 for 2026-12-28 1257   tele2      Overcast
+    '8cd30d4ebafb5112a2ed0e4548c9a3ba83619b42', // 2026-12-29 for 2026-12-28 197876 icmnet     iVoox
+    'e4168a3bf0574f51d19de27d18c2bd85f20857ac', // 2026-12-29 for 2026-12-28 13037  zen        ValueverseRadio/0.1 (+https://valueverseradio.uk), Chrome, CityRadioV4VPicker/0.1
 ]);
