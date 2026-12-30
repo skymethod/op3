@@ -189,6 +189,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'Mozilla/5.0 (compatible; podcast-duration/1.0)',
     'Mozilla/5.0 (compatible; podcast-research-client/1.0)',
     'Mozilla/5.0 (compatible; podcast-research-downloader/1.0)',
+    'Mozilla/5.0 (compatible; podcast-research-fetcher/0.1)',
     'Mozilla/5.0 (compatible; podcast-research-sampler/1.0)',
     'Mozilla/5.0 (compatible; podcast-search-student-project)',
     'Mozilla/5.0 (compatible; podcast-transcriber/1.0)',
@@ -289,6 +290,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'NoAgendaPersonalArchive/1.0 (single sequential download)',
     'NoAgendaPersonalArchive/1.1 (personal podcast download)',
     'NoAgendaPersonalArchiveDownloader/1.0',
+    'NoesisCorpus/1.0 (research)',
     'Not A;Brand";v="99", "Chromium";v="90", "Google Chrome";v="90',
     'nuance-net-ingest/0.1',
     'nuance-podcast-download/1.0',
@@ -301,6 +303,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'openclaw-feed-enclosure-check/1.0',
     'openthepod-transcribe-worker/1.0',
     'OpenWorldRadio-Podcast-Fast-Qualifier/1.0',
+    'OrangeLight/1.0',
     'OrqaSupply/0.1 (research; https://orqa.co)',
     'OSzIronMan/1.0 (+https://oszgroup.com/protect.html; defensive threat recognition; contact bergerbiz@gmail.com)',
     'outbound-signals-podcast-transcribe/1.0 (research)',
@@ -352,6 +355,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'PodcastASR/3.0',
     'PodcastAudioArchive/1.0',
     'PodcastAudioEditor/1.0 (personal podcast download)',
+    'PodcastAudioFetcher/1.1',
     'PodcastAudioResearch/1.0 (+RSS enclosure downloader',
     'PodcastAudioResearch/1.0 (+RSS enclosure downloader)',
     'PodcastAvailabilityResearch/1.0',
@@ -367,6 +371,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'PodcastHarvester/1.0 (training data collection)',
     'podcastindex-downloader/1.0 (+https://podcastindex.org)',
     'Podcastistan archive intake/1.0',
+    'PodcastLinkChecker/1.0',
     'PodcastPileNativeArchive/1.0',
     'PodcastPipeline',
     'PodcastRepublicWorkflow/1.0',
@@ -450,6 +455,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'TSUBAME-AsiaSpeechCatalog/1.0 (Podcast research)',
     'UB-podcast-research/0.1 (academic study of podcast content)',
     'umia-indexing-feed-sample/1 (+https://github.com/umia-core/indexing-module)',
+    'varostream-qos/1.0 (+https://varostream.com)',
     'varostream-qos/1.0',
     'VimooAudioIngest/1.0',
     'Vincent-web-audio-pilot/0.2',
@@ -2749,4 +2755,8 @@ const botIpHashes = new Set([
     '7cdebf4b4e22fa8dffc753aaa969b8dacd71224d', // 2026-12-29 for 2026-12-28 1257   tele2      Overcast
     '8cd30d4ebafb5112a2ed0e4548c9a3ba83619b42', // 2026-12-29 for 2026-12-28 197876 icmnet     iVoox
     'e4168a3bf0574f51d19de27d18c2bd85f20857ac', // 2026-12-29 for 2026-12-28 13037  zen        ValueverseRadio/0.1 (+https://valueverseradio.uk), Chrome, CityRadioV4VPicker/0.1
+    'ca64a88f5562b1e9f267ee310759d02eaae61d47', // 2026-12-30 for 2026-12-29 1257   tele2      Overcast
+    'cb4e6c877d2bd0e1b66de40e5e84c14cf898a85e', // 2026-12-30 for 2026-12-29 14593  spacex     Overcast
+    'cfd7e0619b0c60d2e7ad1532e5384983d9a8fe4d', // 2026-12-30 for 2026-12-29 7552   viettel    Chrome
+    'f6e2681e63488a93dfdf120864b2c8815533b9da', // 2026-12-30 for 2026-12-29 16276  ovh        Chrome
 ]);
