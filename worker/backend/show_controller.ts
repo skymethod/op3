@@ -1296,8 +1296,9 @@ async function removeShowUuid(feedRecord: FeedRecord, storage: DurableObjectStor
 }
 
 async function setShowAttributesFromFeed(feedRecord: FeedRecord, storage: DurableObjectStorage, messages: string[]): Promise<ShowRecord | undefined> {
-    const { showUuid } = feedRecord;
+    const { showUuid, lastOkFetch } = feedRecord;
     if (!showUuid) return;
+    if (lastOkFetch && lastOkFetch.headers && (new Headers(lastOkFetch.headers).get('content-type')?.toLowerCase() ?? '').toLowerCase().includes('text/html')) return; // some feeds don't die, but redirect to non-feed html
     const showKey = computeShowKey(showUuid);
     const record = await storage.get(showKey);
     if (!isShowRecord(record)) return;
