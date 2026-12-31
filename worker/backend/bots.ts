@@ -136,6 +136,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'InfobayPodcastIndexPipeline/1.0 (research; contact: Infobay AI Labs)',
     'instance:5045-slk-podcast-scraper@prdapp47',
     'InworldTTS-DataPipeline/1.0 (+research dataset collection; contact yufei@inworld.ai)',
+    'IQ-speech-study/1.0',
     'IssueChecker/1.0 (podcast feed reader)',
     'jili-language-collector/1.0',
     'K Capital AVATAR archive (podcast keep-fresh; admin@k-capital.ch)',
@@ -278,6 +279,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'Namarix-Ops/1.0 (+https://namarix.ai)',
     'napa-duration-probe/1',
     'narya-tts-data-jp-podcast-downloader/1.0',
+    'navigator-gpu-agent/0.1',
     'NellPodcastCorpus/0.1 (+https://nell.ai)',
     'NeoLabPodcastArchive/1.0 (+https://neolab.ai/acquisition)',
     'NerraDashboardBot/1.0 (+https://nerranetwork.com/management.html)',
@@ -344,6 +346,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'podcast-repo-rss-parser/1.0',
     'podcast-research-client/1.0',
     'podcast-transcriber/0.1',
+    'podcast-transcriber/1.0',
     'podcast-transcripts/1.0 (+personal transcript archiver)',
     'podcast-trend-intel/0.1',
     'PodcastAddictTranscriptionService/1.0 (+https://podcastaddict.com)',
@@ -473,6 +476,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'WPMU DEV Broken Link Checker Local Engine',
     'Yearn-Podcast-Importer/1.0',
     'YotoPodcastApi-ffprobe/1.0',
+    'YoudaoDataHub-Collection/1.0',
 ];
 
 export function isWebWidgetHostname(hostname: string): boolean {
@@ -2759,4 +2763,9 @@ const botIpHashes = new Set([
     'cb4e6c877d2bd0e1b66de40e5e84c14cf898a85e', // 2026-12-30 for 2026-12-29 14593  spacex     Overcast
     'cfd7e0619b0c60d2e7ad1532e5384983d9a8fe4d', // 2026-12-30 for 2026-12-29 7552   viettel    Chrome
     'f6e2681e63488a93dfdf120864b2c8815533b9da', // 2026-12-30 for 2026-12-29 16276  ovh        Chrome
+    '353b50814cee4aad1bf14f4ec10984c6fdbf82e0', // 2026-12-31 for 2026-12-30 1257   tele2      Overcast
+    '438e7628bb59f5286993cadd9ab3e48423636a11', // 2026-12-31 for 2026-12-30 400238 pieg       Chrome
+    '5fe96bceb640026bde53ea908f53da8a982d35d6', // 2026-12-31 for 2026-12-30 14593  spacex     Overcast
+    '9cadcaf012fd1047a160e8a4a615b24ff58d5297', // 2026-12-31 for 2026-12-30 56478  hyperoptic Chrome
+    'db170174456681900d3c79e681b4fdf6c28acfc6', // 2026-12-31 for 2026-12-30 1257   tele2      Overcast
 ]);
