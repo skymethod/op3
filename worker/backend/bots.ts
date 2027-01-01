@@ -74,6 +74,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'BR-SiteMonitor/1.6 (+https://portal.learnwell.net/status/)',
     'BunkEntertainmentPodcastMonitor/1.0 (chris@bunkentertainment.com)',
     'CarmenASRResearch/1.0 (+https://askcarmen.eu)',
+    'CastleASRBackfill/1.0 (+https://castle.fm)',
     'CastopodMobile/0.1 (transcriber)',
     'cc-podcast-audio/1.0 (research download of Creative Commons licensed podcasts; andrew.yates@jhu.edu)',
     'ChariotPodcastFetcher/1.0',
@@ -122,6 +123,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'FeedBurner/1.0 (http://www.FeedBurner.com)',
     'FeedScanner/1.0',
     'FennecCastServer/1.0',
+    'FrenchSpeechInventory/1.0',
     'fullduplex-research-audio-fetch/0.1',
     'fzjuelich-bot',
     'GladiaPodcastScraper/1.0 (+https://gladia.io; research dataset)',
@@ -166,6 +168,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'Mozilla/5.0 (compatible; ArtemRSSDirectory/2.0; +https://static.sashakuzina.com/rss-directory/rss_sources.csv)',
     'Mozilla/5.0 (compatible; asr-multilingual-downloader/2; research; contact peter)',
     'Mozilla/5.0 (compatible; AudioFictionArchive/1.0)',
+    'Mozilla/5.0 (compatible; AudioScreener/0.1)',
     'Mozilla/5.0 (compatible; BibleStudy-subtitles/1.0; podcast-enclosure fetch for personal subtitling; contact via biblestudy.hive-project.com)',
     'Mozilla/5.0 (compatible; BibleStudy-subtitles/1.0; podcast-enclosure fetch for personal subtitling)',
     'Mozilla/5.0 (compatible; bulk-downloader/1.0)',
@@ -314,6 +317,7 @@ export const EXTRA_BOT_USER_AGENTS = [
     'PaidcastAudioFetcher/1.0 (+podcast benchmark)',
     'Parallax-Podcast-Archive/1.0',
     'Penn-APPC-podcast-research/0.1',
+    'PersonalPodcastArchive/2.0',
     'Pinwheel/1.0 (podcast feed monitor)',
     'piqo-scribe/0.1',
     'pkb/0.1 (Podcast Knowledge Base)',
@@ -2768,4 +2772,5 @@ const botIpHashes = new Set([
     '5fe96bceb640026bde53ea908f53da8a982d35d6', // 2026-12-31 for 2026-12-30 14593  spacex     Overcast
     '9cadcaf012fd1047a160e8a4a615b24ff58d5297', // 2026-12-31 for 2026-12-30 56478  hyperoptic Chrome
     'db170174456681900d3c79e681b4fdf6c28acfc6', // 2026-12-31 for 2026-12-30 1257   tele2      Overcast
+    '7b0bb9ce7923f64ddcedd08c34028ba358c0de72', // 2027-01-01 for 2026-12-31 1257   tele2      Overcast
 ]);
